@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -5,21 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="doc-title">Pig Trap &amp; UT survey by Fran SaLou</title>
   <meta name="theme-color" id="meta-theme-color" content="#0369a1" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pig Trap UT" />
   <link
     id="app-favicon"
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230369a1'/%3E%3Crect x='10' y='24' width='28' height='16' rx='3' fill='%23ffffff' stroke='%230f172a' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='32' r='3.5' fill='%230369a1'/%3E%3Cline x1='24' y1='25' x2='24' y2='39' stroke='%230f172a' stroke-width='2.4'/%3E%3Cline x1='31' y1='25' x2='31' y2='39' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpolygon points='38,22 54,27 54,37 38,42' fill='%2338bdf8' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpath d='M16 15 Q26 7 36 15' fill='none' stroke='%23bae6fd' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M20 19 Q26 14 32 19' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230369a1'/%3E%3Cpath d='M16 14C22 8 34 8 40 14' fill='none' stroke='%23e0f2fe' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='9' y='25' width='30' height='16' rx='3' fill='%23ffffff' stroke='%230f172a' stroke-width='2.5'/%3E%3Cline x1='22' y1='26' x2='22' y2='40' stroke='%230f172a' stroke-width='2.4'/%3E%3Cline x1='29' y1='26' x2='29' y2='40' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpolygon points='39,23 55,28 55,38 39,43' fill='%2338bdf8' stroke='%230f172a' stroke-width='2.5'/%3E%3C/svg%3E"
   />
-  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest-link" rel="manifest" href="" />
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & VISUAL THEMES (LIGHT / DARK / HIGH CONTRAST)
+       1. DESIGN TOKENS & VISUAL THEMES
        ========================================================================= */
     :root {
       --bg-page: #eef2f6;
@@ -235,32 +231,6 @@
       color: var(--accent);
     }
 
-    /* Navigation tabs for quick focus while keeping everything accessible */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .nav-tab-btn {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .nav-tab-btn.is-active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
     /* Buttons */
     .btn {
       display: inline-flex;
@@ -437,12 +407,12 @@
       color: var(--text-muted);
     }
 
-    /* CAD Container & Guaranteed Non-Collapsed SVG */
+    /* CAD Container & Guaranteed Always-Visible SVG */
     .cad-scroll-box {
       width: 100%;
       min-width: 260px;
-      min-height: 360px;
-      max-height: 640px;
+      min-height: 350px;
+      max-height: 660px;
       overflow: auto;
       background: var(--bg-subtle);
       background-image:
@@ -454,11 +424,11 @@
       padding: 10px;
     }
 
-    #scraper-cad-svg {
+    #cadSvg {
       display: block;
       width: 100%;
       min-width: 680px;
-      min-height: 380px;
+      min-height: 340px;
       height: auto;
       background-color: var(--cad-bg);
       border: 1px solid var(--border-color);
@@ -705,7 +675,7 @@
       flex-wrap: wrap;
     }
 
-    /* Dedicated Compact Printable / PDF Report View */
+    /* Dedicated Clean Printable / PDF Report View */
     #print-report-sheet {
       display: none;
     }
@@ -727,8 +697,7 @@
 
       .no-print,
       .modal-backdrop,
-      #app-root > header,
-      #app-root > section {
+      #app-root {
         display: none !important;
       }
 
@@ -839,26 +808,21 @@
 </head>
 <body>
   <div id="app-root" class="app-shell">
-    <!-- HEADER & MULTI-TRAP MANAGEMENT -->
+    <!-- 1. HEADER & MULTI-TRAP MANAGEMENT -->
     <header class="card">
       <div class="card-header">
         <div class="brand-left">
           <div class="brand-icon-box" aria-hidden="true">
-            <!-- Custom Technical SVG Icon: Pig/Scraper with cups/rings + UT ultrasonic wave -->
+            <!-- Custom Technical SVG Icon: Scraper / Pig + UT Ultrasonic Wave -->
             <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- UT Ultrasonic Waves -->
               <path d="M16 14C22 8 34 8 40 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
               <path d="M20 18.5C24.5 14.5 31.5 14.5 36 18.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
               <line x1="28" y1="18.5" x2="28" y2="25" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2" />
-              <!-- Scraper / Pig Body -->
               <rect x="8" y="25" width="32" height="17" rx="3.5" fill="var(--bg-surface)" stroke="currentColor" stroke-width="2.4" />
               <circle cx="16" cy="33.5" r="3.5" fill="var(--bg-accent-soft)" stroke="currentColor" stroke-width="1.8" />
-              <!-- Sealing Cups / Scraper Rings -->
               <line x1="23" y1="25.5" x2="23" y2="41.5" stroke="currentColor" stroke-width="2.4" />
               <line x1="31" y1="25.5" x2="31" y2="41.5" stroke="currentColor" stroke-width="2.4" />
-              <!-- Nose / Launcher Cone -->
               <polygon points="40,23 56,28.5 56,38.5 40,44" fill="var(--bg-accent-soft)" stroke="currentColor" stroke-width="2.4" />
-              <!-- Baseline / Pipe wall -->
               <line x1="6" y1="49" x2="58" y2="49" stroke="currentColor" stroke-width="2" />
             </svg>
           </div>
@@ -883,16 +847,8 @@
         </div>
       </div>
 
-      <!-- Quick section navigation -->
-      <nav class="nav-tabs no-print" aria-label="Navegación rápida de secciones">
-        <button type="button" class="nav-tab-btn is-active" data-scroll-target="sec-cad" id="tab-cad">Plano CAD</button>
-        <button type="button" class="nav-tab-btn" data-scroll-target="sec-dims" id="tab-dims">Cotas y Derivaciones</button>
-        <button type="button" class="nav-tab-btn" data-scroll-target="sec-ut" id="tab-ut">Espesores UT / FFS</button>
-        <button type="button" class="nav-tab-btn" data-scroll-target="sec-settings" id="tab-settings">Idioma, Tema y Versión</button>
-      </nav>
-
       <!-- Multi-trap selector -->
-      <div class="field-grid field-grid-4 no-print" style="align-items: end; margin-top: 12px;">
+      <div class="field-grid field-grid-4 no-print" style="align-items: end; margin-top: 6px;">
         <div class="field">
           <label id="lbl-trap-selector" for="trap-selector">Trampa activa (Multi-Trampa)</label>
           <select id="trap-selector" class="select"></select>
@@ -994,16 +950,24 @@
           <label id="lbl-meta-thr" for="meta-ffs-threshold">Umbral Alerta FFS (% Pérdida)</label>
           <input id="meta-ffs-threshold" type="number" step="0.1" min="0" max="95" inputmode="decimal" class="input mono" data-meta="ffsThreshold" />
         </div>
+        <div class="field">
+          <label id="lbl-meta-press" for="meta-pressure">Presión de Operación / Diseño</label>
+          <input id="meta-pressure" type="text" class="input mono" data-meta="pressure" placeholder="Ej: 45 bar / 650 psi" />
+        </div>
+        <div class="field">
+          <label id="lbl-meta-temp" for="meta-temperature">Temperatura de Operación</label>
+          <input id="meta-temperature" type="text" class="input mono" data-meta="temperature" placeholder="Ej: 35 °C" />
+        </div>
       </div>
     </section>
 
-    <!-- CAD VECTOR DRAWING (GUARANTEED RENDERING + FALLBACK + FORCE REDRAW) -->
+    <!-- 3. CAD VECTOR DRAWING (#cadSvg ALWAYS VISIBLE) -->
     <section class="card" id="sec-cad">
       <div class="card-header">
         <div>
           <h2 id="i18n-cad-title" class="card-title">Plano Técnico Vectorial CAD — Trampa Scraper</h2>
           <p id="i18n-cad-sub" class="card-subtitle">
-            Cotas A–H (mm), componentes principales, derivaciones (barrel y post-válvula) y cajetín técnico con integridad UT
+            Cotas A–H (mm), derivaciones (mitad del barrel y post-válvula), bypass/kicker y cajetín técnico con integridad UT
           </p>
         </div>
         <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
@@ -1016,20 +980,21 @@
             <button id="btn-zoom-reset" type="button" class="btn mono">Ajustar (100%)</button>
             <button id="btn-zoom-in" type="button" class="btn" title="Acercar plano">+</button>
           </div>
-          <button id="btn-force-redraw" type="button" class="btn">Forzar Redibujado / Diagnóstico</button>
+          <button id="btn-force-redraw" type="button" class="btn">Redibujar Plano</button>
         </div>
       </div>
 
       <div id="cad-scroll-container" class="cad-scroll-box">
         <svg
-          id="scraper-cad-svg"
-          width="1200"
-          height="540"
-          viewBox="0 0 1200 540"
+          id="cadSvg"
+          width="100%"
+          height="auto"
+          viewBox="0 0 1120 560"
           preserveAspectRatio="xMidYMid meet"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
           aria-label="Plano técnico CAD de trampa scraper"
+          style="min-height: 340px;"
         >
           <defs>
             <marker id="arrow-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1038,13 +1003,10 @@
             <marker id="arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
             </marker>
-            <pattern id="hatch-ground" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="#64748b" stroke-width="1.4" />
-            </pattern>
           </defs>
 
-          <rect x="8" y="8" width="1184" height="524" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />
-          <rect x="14" y="14" width="1172" height="512" fill="none" stroke="var(--cad-muted)" stroke-width="1" />
+          <rect x="6" y="6" width="1108" height="548" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />
+          <rect x="12" y="12" width="1096" height="536" fill="none" stroke="var(--cad-muted)" stroke-width="1" />
 
           <g id="svg-layer-elevation"></g>
           <g id="svg-layer-isometric" style="display: none;"></g>
@@ -1055,12 +1017,12 @@
       <div id="cad-diag-box" class="cad-diag-box mono" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- DIMENSIONS A - H & TWO CONFIGURABLE BRANCHES -->
+    <!-- 2. DIMENSIONS A - H & TWO CONFIGURABLE BRANCHES -->
     <section class="card" id="sec-dims">
       <div class="card-header">
         <div>
           <h2 id="i18n-dims-title" class="card-title">Cotas Geométricas de Tramos (mm) y Derivaciones</h2>
-          <p id="i18n-dims-sub" class="card-subtitle">Actualización en tiempo real del plano CAD, derivaciones y longitud total</p>
+          <p id="i18n-dims-sub" class="card-subtitle">Actualización directa en tiempo real del plano CAD, derivaciones y longitud total</p>
         </div>
       </div>
 
@@ -1102,7 +1064,7 @@
       <!-- Two Configurable Branches -->
       <div style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-color);">
         <div style="margin-bottom: 10px;">
-          <h3 id="i18n-branches-title" class="card-title" style="font-size: 12.5px;">Derivaciones Configurables (Mitad del Barrel y Post-Válvula Principal)</h3>
+          <h3 id="i18n-branches-title" class="card-title" style="font-size: 12.5px;">Derivaciones Configurables (Mitad del Barrel y Después de la Válvula Principal)</h3>
           <p id="i18n-branches-sub" class="card-subtitle">Habilitar/deshabilitar, cota/distancia (mm), diámetro/tag y servicio</p>
         </div>
 
@@ -1168,13 +1130,13 @@
       </div>
     </section>
 
-    <!-- UT (NDT) THICKNESS MATRIX & FFS EVALUATION -->
+    <!-- 4. UT (NDT) THICKNESS MATRIX & FFS EVALUATION -->
     <section class="card" id="sec-ut">
       <div class="card-header">
         <div>
           <h2 id="i18n-ut-title" class="card-title">Mediciones de Espesor UT / NDT (mm) y Evaluación FFS</h2>
           <p id="i18n-ut-sub" class="card-subtitle">
-            Posiciones horarias 12:00, 03:00, 06:00 y 09:00 · Escritura directa sin bloqueos ni pérdida de foco
+            Posiciones horarias 12:00, 09:00, 06:00 y 03:00 HS · Entrada numérica directa sin pérdida de foco
           </p>
         </div>
         <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -1192,13 +1154,13 @@
       </div>
     </section>
 
-    <!-- DEDICATED SETTINGS: LANGUAGE, THEME & AUTOMATIC VERSIONING -->
+    <!-- 5. SETTINGS: LANGUAGE, THEME, VERSIONING & PWA -->
     <section class="card" id="sec-settings">
       <div class="card-header">
         <div>
-          <h2 id="i18n-settings-title" class="card-title">Configuración — Idioma, Tema Visual y Control de Versiones</h2>
+          <h2 id="i18n-settings-title" class="card-title">Ajustes — Idioma, Tema, Versionado y PWA</h2>
           <p id="i18n-settings-sub" class="card-subtitle">
-            Preferencias de interfaz y versionado incremental automático en cada modificación
+            Preferencias de interfaz, historial incremental de versiones y estado de instalación sin conexión
           </p>
         </div>
       </div>
@@ -1235,26 +1197,25 @@
         <ul id="version-history-list" class="version-log-list mono" aria-label="Historial de versiones"></ul>
       </div>
 
-      <!-- PWA INSTALLATION & OFFLINE CACHE STATUS -->
-      <div class="panel-box" id="pwa-install-panel" style="margin-top: 12px;">
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+      <div class="panel-box no-print" style="margin-top: 12px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px;">
           <div>
-            <strong id="lbl-pwa-title" style="font-size: 12.5px;">Instalación como App (PWA) y Modo Sin Conexión</strong>
+            <strong id="lbl-pwa-title" style="font-size: 12.5px;">Instalación PWA y Modo Sin Conexión</strong>
             <div id="pwa-status-line" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
-              PWA: Navegador · SW: Verificando...
+              PWA: Navegador · SW: Inactivo / Seguro
             </div>
           </div>
-          <button id="btn-pwa-install" type="button" class="btn btn-primary">Instalar App en Teléfono</button>
+          <button id="btn-pwa-install" type="button" class="btn btn-primary">Instalar App</button>
         </div>
         <div id="pwa-guide-box" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
-          <strong>Android / Chrome:</strong> Pulse <em>Instalar App en Teléfono</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />
-          <strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.
+          <strong>Android / Chrome:</strong> Pulse <em>Instalar App</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />
+          <strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.
         </div>
       </div>
     </section>
   </div>
 
-  <!-- COMPACT PRINTABLE / PDF REPORT SHEET (SHOWN ONLY ON PRINT / PDF) -->
+  <!-- 6. CLEAN PRINTABLE / PDF REPORT SHEET -->
   <article id="print-report-sheet" aria-hidden="true">
     <header class="pdf-report-header">
       <div class="pdf-report-title-row">
@@ -1280,29 +1241,29 @@
   </article>
 
   <!-- SVG PLAN DOWNLOAD CONFIRMATION MODAL -->
-  <div id="svg-download-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-dl-title">
-    <div class="modal-card">
-      <h3 id="modal-dl-title" class="modal-title">Confirmar Descarga del Plano (.SVG)</h3>
-      <p id="modal-dl-desc" class="modal-desc">
-        Verifique los datos del plano técnico antes de iniciar la descarga del archivo vectorial.
-      </p>
-      <div class="modal-summary mono">
-        <div class="modal-summary-row">
-          <span id="modal-lbl-trap">Trampa:</span>
-          <strong id="modal-val-trap">-</strong>
+    <div id="print-report-sheet" aria-hidden="true">
+      <header class="pdf-report-header">
+        <div class="pdf-report-title-row">
+          <h2 id="pdf-duct-heading" class="pdf-report-title">-</h2>
+          <span id="pdf-brand-ver" class="mono" style="font-size: 9.5px; font-weight: 700;">Pig Trap &amp; UT survey by Fran SaLou</span>
         </div>
-        <div class="modal-summary-row">
-          <span id="modal-lbl-ver">Versión:</span>
-          <strong id="modal-val-ver">-</strong>
-        </div>
-        <div class="modal-summary-row">
-          <span id="modal-lbl-file">Archivo:</span>
-          <strong id="modal-val-file">-</strong>
-        </div>
+        <div id="pdf-duct-meta" class="pdf-report-meta-strip mono"></div>
+      </header>
+
+      <div id="pdf-plan-slot" class="pdf-plan-box">
+        <div id="printCadContainer"></div>
       </div>
-      <div class="modal-actions">
-        <button id="btn-cancel-svg-dl" type="button" class="btn">Cancelar</button>
-        <button id="btn-confirm-svg-dl" type="button" class="btn btn-primary">Confirmar Descarga</button>
+
+      <div class="pdf-tables-stack">
+        <section class="pdf-panel">
+          <h3 id="pdf-dims-heading" class="pdf-panel-title">Cotas de Medición de la Trampa y Derivaciones</h3>
+          <div id="pdf-dims-table-wrap"></div>
+        </section>
+
+        <section class="pdf-panel">
+          <h3 id="pdf-ut-heading" class="pdf-panel-title">Medición de Espesor UT (mm) y Evaluación FFS</h3>
+          <div id="pdf-ut-table-wrap"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -1312,10 +1273,10 @@
       "use strict";
 
       /* =======================================================================
-         1. CONSTANTS, DICTIONARY & FAULT-TOLERANT STORAGE
+         1. CONSTANTS, DICTIONARY & ZERO-FREEZE STORAGE LAYER
          ======================================================================= */
-      const STORAGE_KEY = "scraper_ut_ndt_survey_v5";
-      const LEGACY_KEYS = ["scraper_ut_ndt_survey_v4", "scraper_ut_ndt_survey_v3", "scraper_ut_ndt_survey_v2"];
+      const STORAGE_KEY = "pig_trap_ut_fran_salou_v1";
+      const LEGACY_KEYS = ["scraper_ut_ndt_survey_v5", "scraper_ut_ndt_survey_v4", "scraper_ut_ndt_survey_v3"];
       const DIM_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
       const CLOCK_ROWS = [
         { id: "12:00", label: "12:00" },
@@ -1340,10 +1301,6 @@
           btnExportCsv: "Exportar .CSV",
           btnExportJson: "Respaldo .JSON",
           btnPrintPdf: "Imprimir / PDF",
-          tabCad: "Plano CAD",
-          tabDims: "Cotas y Derivaciones",
-          tabUt: "Espesores UT / FFS",
-          tabSettings: "Idioma, Tema y Versión",
           lblTrapSelector: "Trampa activa (Multi-Trampa)",
           lblNewTrapName: "Nombre para nueva trampa / duplicado",
           newTrapPlaceholder: 'Ej: Receptora Chinchinales L1 - 14"',
@@ -1365,15 +1322,17 @@
           lblMetaDate: "Fecha de Relevamiento",
           lblMetaTnom: "Espesor Nominal t_nom (mm)",
           lblMetaThr: "Umbral Alerta FFS (% Pérdida)",
+          lblMetaPress: "Presión de Operación / Diseño",
+          lblMetaTemp: "Temperatura de Operación",
           cadTitle: "Plano Técnico Vectorial CAD — Trampa Scraper",
-          cadSub: "Cotas A–H (mm), componentes principales, derivaciones (barrel y post-válvula) y cajetín técnico con integridad UT",
+          cadSub: "Cotas A–H (mm), derivaciones (mitad del barrel y post-válvula), bypass/kicker y cajetín técnico con integridad UT",
           viewElevation: "Elevación Acotada",
           viewIsometric: "Esquemático / Isométrico",
           zoomFit: "Ajustar (100%)",
-          forceRedraw: "Forzar Redibujado / Diagnóstico",
+          forceRedraw: "Redibujar Plano",
           dimsTitle: "Cotas Geométricas de Tramos (mm) y Derivaciones",
-          dimsSub: "Actualización en tiempo real del plano CAD, derivaciones y longitud total",
-          branchesTitle: "Derivaciones Configurables (Mitad del Barrel y Post-Válvula Principal)",
+          dimsSub: "Actualización directa en tiempo real del plano CAD, derivaciones y longitud total",
+          branchesTitle: "Derivaciones Configurables (Mitad del Barrel y Después de la Válvula Principal)",
           branchesSub: "Habilitar/deshabilitar, cota/distancia (mm), diámetro/tag y servicio",
           branchBarrelTitle: "1) Derivación a Mitad del Barrel",
           branchPostTitle: "2) Derivación Después de la Válvula Principal",
@@ -1383,7 +1342,7 @@
           branchDist: "Cota / Distancia (mm)",
           branchService: "Servicio",
           utTitle: "Mediciones de Espesor UT / NDT (mm) y Evaluación FFS",
-          utSub: "Posiciones horarias 12:00, 03:00, 06:00 y 09:00 · Escritura directa sin bloqueos ni pérdida de foco",
+          utSub: "Posiciones horarias 12:00, 09:00, 06:00 y 03:00 HS · Entrada numérica directa sin pérdida de foco",
           btnAddUtSec: "+ Agregar Punto / Tramo UT",
           btnSave: "Guardar",
           btnClearUt: "Limpiar UT",
@@ -1395,8 +1354,8 @@
           statusWarn: "ALERTA / REVISAR",
           statusFfs: "FUERA DE UMBRAL / FFS",
           statusPending: "PENDIENTE",
-          settingsTitle: "Configuración — Idioma, Tema Visual y Control de Versiones",
-          settingsSub: "Preferencias de interfaz y versionado incremental automático en cada modificación",
+          settingsTitle: "Ajustes — Idioma, Tema, Versionado y PWA",
+          settingsSub: "Preferencias de interfaz, historial incremental de versiones y estado de instalación sin conexión",
           lblPrefLang: "Idioma / Language",
           lblPrefTheme: "Tema Visual",
           themeLight: "Claro Ingeniería",
@@ -1405,15 +1364,12 @@
           lblVerCurrent: "Versión Actual Automática",
           lblVerMilestone: "Registro de Hito",
           btnBumpMinor: "Incrementar Menor (+0.1.0)",
-          lblPwaTitle: "Instalación como App (PWA) y Modo Sin Conexión",
-          btnPwaInstall: "Instalar App en Teléfono",
+          lblPwaTitle: "Instalación PWA y Modo Sin Conexión",
+          btnPwaInstall: "Instalar App",
           btnPwaInstalled: "App Instalada",
-          btnPwaGuide: "Ver Guía de Instalación",
           pwaGuideHtml:
-            "<strong>Android / Chrome:</strong> Pulse <em>Instalar App en Teléfono</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />" +
-            "<strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.",
-          pwaGuideRestricted:
-            "<strong>Nota de entorno:</strong> Si el navegador restringe Service Worker o manifests en origen/blob actual, la app mantiene los datos en almacenamiento local y puede agregarse desde el menú del navegador.",
+            "<strong>Android / Chrome:</strong> Pulse <em>Instalar App</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />" +
+            "<strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.",
           modalTitle: "Confirmar Descarga del Plano (.SVG)",
           modalDesc: "Verifique los datos del plano técnico antes de iniciar la descarga del archivo vectorial.",
           modalLblTrap: "Trampa:",
@@ -1422,7 +1378,7 @@
           btnCancel: "Cancelar",
           btnConfirmDownload: "Confirmar Descarga",
           persistedLocal: "Persistencia: <strong>Guardado en localStorage</strong>",
-          persistedMem: "Persistencia: <strong>Memoria activa (respaldo seguro)</strong>",
+          persistedMem: "Persistencia: <strong>Almacén en memoria (aviso no bloqueante)</strong>",
           ready: "Listo"
         },
         en: {
@@ -1433,10 +1389,6 @@
           btnExportCsv: "Export .CSV",
           btnExportJson: "Backup .JSON",
           btnPrintPdf: "Print / PDF",
-          tabCad: "CAD Plan",
-          tabDims: "Dimensions & Branches",
-          tabUt: "UT Thickness / FFS",
-          tabSettings: "Language, Theme & Version",
           lblTrapSelector: "Active Trap (Multi-Trap)",
           lblNewTrapName: "Name for new trap / duplicate",
           newTrapPlaceholder: 'Ex: Chinchinales Receiver L1 - 14"',
@@ -1458,16 +1410,18 @@
           lblMetaDate: "Survey Date",
           lblMetaTnom: "Nominal Thickness t_nom (mm)",
           lblMetaThr: "FFS Alert Threshold (% Loss)",
+          lblMetaPress: "Operating / Design Pressure",
+          lblMetaTemp: "Operating Temperature",
           cadTitle: "CAD Vector Technical Drawing — Pig Trap",
-          cadSub: "Dimensions A–H (mm), main components, branches (barrel & post-valve), and title block with UT integrity",
+          cadSub: "Dimensions A–H (mm), branches (mid-barrel & post-valve), bypass/kicker, and title block with UT integrity",
           viewElevation: "Dimensioned Elevation",
           viewIsometric: "Schematic / Isometric",
           zoomFit: "Fit (100%)",
-          forceRedraw: "Force Redraw / Diagnostics",
+          forceRedraw: "Redraw Plan",
           dimsTitle: "Segment Dimensions (mm) & Branches",
-          dimsSub: "Real-time update of CAD drawing, branches, and overall trap length",
+          dimsSub: "Direct real-time update of CAD drawing, branches, and total length",
           branchesTitle: "Configurable Branches (Mid-Barrel & Post-Main Valve)",
-          branchesSub: "Enable/disable, distance (mm), size/tag, and service",
+          branchesSub: "Enable/disable, dimension/distance (mm), diameter/tag, and service",
           branchBarrelTitle: "1) Mid-Barrel Branch",
           branchPostTitle: "2) Post-Main Valve Branch",
           branchEnabled: "Enabled",
@@ -1476,7 +1430,7 @@
           branchDist: "Dimension / Distance (mm)",
           branchService: "Service",
           utTitle: "Ultrasonic Wall Thickness Measurements UT / NDT (mm) & FFS Evaluation",
-          utSub: "Clock positions 12:00, 03:00, 06:00, and 09:00 · Direct typing without locks or focus loss",
+          utSub: "Clock positions 12:00, 09:00, 06:00, and 03:00 HS · Direct numeric input without focus loss",
           btnAddUtSec: "+ Add UT Point / Section",
           btnSave: "Save",
           btnClearUt: "Clear UT",
@@ -1488,8 +1442,8 @@
           statusWarn: "ALERT / REVIEW",
           statusFfs: "OUT OF LIMIT / FFS",
           statusPending: "PENDING",
-          settingsTitle: "Settings — Language, Visual Theme & Version Control",
-          settingsSub: "UI preferences and automatic incremental versioning on every change",
+          settingsTitle: "Settings — Language, Theme, Versioning & PWA",
+          settingsSub: "UI preferences, automatic version history, and offline install status",
           lblPrefLang: "Idioma / Language",
           lblPrefTheme: "Visual Theme",
           themeLight: "Engineering Light",
@@ -1498,15 +1452,12 @@
           lblVerCurrent: "Current Automatic Version",
           lblVerMilestone: "Milestone Log",
           btnBumpMinor: "Bump Minor (+0.1.0)",
-          lblPwaTitle: "Install as App (PWA) & Offline Mode",
-          btnPwaInstall: "Install App on Phone",
+          lblPwaTitle: "PWA Installation & Offline Mode",
+          btnPwaInstall: "Install App",
           btnPwaInstalled: "App Installed",
-          btnPwaGuide: "Show Install Guide",
           pwaGuideHtml:
-            "<strong>Android / Chrome:</strong> Tap <em>Install App on Phone</em> or menu ⋮ → <em>Add to Home screen</em>.<br />" +
+            "<strong>Android / Chrome:</strong> Tap <em>Install App</em> or browser menu ⋮ → <em>Add to Home screen</em>.<br />" +
             "<strong>iPhone / iPad (iOS Safari):</strong> Tap <em>Share</em> (□↑) → <em>Add to Home Screen</em>.",
-          pwaGuideRestricted:
-            "<strong>Environment note:</strong> If the browser restricts Service Workers or blob manifests in this context, data remains saved locally and can be added via browser menu.",
           modalTitle: "Confirm Plan Download (.SVG)",
           modalDesc: "Review the technical drawing details before downloading the vector file.",
           modalLblTrap: "Trap:",
@@ -1515,37 +1466,39 @@
           btnCancel: "Cancel",
           btnConfirmDownload: "Confirm Download",
           persistedLocal: "Persistence: <strong>Saved in localStorage</strong>",
-          persistedMem: "Persistence: <strong>Active memory (safe fallback)</strong>",
+          persistedMem: "Persistence: <strong>In-memory store (non-blocking notice)</strong>",
           ready: "Ready"
         }
       };
 
-      let memoryStorage = Object.create(null);
+      const memoryStore = Object.create(null);
+      let usingMemoryFallback = false;
       let statusTimer = null;
       let lastActionText = DICT.es.ready;
-      let isSyncingDom = false;
+      let isSyncingInputs = false;
 
-      function safeGetItem(key) {
+      function readStorageSafe(key) {
         try {
           if (typeof window !== "undefined" && window.localStorage) {
             return window.localStorage.getItem(key);
           }
         } catch (_err) {
-          // Safe fallback to memory
+          usingMemoryFallback = true;
         }
-        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
       }
 
-      function safeSetItem(key, value) {
+      function writeStorageSafe(key, value) {
         try {
           if (typeof window !== "undefined" && window.localStorage) {
             window.localStorage.setItem(key, value);
+            usingMemoryFallback = false;
             return true;
           }
         } catch (_err) {
-          // Safe fallback to memory
+          usingMemoryFallback = true;
         }
-        memoryStorage[key] = String(value);
+        memoryStore[key] = String(value);
         return false;
       }
 
@@ -1570,7 +1523,7 @@
       }
 
       /* =======================================================================
-         2. DATA MODEL, NORMALIZATION & VERSIONING
+         2. DATA MODEL, PRELOADED TRAP & VERSIONING
          ======================================================================= */
       function createDefaultSections() {
         return DEFAULT_SECTIONS.map(function (s) {
@@ -1605,7 +1558,9 @@
             revision: "Rev. A",
             date: today,
             tNom: 9.52,
-            ffsThreshold: 12.5
+            ffsThreshold: 12.5,
+            pressure: "45 bar",
+            temperature: "35 °C"
           },
           dims: {
             A: 470,
@@ -1623,14 +1578,14 @@
               tag: "BR-BARREL",
               dn: '2"',
               distance: 235,
-              service: "Drenaje / Venteo mitad de barrel"
+              service: "Drenaje / Venteo mitad del barrel"
             },
             postValve: {
               enabled: true,
               tag: "BR-POST-XV",
               dn: '2"',
               distance: 1200,
-              service: "Derivación post-válvula principal"
+              service: "Derivación después de válvula principal"
             }
           },
           utSections: secs,
@@ -1728,7 +1683,9 @@
             revision: typeof m.revision === "string" ? m.revision : base.meta.revision,
             date: typeof m.date === "string" && m.date ? m.date : base.meta.date,
             tNom: Math.max(0.1, toFiniteNum(m.tNom, base.meta.tNom)),
-            ffsThreshold: Math.min(95, Math.max(0, toFiniteNum(m.ffsThreshold, base.meta.ffsThreshold)))
+            ffsThreshold: Math.min(95, Math.max(0, toFiniteNum(m.ffsThreshold, base.meta.ffsThreshold))),
+            pressure: typeof m.pressure === "string" ? m.pressure : base.meta.pressure,
+            temperature: typeof m.temperature === "string" ? m.temperature : base.meta.temperature
           },
           dims: dims,
           branches: {
@@ -1788,21 +1745,21 @@
         };
       }
 
-      function loadStore() {
+      function loadStoreSafe() {
         const keys = [STORAGE_KEY].concat(LEGACY_KEYS);
         for (let i = 0; i < keys.length; i++) {
           try {
-            const raw = safeGetItem(keys[i]);
+            const raw = readStorageSafe(keys[i]);
             const s = parseStore(raw);
             if (s) return s;
           } catch (_err) {
-            // Try next key or default store
+            usingMemoryFallback = true;
           }
         }
         return createDefaultStore();
       }
 
-      let store = loadStore();
+      let store = createDefaultStore();
 
       function lang() {
         return store && store.preferences && store.preferences.lang === "en" ? "en" : "es";
@@ -1828,17 +1785,27 @@
         return store.traps[0];
       }
 
-      function updatePersistenceBar(savedLocal) {
+      function saveStoreSafe() {
+        try {
+          return writeStorageSafe(STORAGE_KEY, JSON.stringify(store));
+        } catch (_err) {
+          usingMemoryFallback = true;
+          return false;
+        }
+      }
+
+      function updateStatusBar() {
         const pEl = document.getElementById("status-persistence-text");
         const aEl = document.getElementById("status-last-action-text");
-        if (pEl) pEl.innerHTML = savedLocal ? tr("persistedLocal") : tr("persistedMem");
+        const isLocalOk = !usingMemoryFallback;
+        if (pEl) pEl.innerHTML = isLocalOk ? tr("persistedLocal") : tr("persistedMem");
         if (aEl) aEl.textContent = lastActionText;
       }
 
-      function notify(msg, isWarn) {
+      function showNotice(msg, isWarn) {
         lastActionText = msg;
-        const ok = saveStore();
-        updatePersistenceBar(ok);
+        saveStoreSafe();
+        updateStatusBar();
         const toast = document.getElementById("status-toast");
         if (!toast) return;
         toast.textContent = msg;
@@ -1847,19 +1814,11 @@
         if (statusTimer) clearTimeout(statusTimer);
         statusTimer = setTimeout(function () {
           toast.classList.remove("is-visible");
-        }, 3400);
-      }
-
-      function saveStore() {
-        try {
-          return safeSetItem(STORAGE_KEY, JSON.stringify(store));
-        } catch (_err) {
-          return false;
-        }
+        }, 3200);
       }
 
       function bumpVersion(kind, reason) {
-        if (isSyncingDom || !store || !store.versioning) return;
+        if (isSyncingInputs || !store || !store.versioning) return;
         const v = store.versioning;
         if (kind === "minor") {
           v.minor = Math.max(0, Math.floor(toFiniteNum(v.minor, 0))) + 1;
@@ -1878,387 +1837,668 @@
       }
 
       /* =======================================================================
-         6B. PWA MANIFEST (BLOB URL), DATA-URL ICONS & OFFLINE SERVICE WORKER
+         3. CALCULATIONS (LENGTH A-H & UT/FFS)
          ======================================================================= */
-      let deferredInstallPrompt = null;
-      let swRegistrationState = "pending";
-      let manifestBlobUrl = null;
-      let swBlobUrl = null;
-
-      function getThemePaletteForManifest() {
-        const currentTheme = (store && store.preferences && store.preferences.theme) || "light";
-        if (currentTheme === "dark") {
-          return { themeColor: "#0284c7", bgColor: "#0b1120" };
+      function calcTotalLength(trap) {
+        let sum = 0;
+        const dims = (trap && trap.dims) || {};
+        for (let i = 0; i < DIM_KEYS.length; i++) {
+          sum += Math.max(0, toFiniteNum(dims[DIM_KEYS[i]], 0));
         }
-        if (currentTheme === "hc") {
-          return { themeColor: "#facc15", bgColor: "#000000" };
-        }
-        return { themeColor: "#0369a1", bgColor: "#eef2f6" };
+        return sum;
       }
 
-      function createScraperUtIconDataUrl(size, palette) {
-        const px = Math.max(64, Number(size) || 192);
-        const accent = (palette && palette.themeColor) || "#0369a1";
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 128 128">' +
-          '<rect width="128" height="128" rx="28" fill="' + accent + '" />' +
-          '<path d="M34 30 C48 16, 80 16, 94 30" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round" />' +
-          '<path d="M42 40 C52 30, 76 30, 86 40" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />' +
-          '<line x1="64" y1="40" x2="64" y2="52" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="4 4" />' +
-          '<rect x="18" y="53" width="64" height="34" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" />' +
-          '<circle cx="34" cy="70" r="7" fill="#e0f2fe" stroke="#0f172a" stroke-width="3.5" />' +
-          '<line x1="50" y1="54" x2="50" y2="86" stroke="#0f172a" stroke-width="4.5" />' +
-          '<line x1="66" y1="54" x2="66" y2="86" stroke="#0f172a" stroke-width="4.5" />' +
-          '<polygon points="82,49 112,60 112,80 82,91" fill="#38bdf8" stroke="#0f172a" stroke-width="4.5" />' +
-          '<line x1="14" y1="101" x2="114" y2="101" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />' +
-          '</svg>';
-        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      }
-
-      function createScraperUtPngDataUrl(size, palette) {
-        const px = Math.max(64, Number(size) || 192);
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = px;
-          canvas.height = px;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return createScraperUtIconDataUrl(px, palette);
-
-          const accent = (palette && palette.themeColor) || "#0369a1";
-          const r = Math.round(px * 0.22);
-
-          // Rounded app tile background
-          ctx.fillStyle = accent;
-          ctx.beginPath();
-          ctx.roundRect(0, 0, px, px, r);
-          ctx.fill();
-
-          // UT waves
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = Math.max(3, px * 0.036);
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.arc(px * 0.5, px * 0.36, px * 0.2, Math.PI * 1.15, Math.PI * 1.85);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(px * 0.5, px * 0.42, px * 0.13, Math.PI * 1.15, Math.PI * 1.85);
-          ctx.stroke();
-
-          // Scraper / pig body
-          const bx = px * 0.15;
-          const by = px * 0.44;
-          const bw = px * 0.48;
-          const bh = px * 0.26;
-          ctx.fillStyle = "#ffffff";
-          ctx.strokeStyle = "#0f172a";
-          ctx.lineWidth = Math.max(2.5, px * 0.032);
-          ctx.beginPath();
-          ctx.roundRect(bx, by, bw, bh, px * 0.05);
-          ctx.fill();
-          ctx.stroke();
-
-          // Cups / rings
-          ctx.beginPath();
-          ctx.moveTo(bx + bw * 0.48, by);
-          ctx.lineTo(bx + bw * 0.48, by + bh);
-          ctx.moveTo(bx + bw * 0.74, by);
-          ctx.lineTo(bx + bw * 0.74, by + bh);
-          ctx.stroke();
-
-          // Nose cone
-          ctx.fillStyle = "#38bdf8";
-          ctx.beginPath();
-          ctx.moveTo(bx + bw, by - px * 0.03);
-          ctx.lineTo(px * 0.87, by + bh * 0.5);
-          ctx.lineTo(bx + bw, by + bh + px * 0.03);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          return canvas.toDataURL("image/png");
-        } catch (_err) {
-          return createScraperUtIconDataUrl(px, palette);
+      function evaluateSingleThickness(tVal, tNom, threshold) {
+        if (!Number.isFinite(tVal) || tVal <= 0 || !Number.isFinite(tNom) || tNom <= 0) {
+          return { lossPct: null, level: "pending", label: tr("statusPending") };
         }
+        const lossPct = ((tNom - tVal) / tNom) * 100;
+        const warnThr = threshold * 0.75;
+        if (lossPct >= threshold) {
+          return { lossPct: lossPct, level: "alert", label: tr("statusFfs") };
+        }
+        if (lossPct >= warnThr) {
+          return { lossPct: lossPct, level: "warn", label: tr("statusWarn") };
+        }
+        return { lossPct: lossPct, level: "ok", label: tr("statusOk") };
       }
 
-      function updatePwaManifestBlob() {
-        const palette = getThemePaletteForManifest();
-        const metaTheme = document.getElementById("meta-theme-color");
-        if (metaTheme) metaTheme.setAttribute("content", palette.themeColor);
+      function calcUtEvaluation(trap) {
+        const tNom = Math.max(0.1, toFiniteNum(trap && trap.meta && trap.meta.tNom, 9.52));
+        const threshold = Math.max(0, toFiniteNum(trap && trap.meta && trap.meta.ffsThreshold, 12.5));
+        const secs = Array.isArray(trap && trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
+        const ut = (trap && trap.ut) || {};
 
-        const icon192Svg = createScraperUtIconDataUrl(192, palette);
-        const icon512Svg = createScraperUtIconDataUrl(512, palette);
-        const icon192Png = createScraperUtPngDataUrl(192, palette);
-        const icon512Png = createScraperUtPngDataUrl(512, palette);
+        let globalMin = Infinity;
+        let globalMaxLoss = -Infinity;
+        let flaggedSections = 0;
+        const rows = [];
 
-        const appleTouch = document.getElementById("apple-touch-icon");
-        if (appleTouch) appleTouch.setAttribute("href", icon192Png);
+        for (let r = 0; r < CLOCK_ROWS.length; r++) {
+          const cid = CLOCK_ROWS[r].id;
+          const rowObj = ut[cid] || {};
+          let rowMin = Infinity;
+          let rowFlagged = false;
 
-        const manifestLink = document.getElementById("pwa-manifest-link");
-        if (!manifestLink) return;
-
-        const manifestObj = {
-          name: "Pig Trap & UT survey by Fran SaLou",
-          short_name: "Pig Trap UT",
-          description: "Pig trap surveying, CAD vector plan, and ultrasonic wall thickness (UT/NDT) FFS evaluation.",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          orientation: "any",
-          theme_color: palette.themeColor,
-          background_color: palette.bgColor,
-          icons: [
-            {
-              src: icon192Png,
-              sizes: "192x192",
-              type: "image/png",
-              purpose: "any maskable"
-            },
-            {
-              src: icon512Png,
-              sizes: "512x512",
-              type: "image/png",
-              purpose: "any maskable"
-            },
-            {
-              src: icon192Svg,
-              sizes: "192x192",
-              type: "image/svg+xml",
-              purpose: "any"
-            },
-            {
-              src: icon512Svg,
-              sizes: "512x512",
-              type: "image/svg+xml",
-              purpose: "any"
+          for (let s = 0; s < secs.length; s++) {
+            const skey = secs[s].key;
+            const raw = rowObj[skey];
+            if (raw === "" || raw === null || raw === undefined) continue;
+            const num = toFiniteNum(raw, NaN);
+            if (!Number.isFinite(num) || num <= 0) continue;
+            if (num < rowMin) rowMin = num;
+            if (num < globalMin) globalMin = num;
+            const cellEval = evaluateSingleThickness(num, tNom, threshold);
+            if (cellEval.lossPct !== null && cellEval.lossPct > globalMaxLoss) {
+              globalMaxLoss = cellEval.lossPct;
             }
-          ]
-        };
-
-        try {
-          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
-            const nextUrl = URL.createObjectURL(
-              new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" })
-            );
-            manifestLink.setAttribute("href", nextUrl);
-            if (manifestBlobUrl) {
-              try { URL.revokeObjectURL(manifestBlobUrl); } catch (_e) {}
+            if (cellEval.level === "alert") {
+              rowFlagged = true;
             }
-            manifestBlobUrl = nextUrl;
-          } else {
-            manifestLink.setAttribute(
-              "href",
-              "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
-            );
           }
-        } catch (_err) {
-          manifestLink.setAttribute(
-            "href",
-            "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
-          );
-        }
-      }
 
-      function isStandalonePwa() {
-        try {
-          const mql = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
-          const iosStandalone = Boolean(window.navigator && window.navigator.standalone);
-          return Boolean(mql || iosStandalone);
-        } catch (_err) {
-          return false;
-        }
-      }
+          if (rowFlagged) flaggedSections++;
 
-      function renderPwaUiStatus() {
-        const statusEl = document.getElementById("pwa-status-line");
-        const installBtn = document.getElementById("btn-pwa-install");
-        const guideBox = document.getElementById("pwa-guide-box");
-        const standalone = isStandalonePwa();
-
-        if (statusEl) {
-          const modeTxt = standalone
-            ? (lang() === "en" ? "Installed (Standalone)" : "Instalada (Standalone)")
-            : (lang() === "en" ? "Browser Mode" : "Modo Navegador");
-          const swTxt = "SW: " + swRegistrationState;
-          const promptTxt = deferredInstallPrompt
-            ? (lang() === "en" ? "Prompt Ready" : "Instalación lista")
-            : (lang() === "en" ? "Manual / Browser Menu" : "Menú del navegador");
-          statusEl.textContent = modeTxt + " · " + swTxt + " · " + promptTxt;
-        }
-
-        if (installBtn) {
-          if (standalone) {
-            installBtn.textContent = tr("btnPwaInstalled");
-          } else if (deferredInstallPrompt) {
-            installBtn.textContent = tr("btnPwaInstall");
-          } else {
-            installBtn.textContent = tr("btnPwaGuide");
-          }
-        }
-
-        if (guideBox) {
-          const restrictedNote =
-            swRegistrationState === "restricted"
-              ? '<div style="margin-top:6px;">' + tr("pwaGuideRestricted") + "</div>"
-              : "";
-          guideBox.innerHTML = tr("pwaGuideHtml") + restrictedNote;
-        }
-      }
-
-      function registerOfflineServiceWorker() {
-        if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
-          swRegistrationState = "restricted";
-          renderPwaUiStatus();
-          return;
-        }
-
-        if (typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
-          swRegistrationState = "restricted";
-          renderPwaUiStatus();
-          return;
-        }
-
-        try {
-          const swCode = [
-            'const CACHE_NAME = "pig-trap-ut-fran-salou-v1";',
-            'self.addEventListener("install", function (event) {',
-            '  event.waitUntil(',
-            '    caches.open(CACHE_NAME).then(function (cache) {',
-            '      var targets = ["./", "./index.html"];',
-            '      if (self.location && self.location.href) targets.push(self.location.href);',
-            '      return Promise.allSettled(targets.map(function (u) { return cache.add(u); }));',
-            '    }).then(function () { return self.skipWaiting(); })',
-            '  );',
-            '});',
-            'self.addEventListener("activate", function (event) {',
-            '  event.waitUntil(',
-            '    caches.keys().then(function (keys) {',
-            '      return Promise.all(',
-            '        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })',
-            '      );',
-            '    }).then(function () { return self.clients.claim(); })',
-            '  );',
-            '});',
-            'self.addEventListener("fetch", function (event) {',
-            '  if (!event.request || event.request.method !== "GET") return;',
-            '  var reqUrl = "";',
-            '  try { reqUrl = new URL(event.request.url); } catch (_e) { return; }',
-            '  if (reqUrl.protocol !== "http:" && reqUrl.protocol !== "https:") return;',
-            '  event.respondWith(',
-            '    caches.match(event.request).then(function (cached) {',
-            '      if (cached) return cached;',
-            '      return fetch(event.request).then(function (netRes) {',
-            '        if (netRes && netRes.status === 200 && netRes.type === "basic") {',
-            '          var copy = netRes.clone();',
-            '          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); }).catch(function () {});',
-            '        }',
-            '        return netRes;',
-            '      }).catch(function () {',
-            '        if (event.request.mode === "navigate") {',
-            '          return caches.match("./index.html").then(function (idx) { return idx || caches.match("./"); });',
-            '        }',
-            '        return new Response("Offline", { status: 503, statusText: "Offline" });',
-            '      });',
-            '    })',
-            '  );',
-            '});'
-          ].join("\n");
-
-          swBlobUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
-          navigator.serviceWorker
-            .register(swBlobUrl, { scope: "./" })
-            .then(function () {
-              swRegistrationState = "active (cache-first)";
-              renderPwaUiStatus();
-            })
-            .catch(function () {
-              swRegistrationState = "restricted";
-              renderPwaUiStatus();
-            });
-        } catch (_err) {
-          swRegistrationState = "restricted";
-          renderPwaUiStatus();
-        }
-      }
-
-      function bindPwaInstallEvents() {
-        window.addEventListener("beforeinstallprompt", function (e) {
-          try {
-            e.preventDefault();
-          } catch (_err) {}
-          deferredInstallPrompt = e;
-          renderPwaUiStatus();
-          notify(lang() === "en" ? "PWA ready to install" : "App lista para instalar");
-        });
-
-        window.addEventListener("appinstalled", function () {
-          deferredInstallPrompt = null;
-          renderPwaUiStatus();
-          notify(lang() === "en" ? "PWA installed" : "App instalada");
-        });
-
-        const btnInstall = document.getElementById("btn-pwa-install");
-        if (btnInstall) {
-          btnInstall.addEventListener("click", function () {
-            if (isStandalonePwa()) {
-              notify(lang() === "en" ? "Already running as app" : "Ya se ejecuta como app");
-              return;
-            }
-            if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
-              deferredInstallPrompt.prompt();
-              Promise.resolve(deferredInstallPrompt.userChoice)
-                .then(function (choice) {
-                  const accepted = choice && choice.outcome === "accepted";
-                  deferredInstallPrompt = null;
-                  renderPwaUiStatus();
-                  notify(
-                    accepted
-                      ? (lang() === "en" ? "Install accepted" : "Instalación aceptada")
-                      : (lang() === "en" ? "Install dismissed" : "Instalación pospuesta")
-                  );
-                })
-                .catch(function () {
-                  deferredInstallPrompt = null;
-                  renderPwaUiStatus();
-                });
-              return;
-            }
-            const guideEl = document.getElementById("pwa-guide-box");
-            if (guideEl) {
-              guideEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-            renderPwaUiStatus();
-            notify(
-              lang() === "en"
-                ? "Use browser menu -> Add to Home screen"
-                : "Use menú del navegador → Agregar a pantalla de inicio"
-            );
+          const tMinVal = Number.isFinite(rowMin) ? rowMin : null;
+          const ev = evaluateSingleThickness(tMinVal, tNom, threshold);
+          rows.push({
+            clockId: cid,
+            tMin: tMinVal,
+            lossPct: ev.lossPct,
+            level: ev.level,
+            statusLabel: ev.label
           });
         }
-      }
 
-      function refreshAll(forceUtRebuild) {
-        const trap = getActiveTrap();
-        const totalLen = calcTotalLength(trap);
-        const evalData = calcUtEvaluation(trap);
-
-        applyLocalizationAndTheme();
-        updatePwaManifestBlob();
-        renderPwaUiStatus();
-        renderKpis(totalLen, evalData);
-        renderCadPlan();
-        renderUtTable(trap, evalData, Boolean(forceUtRebuild));
-        renderPrintReportSheet(trap, totalLen, evalData);
-        const ok = saveStore();
-        updatePersistenceBar(ok);
+        return {
+          tNom: tNom,
+          threshold: threshold,
+          globalMin: Number.isFinite(globalMin) ? globalMin : null,
+          globalMaxLoss: Number.isFinite(globalMaxLoss) ? globalMaxLoss : null,
+          flaggedSections: flaggedSections,
+          rows: rows
+        };
       }
 
       /* =======================================================================
-         6C. COMPACT PRINTABLE / PDF REPORT RENDERER
+         4. UI RENDERING (LOCALIZATION, THEME, VERSION, KPI, UT TABLE)
+         ======================================================================= */
+      function setText(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      }
+
+      function applyLocalizationAndTheme() {
+        const l = lang();
+        const th = ["light", "dark", "hc"].indexOf(store.preferences.theme) !== -1 ? store.preferences.theme : "light";
+        document.documentElement.setAttribute("lang", l);
+        document.documentElement.setAttribute("data-theme", th);
+
+        const titleEl = document.getElementById("doc-title");
+        if (titleEl) titleEl.textContent = tr("docTitle");
+
+        setText("i18n-app-title", tr("appTitle"));
+        setText("i18n-app-subtitle", tr("appSubtitle"));
+        setText("btn-request-svg", tr("btnDownloadSvg"));
+        setText("btn-export-csv", tr("btnExportCsv"));
+        setText("btn-export-json", tr("btnExportJson"));
+        setText("btn-print-pdf", tr("btnPrintPdf"));
+
+        setText("lbl-trap-selector", tr("lblTrapSelector"));
+        setText("lbl-new-trap-name", tr("lblNewTrapName"));
+        const newInp = document.getElementById("new-trap-name");
+        if (newInp) newInp.placeholder = tr("newTrapPlaceholder");
+        setText("btn-new-trap", tr("btnNewTrap"));
+        setText("btn-dup-trap", tr("btnDupTrap"));
+        setText("btn-del-trap", tr("btnDelTrap"));
+        setText("btn-reset-defaults", tr("btnResetDefaults"));
+
+        setText("lbl-kpi-len", tr("lblKpiLen"));
+        setText("lbl-kpi-tmin", tr("lblKpiTmin"));
+        setText("lbl-kpi-loss", tr("lblKpiLoss"));
+        setText("lbl-kpi-ffs", tr("lblKpiFfs"));
+
+        setText("i18n-meta-title", tr("metaTitle"));
+        setText("i18n-meta-sub", tr("metaSub"));
+        setText("lbl-meta-inst", tr("lblMetaInst"));
+        setText("lbl-meta-type", tr("lblMetaType"));
+        setText("lbl-meta-dn", tr("lblMetaDn"));
+        setText("lbl-meta-std", tr("lblMetaStd"));
+        setText("lbl-meta-rev", tr("lblMetaRev"));
+        setText("lbl-meta-date", tr("lblMetaDate"));
+        setText("lbl-meta-tnom", tr("lblMetaTnom"));
+        setText("lbl-meta-thr", tr("lblMetaThr"));
+        setText("lbl-meta-press", tr("lblMetaPress"));
+        setText("lbl-meta-temp", tr("lblMetaTemp"));
+
+        setText("i18n-cad-title", tr("cadTitle"));
+        setText("i18n-cad-sub", tr("cadSub"));
+        setText("btn-view-elevation", tr("viewElevation"));
+        setText("btn-view-isometric", tr("viewIsometric"));
+        setText("btn-zoom-reset", tr("zoomFit"));
+        setText("btn-force-redraw", tr("forceRedraw"));
+
+        setText("i18n-dims-title", tr("dimsTitle"));
+        setText("i18n-dims-sub", tr("dimsSub"));
+        setText("i18n-branches-title", tr("branchesTitle"));
+        setText("i18n-branches-sub", tr("branchesSub"));
+        setText("lbl-branch-barrel-title", tr("branchBarrelTitle"));
+        setText("lbl-branch-post-title", tr("branchPostTitle"));
+        setText("lbl-branch-barrel-en", tr("branchEnabled"));
+        setText("lbl-branch-post-en", tr("branchEnabled"));
+        setText("lbl-branch-barrel-tag", tr("branchTag"));
+        setText("lbl-branch-post-tag", tr("branchTag"));
+        setText("lbl-branch-barrel-dn", tr("branchDn"));
+        setText("lbl-branch-post-dn", tr("branchDn"));
+        setText("lbl-branch-barrel-dist", tr("branchDist"));
+        setText("lbl-branch-post-dist", tr("branchDist"));
+        setText("lbl-branch-barrel-srv", tr("branchService"));
+        setText("lbl-branch-post-srv", tr("branchService"));
+
+        setText("i18n-ut-title", tr("utTitle"));
+        setText("i18n-ut-sub", tr("utSub"));
+        setText("btn-add-ut-section", tr("btnAddUtSec"));
+        setText("btn-save-now", tr("btnSave"));
+        setText("btn-clear-ut", tr("btnClearUt"));
+
+        setText("i18n-settings-title", tr("settingsTitle"));
+        setText("i18n-settings-sub", tr("settingsSub"));
+        setText("lbl-pref-lang", tr("lblPrefLang"));
+        setText("lbl-pref-theme", tr("lblPrefTheme"));
+        setText("lbl-ver-current", tr("lblVerCurrent"));
+        setText("lbl-ver-milestone", tr("lblVerMilestone"));
+        setText("btn-bump-minor", tr("btnBumpMinor"));
+        setText("lbl-pwa-title", tr("lblPwaTitle"));
+        setText("btn-pwa-install", tr("btnPwaInstall"));
+
+        const guideBox = document.getElementById("pwa-guide-box");
+        if (guideBox) guideBox.innerHTML = tr("pwaGuideHtml");
+
+        const themeSel = document.getElementById("pref-theme");
+        if (themeSel && themeSel.options.length >= 3) {
+          themeSel.options[0].text = tr("themeLight");
+          themeSel.options[1].text = tr("themeDark");
+          themeSel.options[2].text = tr("themeHc");
+          themeSel.value = th;
+        }
+
+        const langSel = document.getElementById("pref-lang");
+        if (langSel) langSel.value = l;
+
+        setText("modal-dl-title", tr("modalTitle"));
+        setText("modal-dl-desc", tr("modalDesc"));
+        setText("modal-lbl-trap", tr("modalLblTrap"));
+        setText("modal-lbl-ver", tr("modalLblVer"));
+        setText("modal-lbl-file", tr("modalLblFile"));
+        setText("btn-cancel-svg-dl", tr("btnCancel"));
+        setText("btn-confirm-svg-dl", tr("btnConfirmDownload"));
+
+        renderVersionPanel();
+      }
+
+      function renderVersionPanel() {
+        const verStr = formatVer(store.versioning);
+        setText("header-version-badge", verStr);
+        setText("version-status-box", verStr);
+
+        const listEl = document.getElementById("version-history-list");
+        if (!listEl) return;
+        const hist = Array.isArray(store.versioning && store.versioning.history) ? store.versioning.history : [];
+        listEl.innerHTML = hist
+          .slice(0, 12)
+          .map(function (item) {
+            const ts = item && item.timestamp ? String(item.timestamp).replace("T", " ").slice(0, 19) : "";
+            return "<li><strong>" + escapeXml(item.version || verStr) + "</strong> — " + escapeXml(item.reason || "") + " <span style='opacity:0.75'>(" + escapeXml(ts) + ")</span></li>";
+          })
+          .join("");
+      }
+
+      function populateTrapSelect() {
+        const sel = document.getElementById("trap-selector");
+        if (!sel) return;
+        const active = getActiveTrap();
+        sel.innerHTML = store.traps
+          .map(function (t) {
+            return '<option value="' + escapeXml(t.id) + '">' + escapeXml(t.name) + " (" + escapeXml(t.meta.dn || "-") + ")</option>";
+          })
+          .join("");
+        sel.value = active.id;
+      }
+
+      function syncTrapInputs(trap) {
+        if (!trap) return;
+        isSyncingInputs = true;
+        try {
+          document.querySelectorAll("[data-meta]").forEach(function (el) {
+            const k = el.getAttribute("data-meta");
+            if (k && Object.prototype.hasOwnProperty.call(trap.meta, k)) {
+              el.value = trap.meta[k] != null ? String(trap.meta[k]) : "";
+            }
+          });
+
+          document.querySelectorAll("[data-dim]").forEach(function (el) {
+            const k = el.getAttribute("data-dim");
+            if (k && Object.prototype.hasOwnProperty.call(trap.dims, k)) {
+              el.value = String(toFiniteNum(trap.dims[k], 0));
+            }
+          });
+
+          document.querySelectorAll("[data-branch]").forEach(function (el) {
+            const path = el.getAttribute("data-branch");
+            if (!path || path.indexOf(".") === -1) return;
+            const parts = path.split(".");
+            const bObj = trap.branches && trap.branches[parts[0]];
+            if (!bObj) return;
+            if (el.type === "checkbox") {
+              el.checked = Boolean(bObj[parts[1]]);
+            } else {
+              el.value = bObj[parts[1]] != null ? String(bObj[parts[1]]) : "";
+            }
+          });
+        } finally {
+          isSyncingInputs = false;
+        }
+      }
+
+      function renderKpis(totalLen, evalData) {
+        setText("kpi-total-len", totalLen + " mm");
+        setText("kpi-tmin", evalData.globalMin !== null ? evalData.globalMin.toFixed(2) + " mm" : "- mm");
+        setText("kpi-tnom-info", "t_nom: " + evalData.tNom.toFixed(2) + " mm");
+        setText("kpi-max-loss", evalData.globalMaxLoss !== null ? evalData.globalMaxLoss.toFixed(1) + " %" : "- %");
+        setText("kpi-threshold-info", (lang() === "en" ? "FFS Limit: " : "Umbral FFS: ") + evalData.threshold.toFixed(1) + "%");
+        setText("kpi-ffs-count", String(evalData.flaggedSections));
+      }
+
+      function applyBadgeClass(badgeEl, level) {
+        badgeEl.classList.remove("badge-ok", "badge-warn", "badge-alert", "badge-pending");
+        if (level === "ok") badgeEl.classList.add("badge-ok");
+        else if (level === "warn") badgeEl.classList.add("badge-warn");
+        else if (level === "alert") badgeEl.classList.add("badge-alert");
+        else badgeEl.classList.add("badge-pending");
+      }
+
+      function renderUtTable(trap, evalData, forceRebuild) {
+        const thead = document.getElementById("ut-thead");
+        const tbody = document.getElementById("ut-tbody");
+        if (!thead || !tbody) return;
+
+        const secs = Array.isArray(trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
+
+        if (forceRebuild || thead.children.length === 0 || tbody.children.length !== CLOCK_ROWS.length) {
+          thead.innerHTML =
+            "<tr>" +
+            "<th>" + escapeXml(tr("colClock")) + "</th>" +
+            secs.map(function (s) { return "<th>" + escapeXml(s.name) + "</th>"; }).join("") +
+            "<th>" + escapeXml(tr("colTmin")) + "</th>" +
+            "<th>" + escapeXml(tr("colLoss")) + "</th>" +
+            "<th>" + escapeXml(tr("colStatus")) + "</th>" +
+            "</tr>";
+
+          const htmlRows = [];
+          for (let r = 0; r < CLOCK_ROWS.length; r++) {
+            const cr = CLOCK_ROWS[r];
+            const cid = cr.id;
+            const rowMap = (trap.ut && trap.ut[cid]) || {};
+            let tds = "<td>" + escapeXml(cr.label) + "</td>";
+            for (let s = 0; s < secs.length; s++) {
+              const skey = secs[s].key;
+              const rawVal = rowMap[skey] != null ? String(rowMap[skey]) : "";
+              tds +=
+                '<td><input type="number" step="0.01" min="0" inputmode="decimal" class="ut-cell-input" ' +
+                'data-clock="' + escapeXml(cid) + '" data-section="' + escapeXml(skey) + '" ' +
+                'value="' + escapeXml(rawVal) + '" placeholder="mm" /></td>';
+            }
+            tds += '<td class="ut-cell-tmin">-</td>';
+            tds += '<td class="ut-cell-loss">-</td>';
+            tds += '<td><span class="badge badge-pending ut-cell-badge">' + escapeXml(tr("statusPending")) + "</span></td>";
+            htmlRows.push("<tr>" + tds + "</tr>");
+          }
+          tbody.innerHTML = htmlRows.join("");
+        }
+
+        const domRows = tbody.querySelectorAll("tr");
+        for (let r = 0; r < CLOCK_ROWS.length; r++) {
+          updateUtRowCellsAndBadge(domRows[r], evalData.rows[r], evalData.tNom, evalData.threshold);
+        }
+      }
+
+      function updateUtRowCellsAndBadge(trEl, rowEval, tNom, threshold) {
+        if (!trEl || !rowEval) return;
+        const inputs = trEl.querySelectorAll("input.ut-cell-input");
+        for (let i = 0; i < inputs.length; i++) {
+          const inp = inputs[i];
+          const val = toFiniteNum(inp.value, NaN);
+          const ev = evaluateSingleThickness(val, tNom, threshold);
+          inp.classList.toggle("ut-cell-alert", ev.level === "alert");
+        }
+
+        const tminTd = trEl.querySelector(".ut-cell-tmin");
+        const lossTd = trEl.querySelector(".ut-cell-loss");
+        const badge = trEl.querySelector(".ut-cell-badge");
+
+        if (tminTd) tminTd.textContent = rowEval.tMin !== null ? rowEval.tMin.toFixed(2) : "-";
+        if (lossTd) lossTd.textContent = rowEval.lossPct !== null ? rowEval.lossPct.toFixed(1) + "%" : "-";
+        if (badge) {
+          badge.textContent = rowEval.statusLabel;
+          applyBadgeClass(badge, rowEval.level);
+        }
+      }
+
+      /* =======================================================================
+         5. CAD VECTOR DRAWING (#cadSvg ALWAYS VISIBLE + ELEVATION & ISOMETRIC)
+         ======================================================================= */
+      function setDiagMessage(msg) {
+        const box = document.getElementById("cad-diag-box");
+        if (!box) return;
+        if (!msg) {
+          box.textContent = "";
+          box.classList.remove("is-visible");
+        } else {
+          box.textContent = msg;
+          box.classList.add("is-visible");
+        }
+      }
+
+      function applyCadZoom() {
+        const svg = document.getElementById("cadSvg");
+        if (!svg) return;
+        const z = Math.min(150, Math.max(80, toFiniteNum(store.zoomScale, 100)));
+        svg.style.display = "block";
+        svg.style.width = z + "%";
+        svg.style.minWidth = "680px";
+        svg.style.minHeight = "340px";
+        svg.style.height = "auto";
+      }
+
+      function drawDimLine(x1, y1, x2, y2, label, offsetY) {
+        const dy = offsetY || 0;
+        const yy = y1 + dy;
+        let out = "";
+        if (dy !== 0) {
+          out += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + (yy + (dy > 0 ? 4 : -4)) + '" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="3 2" />';
+          out += '<line x1="' + x2 + '" y1="' + y2 + '" x2="' + x2 + '" y2="' + (yy + (dy > 0 ? 4 : -4)) + '" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="3 2" />';
+        }
+        out += '<line x1="' + x1 + '" y1="' + yy + '" x2="' + x2 + '" y2="' + yy + '" stroke="var(--cad-accent)" stroke-width="1.35" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />';
+        const mx = (x1 + x2) / 2;
+        const ty = dy >= 0 ? yy + 13 : yy - 6;
+        out += '<text x="' + mx + '" y="' + ty + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(label) + "</text>";
+        return out;
+      }
+
+      function buildElevationSvg(trap, totalLen, evalData) {
+        const d = trap.dims;
+        const br = trap.branches || {};
+        const brBarrel = br.barrel || {};
+        const brPost = br.postValve || {};
+
+        const wA = Math.max(52, Math.min(125, d.A * 0.11));
+        const wB = Math.max(42, Math.min(90, d.B * 0.12));
+        const wC = Math.max(56, Math.min(130, d.C * 0.10));
+        const wD = Math.max(60, Math.min(120, d.D * 0.08));
+        const wE = Math.max(85, Math.min(210, d.E * 0.025));
+        const wH = Math.max(70, Math.min(145, d.H * 0.06));
+
+        const x0 = 52;
+        const yMid = 185;
+        const rMaj = 38;
+        const rMin = 24;
+
+        const xA1 = x0 + wA;
+        const xB1 = xA1 + wB;
+        const xC1 = xB1 + wC;
+        const xD1 = xC1 + wD;
+        const xE1 = xD1 + wE;
+        const xEnd = xE1 + wH;
+
+        let s = "";
+
+        // Centerline
+        s += '<line x1="24" y1="' + yMid + '" x2="' + (xEnd + 24) + '" y2="' + yMid + '" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="10 4 2 4" />';
+
+        // Closure cap (left)
+        s += '<rect x="' + (x0 - 14) + '" y="' + (yMid - rMaj - 4) + '" width="14" height="' + (rMaj * 2 + 8) + '" rx="3" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<text x="' + (x0 - 7) + '" y="' + (yMid - rMaj - 10) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">CIERRE</text>';
+
+        // A: Major Barrel
+        s += '<rect x="' + x0 + '" y="' + (yMid - rMaj) + '" width="' + wA + '" height="' + (rMaj * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<text x="' + (x0 + wA / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">BARREL A</text>';
+
+        // B: Reducer
+        s += '<polygon points="' + xA1 + ',' + (yMid - rMaj) + ' ' + xB1 + ',' + (yMid - rMin) + ' ' + xB1 + ',' + (yMid + rMin) + ' ' + xA1 + ',' + (yMid + rMaj) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<text x="' + (xA1 + wB / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">RED. B</text>';
+
+        // C: Minor Barrel
+        s += '<rect x="' + xB1 + '" y="' + (yMid - rMin) + '" width="' + wC + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<text x="' + (xB1 + wC / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">MENOR C</text>';
+
+        // D: Main Valve
+        s += '<rect x="' + xC1 + '" y="' + (yMid - rMin - 6) + '" width="' + wD + '" height="' + (rMin * 2 + 12) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<polygon points="' + xC1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xC1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.25" stroke="var(--cad-stroke)" stroke-width="1.5" />';
+        s += '<polygon points="' + xD1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xD1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.25" stroke="var(--cad-stroke)" stroke-width="1.5" />';
+        s += '<text x="' + (xC1 + wD / 2) + '" y="' + (yMid - rMin - 12) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">VÁLV. D</text>';
+
+        // E: Extension / Flanges
+        s += '<rect x="' + xD1 + '" y="' + (yMid - rMin) + '" width="' + wE + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<text x="' + (xD1 + wE / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">EXTENSIÓN E</text>';
+
+        // H: Outlet / Line
+        s += '<rect x="' + xE1 + '" y="' + (yMid - rMin) + '" width="' + wH + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
+        s += '<line x1="' + xE1 + '" y1="' + yMid + '" x2="' + (xEnd - 8) + '" y2="' + yMid + '" stroke="var(--cad-accent)" stroke-width="2" marker-end="url(#arrow-flow)" />';
+        s += '<text x="' + (xE1 + wH / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">SALIDA H</text>';
+
+        // Bypass / Kicker (F & G)
+        const yByp = yMid + 76;
+        const xBypStart = x0 + wA * 0.45;
+        const xBypEnd = xD1 + wE * 0.45;
+        s += '<path d="M ' + xBypStart + ' ' + (yMid + rMaj) + ' L ' + xBypStart + ' ' + yByp + ' L ' + xBypEnd + ' ' + yByp + ' L ' + xBypEnd + ' ' + (yMid + rMin) + '" fill="none" stroke="var(--cad-accent)" stroke-width="2.2" />';
+        s += '<text x="' + ((xBypStart + xBypEnd) / 2) + '" y="' + (yByp - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-accent)">BYPASS / KICKER (F=' + d.F + ' · G=' + d.G + ')</text>';
+
+        // Branch 1: Mid-barrel
+        if (brBarrel.enabled) {
+          const xBr1 = x0 + wA * 0.5;
+          s += '<line x1="' + xBr1 + '" y1="' + (yMid - rMaj) + '" x2="' + xBr1 + '" y2="' + (yMid - rMaj - 30) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
+          s += '<circle cx="' + xBr1 + '" cy="' + (yMid - rMaj - 30) + '" r="3.5" fill="var(--cad-accent)" />';
+          s += '<text x="' + xBr1 + '" y="' + (yMid - rMaj - 36) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((brBarrel.tag || "BR-BARREL") + " " + (brBarrel.dn || "") + " @" + toFiniteNum(brBarrel.distance, 0)) + "</text>";
+        }
+
+        // Branch 2: Post-valve
+        if (brPost.enabled) {
+          const xBr2 = xD1 + Math.min(wE * 0.72, Math.max(18, (toFiniteNum(brPost.distance, 0) / Math.max(1, d.E + d.H)) * (wE + wH)));
+          s += '<line x1="' + xBr2 + '" y1="' + (yMid - rMin) + '" x2="' + xBr2 + '" y2="' + (yMid - rMin - 28) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
+          s += '<circle cx="' + xBr2 + '" cy="' + (yMid - rMin - 28) + '" r="3.5" fill="var(--cad-accent)" />';
+          s += '<text x="' + xBr2 + '" y="' + (yMid - rMin - 34) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((brPost.tag || "BR-POST-XV") + " " + (brPost.dn || "") + " @" + toFiniteNum(brPost.distance, 0)) + "</text>";
+        }
+
+        // Dimension lines A - H
+        const yDim1 = yByp + 28;
+        s += drawDimLine(x0, yDim1, xA1, yDim1, "A=" + d.A, 0);
+        s += drawDimLine(xA1, yDim1, xB1, yDim1, "B=" + d.B, 0);
+        s += drawDimLine(xB1, yDim1, xC1, yDim1, "C=" + d.C, 0);
+        s += drawDimLine(xC1, yDim1, xD1, yDim1, "D=" + d.D, 0);
+        s += drawDimLine(xD1, yDim1, xE1, yDim1, "E=" + d.E, 0);
+        s += drawDimLine(xE1, yDim1, xEnd, yDim1, "H=" + d.H, 0);
+
+        const yDimTotal = yDim1 + 26;
+        s += drawDimLine(x0, yDimTotal, xEnd, yDimTotal, "TOTAL A–H = " + totalLen + " mm", 0);
+
+        // Quick UT summary strip inside drawing area
+        s += '<text x="26" y="344" font-size="11" font-weight="700" fill="var(--cad-muted)">' +
+          escapeXml("UT t_min: " + (evalData.globalMin !== null ? evalData.globalMin.toFixed(2) + " mm" : "-") +
+            " · Máx. pérdida: " + (evalData.globalMaxLoss !== null ? evalData.globalMaxLoss.toFixed(1) + "%" : "-") +
+            " · FFS flags: " + evalData.flaggedSections) +
+          "</text>";
+
+        return s;
+      }
+
+      function buildIsometricSvg(trap, totalLen) {
+        const d = trap.dims;
+        const br = trap.branches || {};
+        const brBarrel = br.barrel || {};
+        const brPost = br.postValve || {};
+
+        // Pseudo-isometric projection (dx, dy)
+        const iso = function (u, v) {
+          return {
+            x: 70 + u * 0.86,
+            y: 235 - u * 0.24 + v
+          };
+        };
+
+        const p0 = iso(0, 0);
+        const p1 = iso(95, 0);
+        const p2 = iso(175, 0);
+        const p3 = iso(295, 0);
+        const p4 = iso(410, 0);
+        const p5 = iso(650, 0);
+        const p6 = iso(790, 0);
+
+        let s = "";
+        s += '<text x="26" y="38" font-size="13" font-weight="800" fill="var(--cad-stroke)">VISTA ESQUEMÁTICA / ISOMÉTRICA — ' + escapeXml(trap.name) + "</text>";
+
+        // Isometric pipe segments
+        s += '<line x1="' + p0.x + '" y1="' + p0.y + '" x2="' + p1.x + '" y2="' + p1.y + '" stroke="var(--cad-stroke)" stroke-width="16" stroke-linecap="round" />';
+        s += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y + '" stroke="var(--cad-accent)" stroke-width="13" stroke-linecap="round" />';
+        s += '<line x1="' + p2.x + '" y1="' + p2.y + '" x2="' + p3.x + '" y2="' + p3.y + '" stroke="var(--cad-stroke)" stroke-width="11" stroke-linecap="round" />';
+        s += '<line x1="' + p3.x + '" y1="' + p3.y + '" x2="' + p4.x + '" y2="' + p4.y + '" stroke="var(--cad-accent)" stroke-width="14" stroke-linecap="round" />';
+        s += '<line x1="' + p4.x + '" y1="' + p4.y + '" x2="' + p5.x + '" y2="' + p5.y + '" stroke="var(--cad-stroke)" stroke-width="10" stroke-linecap="round" />';
+        s += '<line x1="' + p5.x + '" y1="' + p5.y + '" x2="' + p6.x + '" y2="' + p6.y + '" stroke="var(--cad-accent)" stroke-width="10" marker-end="url(#arrow-flow)" />';
+
+        // Isometric bypass loop below
+        const bStart = iso(45, 52);
+        const bEnd = iso(530, 52);
+        s += '<polyline points="' + p0.x + ',' + (p0.y + 8) + ' ' + bStart.x + ',' + bStart.y + ' ' + bEnd.x + ',' + bEnd.y + ' ' + p4.x + ',' + (p4.y + 6) + '" fill="none" stroke="var(--cad-accent)" stroke-width="3" />';
+        s += '<text x="' + ((bStart.x + bEnd.x) / 2) + '" y="' + (bStart.y + 16) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-accent)">BYPASS F=' + d.F + ' · G=' + d.G + "</text>";
+
+        // Branches in isometric
+        if (brBarrel.enabled) {
+          const pb1 = iso(48, -32);
+          s += '<line x1="' + p0.x + '" y1="' + (p0.y - 8) + '" x2="' + pb1.x + '" y2="' + pb1.y + '" stroke="var(--cad-accent)" stroke-width="2.5" />';
+          s += '<text x="' + pb1.x + '" y="' + (pb1.y - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((brBarrel.tag || "BR-BARREL") + " @" + toFiniteNum(brBarrel.distance, 0)) + "</text>";
+        }
+        if (brPost.enabled) {
+          const pb2 = iso(475, -30);
+          s += '<line x1="' + p4.x + '" y1="' + (p4.y - 6) + '" x2="' + pb2.x + '" y2="' + pb2.y + '" stroke="var(--cad-accent)" stroke-width="2.5" />';
+          s += '<text x="' + pb2.x + '" y="' + (pb2.y - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((brPost.tag || "BR-POST-XV") + " @" + toFiniteNum(brPost.distance, 0)) + "</text>";
+        }
+
+        // Segment callouts
+        const tags = [
+          { pt: p0, txt: "A=" + d.A },
+          { pt: p1, txt: "B=" + d.B },
+          { pt: p2, txt: "C=" + d.C },
+          { pt: p3, txt: "D=" + d.D },
+          { pt: p4, txt: "E=" + d.E },
+          { pt: p5, txt: "H=" + d.H }
+        ];
+        for (let i = 0; i < tags.length; i++) {
+          s += '<text x="' + tags[i].pt.x + '" y="' + (tags[i].pt.y - 18) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(tags[i].txt) + "</text>";
+        }
+
+        s += '<text x="26" y="344" font-size="11" font-weight="700" fill="var(--cad-muted)">TOTAL A–H = ' + totalLen + " mm</text>";
+        return s;
+      }
+
+      function buildTitleBlockSvg(trap, totalLen, evalData) {
+        const m = trap.meta;
+        const verStr = formatVer(store.versioning);
+        const x0 = 24;
+        const y0 = 368;
+        const w = 1072;
+        const h = 166;
+
+        let s = "";
+        s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />';
+        s += '<line x1="' + x0 + '" y1="' + (y0 + 34) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 34) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="' + x0 + '" y1="' + (y0 + 74) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 74) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="' + x0 + '" y1="' + (y0 + 114) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 114) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+
+        // Vertical dividers
+        s += '<line x1="360" y1="' + (y0 + 34) + '" x2="360" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="740" y1="' + (y0 + 34) + '" x2="740" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+
+        // Header strip
+        s += '<text x="' + (x0 + 12) + '" y="' + (y0 + 22) + '" font-size="12.5" font-weight="800" fill="var(--cad-stroke)">CAJETÍN TÉCNICO · Pig Trap &amp; UT survey by Fran SaLou</text>';
+        s += '<text x="' + (x0 + w - 12) + '" y="' + (y0 + 22) + '" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--cad-accent)">' + escapeXml(verStr + " · " + (m.revision || "Rev. A")) + "</text>";
+
+        // Row 1 cells
+        s += '<text x="36" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DUCTO / INSTALACIÓN</text>';
+        s += '<text x="36" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(m.installation || trap.name) + "</text>";
+
+        s += '<text x="372" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">TIPO DE TRAMPA / DN</text>';
+        s += '<text x="372" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.trapType || "-") + " · " + (m.dn || "-")) + "</text>";
+
+        s += '<text x="752" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">NORMA / FECHA</text>';
+        s += '<text x="752" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.standard || "-") + " · " + (m.date || "-")) + "</text>";
+
+        // Row 2 cells
+        s += '<text x="36" y="' + (y0 + 91) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">PRESIÓN / TEMP. / t_nom</text>';
+        s += '<text x="36" y="' + (y0 + 107) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.pressure || "-") + " · " + (m.temperature || "-") + " · " + evalData.tNom.toFixed(2) + " mm") + "</text>";
+
+        s += '<text x="372" y="' + (y0 + 91) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">COTAS PRINCIPALES (mm)</text>';
+        s += '<text x="372" y="' + (y0 + 107) + '" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("A=" + trap.dims.A + " B=" + trap.dims.B + " C=" + trap.dims.C + " D=" + trap.dims.D + " E=" + trap.dims.E + " H=" + trap.dims.H) + "</text>";
+
+        s += '<text x="752" y="' + (y0 + 91) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">LONGITUD TOTAL / ESCALA</text>';
+        s += '<text x="752" y="' + (y0 + 107) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(totalLen + " mm · S/E (CAD)") + "</text>";
+
+        // Row 3 cells
+        const b1 = trap.branches && trap.branches.barrel;
+        const b2 = trap.branches && trap.branches.postValve;
+        s += '<text x="36" y="' + (y0 + 131) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. MITAD BARREL</text>';
+        s += '<text x="36" y="' + (y0 + 147) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(b1 && b1.enabled ? ((b1.tag || "BR-BARREL") + " " + (b1.dn || "") + " @" + b1.distance + "mm") : "Deshabilitada") + "</text>";
+
+        s += '<text x="372" y="' + (y0 + 131) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. POST-VÁLVULA</text>';
+        s += '<text x="372" y="' + (y0 + 147) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(b2 && b2.enabled ? ((b2.tag || "BR-POST-XV") + " " + (b2.dn || "") + " @" + b2.distance + "mm") : "Deshabilitada") + "</text>";
+
+        s += '<text x="752" y="' + (y0 + 131) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">EVALUACIÓN UT / FFS</text>';
+        s += '<text x="752" y="' + (y0 + 147) + '" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("t_min=" + (evalData.globalMin !== null ? evalData.globalMin.toFixed(2) + "mm" : "-") + " · Máx=" + (evalData.globalMaxLoss !== null ? evalData.globalMaxLoss.toFixed(1) + "%" : "-") + " · FFS=" + evalData.flaggedSections) + "</text>";
+
+        return s;
+      }
+
+      function renderCadPlan() {
+        const svg = document.getElementById("cadSvg");
+        const elvLayer = document.getElementById("svg-layer-elevation");
+        const isoLayer = document.getElementById("svg-layer-isometric");
+        const tbLayer = document.getElementById("svg-title-block");
+
+        if (!svg || !elvLayer || !isoLayer || !tbLayer) return;
+
+        svg.style.display = "block";
+        svg.style.minHeight = "340px";
+        if (!svg.style.width) svg.style.width = "100%";
+
+        const trap = getActiveTrap();
+        const totalLen = calcTotalLength(trap);
+        const evalData = calcUtEvaluation(trap);
+        const isIso = store.viewMode === "isometric";
+
+        const btnElv = document.getElementById("btn-view-elevation");
+        const btnIso = document.getElementById("btn-view-isometric");
+        if (btnElv) btnElv.classList.toggle("is-active", !isIso);
+        if (btnIso) btnIso.classList.toggle("is-active", isIso);
+
+        elvLayer.style.display = isIso ? "none" : "block";
+        isoLayer.style.display = isIso ? "block" : "none";
+
+        elvLayer.innerHTML = buildElevationSvg(trap, totalLen, evalData);
+        isoLayer.innerHTML = buildIsometricSvg(trap, totalLen);
+        tbLayer.innerHTML = buildTitleBlockSvg(trap, totalLen, evalData);
+
+        applyCadZoom();
+
+        const rect = svg.getBoundingClientRect();
+        if (rect.width < 120 || rect.height < 120) {
+          setDiagMessage("Aviso CAD: contenedor estrecho (" + Math.round(rect.width) + "x" + Math.round(rect.height) + "px). Use 'Redibujar Plano'.");
+        } else {
+          setDiagMessage("");
+        }
+      }
+
+      /* =======================================================================
+         6. CLEAN PRINTABLE / PDF REPORT RENDERER
          ======================================================================= */
       function renderPrintReportSheet(trap, totalLen, evalData) {
-        const sheet = document.getElementById("print-report-sheet");
         const headingEl = document.getElementById("pdf-duct-heading");
         const brandVerEl = document.getElementById("pdf-brand-ver");
         const metaEl = document.getElementById("pdf-duct-meta");
@@ -2267,9 +2507,9 @@
         const dimsWrap = document.getElementById("pdf-dims-table-wrap");
         const utWrap = document.getElementById("pdf-ut-table-wrap");
         const planSlot = document.getElementById("pdf-plan-slot");
-        const cadSvg = document.getElementById("scraper-cad-svg");
+        const cadSvg = document.getElementById("cadSvg");
 
-        if (!sheet || !headingEl || !metaEl || !dimsWrap || !utWrap) return;
+        if (!headingEl || !metaEl || !dimsWrap || !utWrap) return;
 
         const isEn = lang() === "en";
         const m = trap.meta || {};
@@ -2280,31 +2520,25 @@
         const secs = Array.isArray(trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
 
         const ductName = (m.installation && String(m.installation).trim()) || trap.name || "-";
-        headingEl.textContent = (isEn ? "PIPELINE / TRAP: " : "DUCTO / TRAMPA: ") + ductName;
+        headingEl.textContent = (isEn ? "DUCT / TRAP: " : "DUCTO / TRAMPA: ") + ductName;
         if (brandVerEl) {
           brandVerEl.textContent = "Pig Trap & UT survey by Fran SaLou · " + formatVer(store.versioning);
         }
 
         const metaEntries = [
-          [isEn ? "DN" : "DN", m.dn || "-"],
           [isEn ? "Type" : "Tipo", m.trapType || "-"],
+          ["DN", m.dn || "-"],
           [isEn ? "Code" : "Norma", m.standard || "-"],
-          [isEn ? "Rev / Ver" : "Rev / Ver", (m.revision || "-") + " (" + formatVer(store.versioning) + ")"],
-          ["t_nom", (Number.isFinite(evalData.tNom) ? evalData.tNom.toFixed(2) : "-") + " mm"],
-          [isEn ? "FFS Thr." : "Umbral FFS", (Number.isFinite(evalData.threshold) ? evalData.threshold.toFixed(1) : "-") + "%"],
-          [isEn ? "Total Len." : "Long. Total", totalLen + " mm"],
-          [isEn ? "Date" : "Fecha", m.date || "-"]
+          [isEn ? "Rev / Date" : "Rev / Fecha", (m.revision || "-") + " · " + (m.date || "-")],
+          ["t_nom", evalData.tNom.toFixed(2) + " mm"],
+          [isEn ? "FFS Limit" : "Umbral FFS", evalData.threshold.toFixed(1) + "%"],
+          [isEn ? "P / T" : "P / T", (m.pressure || "-") + " · " + (m.temperature || "-")],
+          [isEn ? "Total Len." : "Long. Total", totalLen + " mm"]
         ];
 
         metaEl.innerHTML = metaEntries
           .map(function (pair) {
-            return (
-              '<div class="pdf-meta-item"><strong>' +
-              escapeXml(pair[0]) +
-              ':</strong> <span>' +
-              escapeXml(pair[1]) +
-              "</span></div>"
-            );
+            return '<div class="pdf-meta-item"><strong>' + escapeXml(pair[0]) + ':</strong> <span>' + escapeXml(pair[1]) + "</span></div>";
           })
           .join("");
 
@@ -2394,8 +2628,22 @@
           "</tbody></table>";
       }
 
+      function refreshAll(forceUtRebuild) {
+        const trap = getActiveTrap();
+        const totalLen = calcTotalLength(trap);
+        const evalData = calcUtEvaluation(trap);
+
+        applyLocalizationAndTheme();
+        renderKpis(totalLen, evalData);
+        renderCadPlan();
+        renderUtTable(trap, evalData, Boolean(forceUtRebuild));
+        renderPrintReportSheet(trap, totalLen, evalData);
+        saveStoreSafe();
+        updateStatusBar();
+      }
+
       /* =======================================================================
-         7. EXPORTS & SVG DOWNLOAD CONFIRMATION MODAL
+         7. EXPORTS, SVG MODAL & NON-BLOCKING PWA SETUP
          ======================================================================= */
       function buildSvgFilename(trap) {
         const base = String(trap.name || "Pig_Trap_UT_survey_by_Fran_SaLou")
@@ -2406,17 +2654,21 @@
       }
 
       function downloadBlob(content, mime, filename) {
-        const blob = new Blob([content], { type: mime });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1200);
+        try {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () {
+            try { URL.revokeObjectURL(url); } catch (_e) {}
+          }, 1200);
+        } catch (_err) {
+          showNotice("Descarga no disponible en este entorno", true);
+        }
       }
 
       function openSvgConfirmModal() {
@@ -2442,7 +2694,7 @@
         closeSvgConfirmModal();
         try {
           renderCadPlan();
-          const svg = document.getElementById("scraper-cad-svg");
+          const svg = document.getElementById("cadSvg");
           if (!svg) return;
           const trap = getActiveTrap();
           const serializer = new XMLSerializer();
@@ -2453,9 +2705,9 @@
           xml = '<?xml version="1.0" encoding="UTF-8"?>\n' + xml;
           const fname = buildSvgFilename(trap);
           downloadBlob(xml, "image/svg+xml;charset=utf-8", fname);
-          notify("SVG: " + fname);
+          showNotice("SVG: " + fname);
         } catch (_err) {
-          notify("SVG error", true);
+          showNotice("Error al generar SVG", true);
         }
       }
 
@@ -2503,7 +2755,7 @@
         }
 
         downloadBlob("\uFEFF" + lines.join("\r\n"), "text/csv;charset=utf-8", buildSvgFilename(trap).replace(/\.svg$/i, ".csv"));
-        notify("CSV OK");
+        showNotice("CSV exportado");
       }
 
       function exportJson() {
@@ -2518,23 +2770,85 @@
           traps: store.traps
         };
         downloadBlob(JSON.stringify(payload, null, 2), "application/json;charset=utf-8", buildSvgFilename(trap).replace(/\.svg$/i, ".json"));
-        notify("JSON OK");
+        showNotice("Respaldo JSON exportado");
+      }
+
+      let deferredPwaPrompt = null;
+
+      function setupPwaSafely() {
+        try {
+          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+            const manifestObj = {
+              name: "Pig Trap & UT survey by Fran SaLou",
+              short_name: "Pig Trap UT",
+              start_url: "./",
+              display: "standalone",
+              theme_color: "#0369a1",
+              background_color: "#eef2f6",
+              icons: [
+                {
+                  src: document.getElementById("app-favicon") ? document.getElementById("app-favicon").getAttribute("href") : "",
+                  sizes: "192x192 512x512",
+                  type: "image/svg+xml"
+                }
+              ]
+            };
+            const mUrl = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" }));
+            const linkEl = document.getElementById("pwa-manifest-link");
+            if (linkEl) linkEl.setAttribute("href", mUrl);
+          }
+        } catch (_err) {
+          // Non-blocking fallback
+        }
+
+        window.addEventListener("beforeinstallprompt", function (e) {
+          try { e.preventDefault(); } catch (_err) {}
+          deferredPwaPrompt = e;
+          const st = document.getElementById("pwa-status-line");
+          if (st) st.textContent = "PWA: Lista para instalar";
+        });
+
+        const btnInstall = document.getElementById("btn-pwa-install");
+        if (btnInstall) {
+          btnInstall.addEventListener("click", function () {
+            if (deferredPwaPrompt && typeof deferredPwaPrompt.prompt === "function") {
+              deferredPwaPrompt.prompt();
+              deferredPwaPrompt = null;
+              return;
+            }
+            const guide = document.getElementById("pwa-guide-box");
+            if (guide) guide.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            showNotice(lang() === "en" ? "Use browser menu to Add to Home screen" : "Use el menú del navegador para agregar a pantalla de inicio");
+          });
+        }
+
+        try {
+          if ("serviceWorker" in navigator && typeof Blob !== "undefined" && typeof URL !== "undefined") {
+            const swScript =
+              'self.addEventListener("install",function(){self.skipWaiting();});' +
+              'self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim());});';
+            const swUrl = URL.createObjectURL(new Blob([swScript], { type: "application/javascript" }));
+            navigator.serviceWorker.register(swUrl, { scope: "./" }).then(function () {
+              const st = document.getElementById("pwa-status-line");
+              if (st) st.textContent = "PWA: Activa · SW registrado";
+            }).catch(function () {
+              const st = document.getElementById("pwa-status-line");
+              if (st) st.textContent = "PWA: Modo navegador seguro";
+            });
+          }
+        } catch (_err) {
+          // Never block UI
+        }
       }
 
       /* =======================================================================
-         8. EVENT BINDINGS & STARTUP
+         8. EVENT BINDINGS & SAFE INITIALIZATION
          ======================================================================= */
+      let eventsBound = false;
+
       function bindEvents() {
-        // Quick nav scroll & active tab highlight
-        document.querySelectorAll("[data-scroll-target]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            const targetId = btn.getAttribute("data-scroll-target");
-            const targetEl = targetId ? document.getElementById(targetId) : null;
-            document.querySelectorAll(".nav-tab-btn").forEach(function (b) { b.classList.remove("is-active"); });
-            btn.classList.add("is-active");
-            if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-        });
+        if (eventsBound) return;
+        eventsBound = true;
 
         // Language & Theme
         const langSel = document.getElementById("pref-lang");
@@ -2543,7 +2857,7 @@
             store.preferences.lang = langSel.value === "en" ? "en" : "es";
             bumpVersion("patch", "Idioma: " + store.preferences.lang.toUpperCase());
             refreshAll(true);
-            notify(store.preferences.lang.toUpperCase());
+            showNotice(store.preferences.lang.toUpperCase());
           });
         }
 
@@ -2554,7 +2868,7 @@
             store.preferences.theme = next;
             bumpVersion("patch", "Tema: " + next);
             refreshAll(false);
-            notify(next);
+            showNotice(next);
           });
         }
 
@@ -2563,7 +2877,7 @@
           btnBumpMinor.addEventListener("click", function () {
             bumpVersion("minor", "Hito manual");
             refreshAll(false);
-            notify(formatVer(store.versioning));
+            showNotice(formatVer(store.versioning));
           });
         }
 
@@ -2576,7 +2890,7 @@
             syncTrapInputs(trap);
             bumpVersion("patch", "Trampa: " + trap.name);
             refreshAll(true);
-            notify(trap.name);
+            showNotice(trap.name);
           });
         }
 
@@ -2597,7 +2911,7 @@
             syncTrapInputs(fresh);
             bumpVersion("minor", "Nueva trampa: " + fresh.name);
             refreshAll(true);
-            notify("+ " + fresh.name);
+            showNotice("+ " + fresh.name);
           });
         }
 
@@ -2617,7 +2931,7 @@
             syncTrapInputs(copy);
             bumpVersion("minor", "Duplicada: " + copy.name);
             refreshAll(true);
-            notify("Copia: " + copy.name);
+            showNotice("Copia: " + copy.name);
           });
         }
 
@@ -2625,7 +2939,7 @@
         if (btnDel) {
           btnDel.addEventListener("click", function () {
             if (store.traps.length <= 1) {
-              notify("Mínimo 1 trampa", true);
+              showNotice("Mínimo 1 trampa", true);
               return;
             }
             const curr = getActiveTrap();
@@ -2636,7 +2950,7 @@
             syncTrapInputs(nextTrap);
             bumpVersion("minor", "Eliminada: " + curr.name);
             refreshAll(true);
-            notify("Activa: " + nextTrap.name);
+            showNotice("Activa: " + nextTrap.name);
           });
         }
 
@@ -2660,14 +2974,14 @@
             populateTrapSelect();
             syncTrapInputs(getActiveTrap());
             refreshAll(true);
-            notify("Base restaurada");
+            showNotice("Base restaurada");
           });
         }
 
         // Metadata inputs
         document.querySelectorAll("[data-meta]").forEach(function (el) {
           const onMeta = function () {
-            if (isSyncingDom) return;
+            if (isSyncingInputs) return;
             const trap = getActiveTrap();
             const key = el.getAttribute("data-meta");
             if (!key) return;
@@ -2692,16 +3006,18 @@
             renderKpis(totalLen, evalData);
             renderCadPlan();
             renderUtTable(trap, evalData, false);
-            updatePersistenceBar(saveStore());
+            renderPrintReportSheet(trap, totalLen, evalData);
+            saveStoreSafe();
+            updateStatusBar();
           };
           el.addEventListener("input", onMeta);
           el.addEventListener("change", onMeta);
         });
 
-        // Dimensions A-H
+        // Dimensions A-H: direct state update without re-rendering active input
         document.querySelectorAll("[data-dim]").forEach(function (el) {
           const onDim = function () {
-            if (isSyncingDom) return;
+            if (isSyncingInputs) return;
             const trap = getActiveTrap();
             const key = el.getAttribute("data-dim");
             if (!key) return;
@@ -2713,16 +3029,18 @@
             const evalData = calcUtEvaluation(trap);
             renderKpis(totalLen, evalData);
             renderCadPlan();
-            updatePersistenceBar(saveStore());
+            renderPrintReportSheet(trap, totalLen, evalData);
+            saveStoreSafe();
+            updateStatusBar();
           };
           el.addEventListener("input", onDim);
           el.addEventListener("change", onDim);
         });
 
-        // Configurable branches
+        // Configurable branches (mid-barrel & post-valve)
         document.querySelectorAll("[data-branch]").forEach(function (el) {
           const onBranch = function () {
-            if (isSyncingDom) return;
+            if (isSyncingInputs) return;
             const trap = getActiveTrap();
             const path = el.getAttribute("data-branch");
             if (!path || path.indexOf(".") === -1) return;
@@ -2739,8 +3057,12 @@
               bObj[parts[1]] = el.value;
             }
             bumpVersion("patch", "Derivación " + parts[0]);
+            const totalLen = calcTotalLength(trap);
+            const evalData = calcUtEvaluation(trap);
             renderCadPlan();
-            updatePersistenceBar(saveStore());
+            renderPrintReportSheet(trap, totalLen, evalData);
+            saveStoreSafe();
+            updateStatusBar();
           };
           el.addEventListener("input", onBranch);
           el.addEventListener("change", onBranch);
@@ -2753,14 +3075,16 @@
           btnElv.addEventListener("click", function () {
             store.viewMode = "elevation";
             renderCadPlan();
-            updatePersistenceBar(saveStore());
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
         if (btnIso) {
           btnIso.addEventListener("click", function () {
             store.viewMode = "isometric";
             renderCadPlan();
-            updatePersistenceBar(saveStore());
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
 
@@ -2771,42 +3095,45 @@
           btnZIn.addEventListener("click", function () {
             store.zoomScale = Math.min(150, toFiniteNum(store.zoomScale, 100) + 15);
             applyCadZoom();
-            updatePersistenceBar(saveStore());
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
         if (btnZOut) {
           btnZOut.addEventListener("click", function () {
             store.zoomScale = Math.max(80, toFiniteNum(store.zoomScale, 100) - 15);
             applyCadZoom();
-            updatePersistenceBar(saveStore());
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
         if (btnZReset) {
           btnZReset.addEventListener("click", function () {
             store.zoomScale = 100;
             applyCadZoom();
-            updatePersistenceBar(saveStore());
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
 
         const btnRedraw = document.getElementById("btn-force-redraw");
         if (btnRedraw) {
           btnRedraw.addEventListener("click", function () {
-            const svg = document.getElementById("scraper-cad-svg");
+            const svg = document.getElementById("cadSvg");
             if (svg) {
               svg.style.display = "block";
               svg.style.width = "100%";
               svg.style.minWidth = "680px";
-              svg.style.minHeight = "380px";
+              svg.style.minHeight = "340px";
             }
             renderCadPlan();
             const r = svg ? svg.getBoundingClientRect() : { width: 0, height: 0 };
-            setDiagMessage("Redibujado OK · SVG=" + Math.round(r.width) + "x" + Math.round(r.height) + "px");
-            notify("Redibujado OK");
+            setDiagMessage("Plano redibujado · SVG=" + Math.round(r.width) + "x" + Math.round(r.height) + "px");
+            showNotice("Plano redibujado");
           });
         }
 
-        // Unobstructed UT matrix input handling
+        // Unobstructed UT matrix input handling (updates state & summary cells without recreating active input)
         const utTbody = document.getElementById("ut-tbody");
         if (utTbody) {
           utTbody.addEventListener("input", function (ev) {
@@ -2837,7 +3164,9 @@
             for (let r = 0; r < CLOCK_ROWS.length; r++) {
               updateUtRowCellsAndBadge(rows[r], evalData.rows[r], evalData.tNom, evalData.threshold);
             }
-            updatePersistenceBar(saveStore());
+            renderPrintReportSheet(trap, totalLen, evalData);
+            saveStoreSafe();
+            updateStatusBar();
           });
         }
 
@@ -2857,7 +3186,7 @@
             }
             bumpVersion("patch", "+Punto UT " + key);
             refreshAll(true);
-            notify("+ " + key);
+            showNotice("+ " + key);
           });
         }
 
@@ -2865,9 +3194,9 @@
         if (btnSave) {
           btnSave.addEventListener("click", function () {
             bumpVersion("patch", "Guardado");
-            const ok = saveStore();
-            updatePersistenceBar(ok);
-            notify(ok ? "Guardado" : "Memoria OK", !ok);
+            const ok = saveStoreSafe();
+            updateStatusBar();
+            showNotice(ok ? "Guardado" : "Guardado en memoria", !ok);
           });
         }
 
@@ -2878,7 +3207,7 @@
             trap.ut = createEmptyUt(trap.utSections);
             bumpVersion("patch", "UT limpiado");
             refreshAll(true);
-            notify("UT limpiado");
+            showNotice("UT limpiado");
           });
         }
 
@@ -2911,7 +3240,7 @@
               renderPrintReportSheet(trap, calcTotalLength(trap), calcUtEvaluation(trap));
               window.print();
             } catch (_err) {
-              notify("Print", true);
+              showNotice("Impresión no disponible", true);
             }
           });
         }
@@ -2927,31 +3256,42 @@
         });
       }
 
-      function init() {
+      let appInitialized = false;
+
+      function initSafe() {
+        if (appInitialized) {
+          renderCadPlan();
+          return;
+        }
         try {
+          store = loadStoreSafe();
           populateTrapSelect();
           syncTrapInputs(getActiveTrap());
           bindEvents();
-          bindPwaInstallEvents();
-          registerOfflineServiceWorker();
           refreshAll(true);
+          appInitialized = true;
+          setupPwaSafely();
         } catch (err) {
           store = createDefaultStore();
+          usingMemoryFallback = true;
           populateTrapSelect();
           syncTrapInputs(getActiveTrap());
           bindEvents();
-          bindPwaInstallEvents();
-          registerOfflineServiceWorker();
           refreshAll(true);
-          setDiagMessage("Recuperado: " + (err && err.message ? err.message : "estado base"));
+          appInitialized = true;
+          setDiagMessage("Recuperado en memoria: " + (err && err.message ? err.message : "estado base"));
         }
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener("DOMContentLoaded", initSafe);
       } else {
-        init();
+        initSafe();
       }
+      window.addEventListener("load", function () {
+        initSafe();
+        renderCadPlan();
+      });
     })();
   </script>
 </body>
