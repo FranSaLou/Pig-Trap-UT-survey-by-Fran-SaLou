@@ -53,6 +53,9 @@
       --cad-accent: #0369a1;
       --cad-fill-light: #f8fafc;
       --cad-fill-mid: #e2e8f0;
+      --cad-soil: #d6c3a5;
+      --cad-soil-dark: #b59b72;
+      --cad-soil-stroke: #6e5838;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -92,6 +95,9 @@
       --cad-accent: #38bdf8;
       --cad-fill-light: #1e293b;
       --cad-fill-mid: #334155;
+      --cad-soil: #3b2d1f;
+      --cad-soil-dark: #261c12;
+      --cad-soil-stroke: #a6855b;
       --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
@@ -126,6 +132,9 @@
       --cad-accent: #38bdf8;
       --cad-fill-light: #111827;
       --cad-fill-mid: #1f2937;
+      --cad-soil: #292014;
+      --cad-soil-dark: #17110a;
+      --cad-soil-stroke: #fde047;
       --shadow-sm: none;
     }
 
@@ -425,8 +434,8 @@
     .cad-viewport {
       width: 100%;
       min-width: 260px;
-      min-height: 360px;
-      max-height: 700px;
+      min-height: 440px;
+      max-height: 820px;
       overflow: auto;
       background: var(--bg-subtle);
       background-image:
@@ -441,7 +450,7 @@
     #cadSvg {
       display: block !important;
       visibility: visible !important;
-      min-height: 360px;
+      min-height: 440px;
       width: 100%;
       height: auto;
       background-color: var(--cad-bg);
@@ -715,19 +724,6 @@
        ========================================================================= */
     #printReport {
       display: none;
-    }
-
-    body.is-printing .no-print,
-    body.is-printing .modal-backdrop,
-    body.is-printing #appRoot {
-      display: none !important;
-    }
-
-    body.is-printing #printReport {
-      display: block !important;
-      width: 100%;
-      background: #ffffff;
-      color: #0f172a;
     }
 
     @media print {
@@ -1017,18 +1013,18 @@
       </div>
     </section>
 
-    <!-- 2. SVG CAD TECHNICAL PLAN (#cadSvg WITH IMMEDIATE INLINE FALLBACK) -->
+    <!-- 2. SVG CAD TECHNICAL PLAN (#cadSvg — ENLARGED LATERAL VIEW WITH SOIL ENTRY) -->
     <section class="card" id="secCad">
       <div class="card-header">
         <div>
           <h2 id="cadTitleText" class="card-title">Plano Técnico Vectorial CAD — Trampa Scraper</h2>
           <p id="cadSubText" class="card-subtitle">
-            Cotas A–H (mm), derivación a mitad del barrel, derivación después de la válvula y cajetín de ingeniería
+            Vista lateral ampliada · Cotas A–H (mm), derivación a mitad del barrel, derivación después de la válvula e ingreso del ducto a tierra
           </p>
         </div>
         <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
           <div class="btn-group" role="group" aria-label="Vista del plano CAD">
-            <button id="btnViewElevation" type="button" class="btn is-active">Elevación Acotada</button>
+            <button id="btnViewElevation" type="button" class="btn is-active">Vista Lateral Acotada</button>
             <button id="btnViewSchematic" type="button" class="btn">Esquemático / Isométrico</button>
           </div>
           <div class="btn-group" role="group" aria-label="Zoom del plano CAD">
@@ -1043,14 +1039,14 @@
       <div id="cadViewport" class="cad-viewport">
         <svg
           id="cadSvg"
-          viewBox="0 0 1160 540"
+          viewBox="0 0 1240 660"
           width="100%"
-          height="440"
+          height="540"
           preserveAspectRatio="xMidYMid meet"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Plano técnico CAD de trampa scraper"
-          style="display:block;min-height:360px;width:100%;height:auto;"
+          aria-label="Plano técnico CAD lateral de trampa scraper con ingreso del ducto a tierra"
+          style="display:block;min-height:440px;width:100%;height:auto;"
         >
           <defs>
             <marker id="arrowDim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -1059,28 +1055,16 @@
             <marker id="arrowFlow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
             </marker>
+            <pattern id="soilHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <rect width="14" height="14" fill="var(--cad-soil)" />
+              <line x1="0" y1="0" x2="0" y2="14" stroke="var(--cad-soil-dark)" stroke-width="1.4" opacity="0.65" />
+              <circle cx="5" cy="8" r="1.2" fill="var(--cad-soil-stroke)" opacity="0.55" />
+              <circle cx="11" cy="3" r="0.9" fill="var(--cad-soil-stroke)" opacity="0.45" />
+            </pattern>
           </defs>
 
-          <!-- Immediate inline fallback geometry rendered before JS executes -->
-          <rect x="6" y="6" width="1148" height="528" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />
-          <rect x="12" y="12" width="1136" height="516" fill="none" stroke="var(--cad-muted)" stroke-width="1" />
-          <g id="svgFallbackPlan">
-            <line x1="36" y1="178" x2="960" y2="178" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="10 4 2 4" />
-            <rect x="64" y="142" width="120" height="72" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="124" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">BARREL A</text>
-            <polygon points="184,142 264,155 264,201 184,214" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="224" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">RED. B</text>
-            <rect x="264" y="155" width="130" height="46" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="329" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">MENOR C</text>
-            <rect x="394" y="149" width="96" height="58" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="442" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">VÁLV. D</text>
-            <rect x="490" y="155" width="230" height="46" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="605" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">EXT. E</text>
-            <rect x="720" y="155" width="140" height="46" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />
-            <text x="790" y="182" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">SALIDA H</text>
-            <rect x="24" y="352" width="1112" height="164" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />
-            <text x="36" y="376" font-size="12" font-weight="800" fill="var(--cad-stroke)">PLANO TÉCNICO CAD · Pig Trap &amp; UT survey by Fran SaLou</text>
-          </g>
+          <rect x="6" y="6" width="1228" height="648" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />
+          <rect x="12" y="12" width="1216" height="636" fill="none" stroke="var(--cad-muted)" stroke-width="1" />
 
           <g id="svgLayerElevation"></g>
           <g id="svgLayerSchematic" style="display: none;"></g>
@@ -1382,8 +1366,8 @@
           lblMetaPress: "Presión de Operación / Diseño",
           lblMetaTemp: "Temperatura de Operación",
           cadTitle: "Plano Técnico Vectorial CAD — Trampa Scraper",
-          cadSub: "Cotas A–H (mm), derivación a mitad del barrel, derivación después de la válvula y cajetín de ingeniería",
-          viewElevation: "Elevación Acotada",
+          cadSub: "Vista lateral ampliada · Cotas A–H (mm), derivación a mitad del barrel, derivación después de la válvula e ingreso del ducto a tierra",
+          viewElevation: "Vista Lateral Acotada",
           viewSchematic: "Esquemático / Isométrico",
           forceRedraw: "Redibujar Plano",
           dimsTitle: "Cotas de la Trampa (A–H, mm) y Derivaciones",
@@ -1472,8 +1456,8 @@
           lblMetaPress: "Operating / Design Pressure",
           lblMetaTemp: "Operating Temperature",
           cadTitle: "CAD Vector Technical Plan — Pig Trap",
-          cadSub: "Dimensions A–H (mm), mid-barrel branch, post-valve branch, and engineering title block",
-          viewElevation: "Elevation",
+          cadSub: "Enlarged lateral view · Dimensions A–H (mm), mid-barrel branch, post-valve branch, and pipeline entry into soil",
+          viewElevation: "Lateral Elevation",
           viewSchematic: "Schematic / Isometric",
           forceRedraw: "Redraw Plan",
           dimsTitle: "Trap Dimensions (A–H, mm) & Branches",
@@ -2241,7 +2225,7 @@
       }
 
       /* =======================================================================
-         5. VECTOR CAD DRAWING (renderCAD())
+         5. VECTOR CAD DRAWING (ENLARGED LATERAL VIEW + SOIL ENTRY, viewBox 1240x660)
          ======================================================================= */
       function setCadDiagMessage(msg) {
         const box = document.getElementById("cadDiagBox");
@@ -2262,15 +2246,15 @@
         svg.style.display = "block";
         svg.style.visibility = "visible";
         svg.style.width = zoom + "%";
-        svg.style.minHeight = "360px";
+        svg.style.minHeight = "440px";
         svg.style.height = "auto";
         setText("btnZoomReset", zoom + "%");
       }
 
       function drawDimLine(x1, y, x2, label) {
         let out = "";
-        out += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="var(--cad-accent)" stroke-width="1.35" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />';
-        out += '<text x="' + ((x1 + x2) / 2) + '" y="' + (y + 13) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(label) + "</text>";
+        out += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="var(--cad-accent)" stroke-width="1.45" marker-start="url(#arrowDim)" marker-end="url(#arrowDim)" />';
+        out += '<text x="' + ((x1 + x2) / 2) + '" y="' + (y + 14) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(label) + "</text>";
         return out;
       }
 
@@ -2279,94 +2263,139 @@
         const mid = trap.midBarrelBranch || {};
         const post = trap.postValveBranch || {};
 
-        const wA = Math.max(56, Math.min(128, toSafeNumber(d.A, 470) * 0.11));
-        const wB = Math.max(46, Math.min(92, toSafeNumber(d.B, 340) * 0.12));
-        const wC = Math.max(60, Math.min(132, toSafeNumber(d.C, 580) * 0.10));
-        const wD = Math.max(64, Math.min(122, toSafeNumber(d.D, 1130) * 0.08));
-        const wE = Math.max(92, Math.min(220, toSafeNumber(d.E, 5940) * 0.026));
-        const wH = Math.max(74, Math.min(150, toSafeNumber(d.H, 1700) * 0.06));
+        // Enlarged lateral proportions inside 1240x660 viewBox
+        const wA = Math.max(76, Math.min(156, toSafeNumber(d.A, 470) * 0.145));
+        const wB = Math.max(60, Math.min(112, toSafeNumber(d.B, 340) * 0.15));
+        const wC = Math.max(78, Math.min(162, toSafeNumber(d.C, 580) * 0.13));
+        const wD = Math.max(82, Math.min(146, toSafeNumber(d.D, 1130) * 0.095));
+        const wE = Math.max(115, Math.min(245, toSafeNumber(d.E, 5940) * 0.03));
+        const wH = Math.max(76, Math.min(148, toSafeNumber(d.H, 1700) * 0.055));
 
-        const x0 = 58;
-        const yMid = 178;
-        const rMaj = 36;
-        const rMin = 23;
+        const x0 = 92;
+        const yMid = 198;
+        const rMaj = 46;
+        const rMin = 29;
 
         const xA1 = x0 + wA;
         const xB1 = xA1 + wB;
         const xC1 = xB1 + wC;
         const xD1 = xC1 + wD;
         const xE1 = xD1 + wE;
-        const xEnd = xE1 + wH;
+        const xTrapEnd = xE1 + wH;
+
+        // Soil / Earth entry zone to the right of the trap outlet
+        const yGrade = 324;
+        const xSoilStart = xTrapEnd + 52;
+        const xSoilEnd = 1212;
+        const yBuriedPipe = 398;
+        const rBuried = 24;
 
         let s = "";
-        s += '<line x1="26" y1="' + yMid + '" x2="' + (xEnd + 28) + '" y2="' + yMid + '" stroke="var(--cad-muted)" stroke-width="1" stroke-dasharray="10 4 2 4" />';
+        s += '<text x="32" y="34" font-size="11.5" font-weight="800" fill="var(--cad-accent)">VISTA LATERAL EN ELEVACIÓN (AMPLIADA) · INGRESO DE DUCTO A TIERRA</text>';
 
-        // Closure cap
-        s += '<rect x="' + (x0 - 15) + '" y="' + (yMid - rMaj - 4) + '" width="15" height="' + (rMaj * 2 + 8) + '" rx="3" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<text x="' + (x0 - 7) + '" y="' + (yMid - rMaj - 10) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">CIERRE</text>';
+        // Centerline
+        s += '<line x1="34" y1="' + yMid + '" x2="' + (xTrapEnd + 18) + '" y2="' + yMid + '" stroke="var(--cad-muted)" stroke-width="1.1" stroke-dasharray="12 4 2 4" />';
+
+        // Support saddles under trap
+        const saddleXs = [x0 + wA * 0.45, xB1 + wC * 0.5, xD1 + wE * 0.55];
+        for (let i = 0; i < saddleXs.length; i++) {
+          const sx = saddleXs[i];
+          const syTop = i === 0 ? yMid + rMaj : yMid + rMin;
+          s += '<rect x="' + (sx - 12) + '" y="' + syTop + '" width="24" height="' + (yGrade - syTop) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="1.8" />';
+          s += '<line x1="' + (sx - 20) + '" y1="' + yGrade + '" x2="' + (sx + 20) + '" y2="' + yGrade + '" stroke="var(--cad-stroke)" stroke-width="2.4" />';
+        }
+
+        // Closure cap & quick-opening door
+        s += '<rect x="' + (x0 - 20) + '" y="' + (yMid - rMaj - 6) + '" width="20" height="' + (rMaj * 2 + 12) + '" rx="4" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.4" />';
+        s += '<line x1="' + (x0 - 26) + '" y1="' + (yMid - rMaj - 10) + '" x2="' + (x0 - 26) + '" y2="' + (yMid + rMaj + 10) + '" stroke="var(--cad-stroke)" stroke-width="2.2" />';
+        s += '<text x="' + (x0 - 10) + '" y="' + (yMid - rMaj - 14) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">CIERRE</text>';
 
         // A: Major barrel
-        s += '<rect x="' + x0 + '" y="' + (yMid - rMaj) + '" width="' + wA + '" height="' + (rMaj * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<text x="' + (x0 + wA / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">BARREL A</text>';
+        s += '<rect x="' + x0 + '" y="' + (yMid - rMaj) + '" width="' + wA + '" height="' + (rMaj * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<text x="' + (x0 + wA / 2) + '" y="' + (yMid - 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">BARREL</text>';
+        s += '<text x="' + (x0 + wA / 2) + '" y="' + (yMid + 11) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-accent)">TRAMO A</text>';
 
         // B: Reducer
-        s += '<polygon points="' + xA1 + ',' + (yMid - rMaj) + ' ' + xB1 + ',' + (yMid - rMin) + ' ' + xB1 + ',' + (yMid + rMin) + ' ' + xA1 + ',' + (yMid + rMaj) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<text x="' + (xA1 + wB / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">RED. B</text>';
+        s += '<polygon points="' + xA1 + ',' + (yMid - rMaj) + ' ' + xB1 + ',' + (yMid - rMin) + ' ' + xB1 + ',' + (yMid + rMin) + ' ' + xA1 + ',' + (yMid + rMaj) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<text x="' + (xA1 + wB / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">RED. B</text>';
 
         // C: Minor barrel
-        s += '<rect x="' + xB1 + '" y="' + (yMid - rMin) + '" width="' + wC + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<text x="' + (xB1 + wC / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">MENOR C</text>';
+        s += '<rect x="' + xB1 + '" y="' + (yMid - rMin) + '" width="' + wC + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<text x="' + (xB1 + wC / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">MENOR C</text>';
 
         // D: Main valve
-        s += '<rect x="' + xC1 + '" y="' + (yMid - rMin - 6) + '" width="' + wD + '" height="' + (rMin * 2 + 12) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<polygon points="' + xC1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xC1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.25" stroke="var(--cad-stroke)" stroke-width="1.5" />';
-        s += '<polygon points="' + xD1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xD1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.25" stroke="var(--cad-stroke)" stroke-width="1.5" />';
-        s += '<text x="' + (xC1 + wD / 2) + '" y="' + (yMid - rMin - 12) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">VÁLV. D</text>';
+        s += '<rect x="' + xC1 + '" y="' + (yMid - rMin - 8) + '" width="' + wD + '" height="' + (rMin * 2 + 16) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<polygon points="' + xC1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xC1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.28" stroke="var(--cad-stroke)" stroke-width="1.6" />';
+        s += '<polygon points="' + xD1 + ',' + (yMid - rMin) + ' ' + (xC1 + wD / 2) + ',' + yMid + ' ' + xD1 + ',' + (yMid + rMin) + '" fill="var(--cad-accent)" opacity="0.28" stroke="var(--cad-stroke)" stroke-width="1.6" />';
+        s += '<line x1="' + (xC1 + wD / 2) + '" y1="' + (yMid - rMin - 8) + '" x2="' + (xC1 + wD / 2) + '" y2="' + (yMid - rMin - 24) + '" stroke="var(--cad-stroke)" stroke-width="2.2" />';
+        s += '<rect x="' + (xC1 + wD / 2 - 14) + '" y="' + (yMid - rMin - 34) + '" width="28" height="10" rx="2" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />';
+        s += '<text x="' + (xC1 + wD / 2) + '" y="' + (yMid - rMin - 40) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">VÁLV. D</text>';
 
         // E: Extension
-        s += '<rect x="' + xD1 + '" y="' + (yMid - rMin) + '" width="' + wE + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<text x="' + (xD1 + wE / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="var(--cad-stroke)">EXT. E</text>';
+        s += '<rect x="' + xD1 + '" y="' + (yMid - rMin) + '" width="' + wE + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<text x="' + (xD1 + wE / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">EXT. E</text>';
 
-        // H: Outlet
-        s += '<rect x="' + xE1 + '" y="' + (yMid - rMin) + '" width="' + wH + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />';
-        s += '<line x1="' + xE1 + '" y1="' + yMid + '" x2="' + (xEnd - 8) + '" y2="' + yMid + '" stroke="var(--cad-accent)" stroke-width="2" marker-end="url(#arrowFlow)" />';
-        s += '<text x="' + (xE1 + wH / 2) + '" y="' + (yMid + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">SALIDA H</text>';
+        // H: Outlet lateral run before bend into earth
+        s += '<rect x="' + xE1 + '" y="' + (yMid - rMin) + '" width="' + wH + '" height="' + (rMin * 2) + '" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<line x1="' + (xE1 + 10) + '" y1="' + yMid + '" x2="' + (xTrapEnd - 10) + '" y2="' + yMid + '" stroke="var(--cad-accent)" stroke-width="2.2" marker-end="url(#arrowFlow)" />';
+        s += '<text x="' + (xE1 + wH / 2) + '" y="' + (yMid - rMin - 10) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">SALIDA H</text>';
+
+        // Soil / Ground block & buried pipeline entry
+        s += '<rect x="' + xSoilStart + '" y="' + yGrade + '" width="' + (xSoilEnd - xSoilStart) + '" height="' + (456 - yGrade) + '" fill="url(#soilHatch)" stroke="var(--cad-soil-stroke)" stroke-width="1.8" />';
+        s += '<line x1="32" y1="' + yGrade + '" x2="' + xSoilEnd + '" y2="' + yGrade + '" stroke="var(--cad-soil-stroke)" stroke-width="2.6" />';
+        s += '<text x="' + ((xSoilStart + xSoilEnd) / 2) + '" y="' + (yGrade - 8) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-soil-stroke)">NIVEL DE TERRENO / TIERRA</text>';
+        s += '<text x="' + ((xSoilStart + xSoilEnd) / 2) + '" y="' + (yGrade + 18) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">SUELO / ZANJA</text>';
+
+        // Elbow / transition from trap outlet (xTrapEnd, yMid) down into soil at (xSoilStart + 44, yBuriedPipe)
+        const xElbow = xSoilStart + 44;
+        const xBuriedRight = xSoilEnd - 18;
+        s += '<path d="M ' + xTrapEnd + ' ' + (yMid - rMin) + ' L ' + (xElbow - rBuried) + ' ' + (yMid - rMin) + ' Q ' + (xElbow + rBuried) + ' ' + (yMid - rMin) + ' ' + (xElbow + rBuried) + ' ' + (yBuriedPipe + rBuried) + ' L ' + xBuriedRight + ' ' + (yBuriedPipe + rBuried) + '" fill="none" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<path d="M ' + xTrapEnd + ' ' + (yMid + rMin) + ' L ' + (xElbow - rBuried) + ' ' + (yMid + rMin) + ' Q ' + (xElbow - rBuried) + ' ' + (yMid + rMin) + ' ' + (xElbow - rBuried) + ' ' + (yBuriedPipe + rBuried) + '" fill="none" stroke="var(--cad-stroke)" stroke-width="2.3" />';
+        s += '<path d="M ' + xTrapEnd + ' ' + (yMid - rMin + 2) + ' L ' + (xElbow - rBuried + 2) + ' ' + (yMid - rMin + 2) + ' Q ' + (xElbow + rBuried - 2) + ' ' + (yMid - rMin + 2) + ' ' + (xElbow + rBuried - 2) + ' ' + (yBuriedPipe + rBuried - 2) + ' L ' + xBuriedRight + ' ' + (yBuriedPipe + rBuried - 2) + ' L ' + xBuriedRight + ' ' + (yBuriedPipe + rBuried - 2) + '" fill="var(--cad-fill-light)" stroke="none" />';
+
+        // Buried pipe segment inside soil
+        s += '<rect x="' + (xElbow - rBuried) + '" y="' + (yBuriedPipe - rBuried) + '" width="' + (xBuriedRight - (xElbow - rBuried)) + '" height="' + (rBuried * 2) + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.2" />';
+        s += '<line x1="' + xTrapEnd + '" y1="' + yMid + '" x2="' + (xElbow - 4) + '" y2="' + yMid + '" stroke="var(--cad-accent)" stroke-width="2" stroke-dasharray="5 3" />';
+        s += '<line x1="' + (xElbow - 4) + '" y1="' + yMid + '" x2="' + (xElbow - 4) + '" y2="' + (yBuriedPipe - 8) + '" stroke="var(--cad-accent)" stroke-width="2" marker-end="url(#arrowFlow)" />';
+        s += '<line x1="' + (xElbow + 8) + '" y1="' + yBuriedPipe + '" x2="' + (xBuriedRight - 10) + '" y2="' + yBuriedPipe + '" stroke="var(--cad-accent)" stroke-width="2.2" marker-end="url(#arrowFlow)" />';
+        s += '<text x="' + ((xElbow + xBuriedRight) / 2) + '" y="' + (yBuriedPipe + 4) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">DUCTO ENTERRADO</text>';
+        s += '<text x="' + ((xSoilStart + xSoilEnd) / 2) + '" y="' + (yBuriedPipe + rBuried + 18) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-soil-stroke)">INGRESO A TIERRA / TAPADA</text>';
 
         // Bypass loop (F & G)
-        const yBypass = yMid + 72;
+        const yBypass = yMid + 84;
         const xBypStart = x0 + wA * 0.35;
         const xBypEnd = xD1 + wE * 0.45;
-        s += '<path d="M ' + xBypStart + ' ' + (yMid + rMaj) + ' L ' + xBypStart + ' ' + yBypass + ' L ' + xBypEnd + ' ' + yBypass + ' L ' + xBypEnd + ' ' + (yMid + rMin) + '" fill="none" stroke="var(--cad-accent)" stroke-width="2.2" />';
-        s += '<text x="' + ((xBypStart + xBypEnd) / 2) + '" y="' + (yBypass - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-accent)">BYPASS (F=' + toSafeNumber(d.F, 0) + ' · G=' + toSafeNumber(d.G, 0) + ')</text>';
+        s += '<path d="M ' + xBypStart + ' ' + (yMid + rMaj) + ' L ' + xBypStart + ' ' + yBypass + ' L ' + xBypEnd + ' ' + yBypass + ' L ' + xBypEnd + ' ' + (yMid + rMin) + '" fill="none" stroke="var(--cad-accent)" stroke-width="2.3" />';
+        s += '<text x="' + ((xBypStart + xBypEnd) / 2) + '" y="' + (yBypass - 6) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-accent)">BYPASS (F=' + toSafeNumber(d.F, 0) + ' · G=' + toSafeNumber(d.G, 0) + ')</text>';
 
         // Mid-barrel branch
         if (mid.enabled) {
           const xBrMid = x0 + wA * 0.5;
-          s += '<line x1="' + xBrMid + '" y1="' + (yMid - rMaj) + '" x2="' + xBrMid + '" y2="' + (yMid - rMaj - 28) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
-          s += '<circle cx="' + xBrMid + '" cy="' + (yMid - rMaj - 28) + '" r="3.5" fill="var(--cad-accent)" />';
-          s += '<text x="' + xBrMid + '" y="' + (yMid - rMaj - 34) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((mid.tag || "BR-MID") + " " + (mid.size || "") + " @" + toSafeNumber(mid.distance, 0)) + "</text>";
+          s += '<line x1="' + xBrMid + '" y1="' + (yMid - rMaj) + '" x2="' + xBrMid + '" y2="' + (yMid - rMaj - 32) + '" stroke="var(--cad-accent)" stroke-width="2.4" />';
+          s += '<circle cx="' + xBrMid + '" cy="' + (yMid - rMaj - 32) + '" r="4" fill="var(--cad-accent)" />';
+          s += '<text x="' + xBrMid + '" y="' + (yMid - rMaj - 39) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((mid.tag || "BR-MID") + " " + (mid.size || "") + " @" + toSafeNumber(mid.distance, 0)) + "</text>";
         }
 
         // Post-valve branch
         if (post.enabled) {
           const ratio = Math.min(0.75, Math.max(0.15, toSafeNumber(post.distance, 0) / Math.max(1, toSafeNumber(d.E, 1) + toSafeNumber(d.H, 1))));
           const xBrPost = xD1 + (wE + wH) * ratio;
-          s += '<line x1="' + xBrPost + '" y1="' + (yMid - rMin) + '" x2="' + xBrPost + '" y2="' + (yMid - rMin - 26) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
-          s += '<circle cx="' + xBrPost + '" cy="' + (yMid - rMin - 26) + '" r="3.5" fill="var(--cad-accent)" />';
-          s += '<text x="' + xBrPost + '" y="' + (yMid - rMin - 32) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((post.tag || "BR-POST-XV") + " " + (post.size || "") + " @" + toSafeNumber(post.distance, 0)) + "</text>";
+          s += '<line x1="' + xBrPost + '" y1="' + (yMid - rMin) + '" x2="' + xBrPost + '" y2="' + (yMid - rMin - 30) + '" stroke="var(--cad-accent)" stroke-width="2.4" />';
+          s += '<circle cx="' + xBrPost + '" cy="' + (yMid - rMin - 30) + '" r="4" fill="var(--cad-accent)" />';
+          s += '<text x="' + xBrPost + '" y="' + (yMid - rMin - 37) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((post.tag || "BR-POST-XV") + " " + (post.size || "") + " @" + toSafeNumber(post.distance, 0)) + "</text>";
         }
 
         // Dimension lines
-        const yDim = yBypass + 24;
+        const yDim = yBypass + 26;
         s += drawDimLine(x0, yDim, xA1, "A=" + toSafeNumber(d.A, 0));
         s += drawDimLine(xA1, yDim, xB1, "B=" + toSafeNumber(d.B, 0));
         s += drawDimLine(xB1, yDim, xC1, "C=" + toSafeNumber(d.C, 0));
         s += drawDimLine(xC1, yDim, xD1, "D=" + toSafeNumber(d.D, 0));
         s += drawDimLine(xD1, yDim, xE1, "E=" + toSafeNumber(d.E, 0));
-        s += drawDimLine(xE1, yDim, xEnd, "H=" + toSafeNumber(d.H, 0));
-        s += drawDimLine(x0, yDim + 24, xEnd, "TOTAL A–H = " + totalLen + " mm");
+        s += drawDimLine(xE1, yDim, xTrapEnd, "H=" + toSafeNumber(d.H, 0));
+        s += drawDimLine(x0, yDim + 26, xTrapEnd, "TOTAL A–H = " + totalLen + " mm");
 
-        s += '<text x="26" y="330" font-size="11" font-weight="700" fill="var(--cad-muted)">' +
+        s += '<text x="32" y="446" font-size="11" font-weight="700" fill="var(--cad-muted)">' +
           escapeXml(
             "UT t_min: " + (utEval.overallMin !== null ? utEval.overallMin.toFixed(2) + " mm" : "-") +
             " · Pérdida máx.: " + (utEval.overallMaxLoss !== null ? utEval.overallMaxLoss.toFixed(1) + "%" : "-") +
@@ -2380,21 +2409,25 @@
         const d = trap.dims || {};
         const mid = trap.midBarrelBranch || {};
         const post = trap.postValveBranch || {};
-        const y = 175;
+        const y = 195;
 
         const nodes = [
-          { x: 75, dx: 0, dy: 0, lbl: "CIERRE" },
-          { x: 215, dx: 12, dy: -8, lbl: "BARREL A=" + toSafeNumber(d.A, 0) },
-          { x: 365, dx: 12, dy: -8, lbl: "RED. B=" + toSafeNumber(d.B, 0) },
-          { x: 525, dx: 12, dy: -8, lbl: "MENOR C=" + toSafeNumber(d.C, 0) },
-          { x: 695, dx: 12, dy: -8, lbl: "VÁLV. D=" + toSafeNumber(d.D, 0) },
-          { x: 875, dx: 12, dy: -8, lbl: "EXT. E=" + toSafeNumber(d.E, 0) },
-          { x: 1045, dx: 12, dy: -8, lbl: "SALIDA H=" + toSafeNumber(d.H, 0) }
+          { x: 75, lbl: "CIERRE" },
+          { x: 215, lbl: "BARREL A=" + toSafeNumber(d.A, 0) },
+          { x: 365, lbl: "RED. B=" + toSafeNumber(d.B, 0) },
+          { x: 525, lbl: "MENOR C=" + toSafeNumber(d.C, 0) },
+          { x: 695, lbl: "VÁLV. D=" + toSafeNumber(d.D, 0) },
+          { x: 875, lbl: "EXT. E=" + toSafeNumber(d.E, 0) },
+          { x: 1035, lbl: "SALIDA H=" + toSafeNumber(d.H, 0) }
         ];
 
-        let s = '<text x="26" y="38" font-size="13" font-weight="800" fill="var(--cad-stroke)">ESQUEMÁTICO / ISOMÉTRICO — ' + escapeXml(trap.name) + "</text>";
-        s += '<line x1="75" y1="' + y + '" x2="1045" y2="' + y + '" stroke="var(--cad-stroke)" stroke-width="5" />';
-        s += '<line x1="995" y1="' + y + '" x2="1080" y2="' + y + '" stroke="var(--cad-accent)" stroke-width="3" marker-end="url(#arrowFlow)" />';
+        let s = '<text x="32" y="38" font-size="13" font-weight="800" fill="var(--cad-stroke)">ESQUEMÁTICO / ISOMÉTRICO — ' + escapeXml(trap.name) + "</text>";
+        s += '<line x1="75" y1="' + y + '" x2="1035" y2="' + y + '" stroke="var(--cad-stroke)" stroke-width="5" />';
+        s += '<rect x="1080" y="324" width="132" height="128" fill="url(#soilHatch)" stroke="var(--cad-soil-stroke)" stroke-width="1.8" />';
+        s += '<line x1="1035" y1="' + y + '" x2="1125" y2="' + y + '" stroke="var(--cad-accent)" stroke-width="3" />';
+        s += '<line x1="1125" y1="' + y + '" x2="1125" y2="395" stroke="var(--cad-accent)" stroke-width="3" />';
+        s += '<line x1="1125" y1="395" x2="1195" y2="395" stroke="var(--cad-accent)" stroke-width="3" marker-end="url(#arrowFlow)" />';
+        s += '<text x="1146" y="314" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-soil-stroke)">A TIERRA</text>';
 
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
@@ -2402,19 +2435,19 @@
           s += '<text x="' + n.x + '" y="' + (y - 20) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(n.lbl) + "</text>";
         }
 
-        s += '<polyline points="215,' + (y + 10) + ' 215,' + (y + 62) + ' 875,' + (y + 62) + ' 875,' + (y + 10) + '" fill="none" stroke="var(--cad-accent)" stroke-width="2.5" stroke-dasharray="6 3" />';
-        s += '<text x="545" y="' + (y + 55) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-accent)">BYPASS / KICKER (F=' + toSafeNumber(d.F, 0) + ' · G=' + toSafeNumber(d.G, 0) + ")</text>";
+        s += '<polyline points="215,' + (y + 10) + ' 215,' + (y + 68) + ' 875,' + (y + 68) + ' 875,' + (y + 10) + '" fill="none" stroke="var(--cad-accent)" stroke-width="2.5" stroke-dasharray="6 3" />';
+        s += '<text x="545" y="' + (y + 60) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--cad-accent)">BYPASS / KICKER (F=' + toSafeNumber(d.F, 0) + ' · G=' + toSafeNumber(d.G, 0) + ")</text>";
 
         if (mid.enabled) {
-          s += '<line x1="215" y1="' + (y - 10) + '" x2="215" y2="' + (y - 54) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
-          s += '<text x="215" y="' + (y - 60) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((mid.tag || "BR-MID") + " @" + toSafeNumber(mid.distance, 0)) + "</text>";
+          s += '<line x1="215" y1="' + (y - 10) + '" x2="215" y2="' + (y - 58) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
+          s += '<text x="215" y="' + (y - 64) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((mid.tag || "BR-MID") + " @" + toSafeNumber(mid.distance, 0)) + "</text>";
         }
         if (post.enabled) {
-          s += '<line x1="785" y1="' + (y - 5) + '" x2="785" y2="' + (y - 48) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
-          s += '<text x="785" y="' + (y - 54) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((post.tag || "BR-POST-XV") + " @" + toSafeNumber(post.distance, 0)) + "</text>";
+          s += '<line x1="785" y1="' + (y - 5) + '" x2="785" y2="' + (y - 52) + '" stroke="var(--cad-accent)" stroke-width="2.2" />';
+          s += '<text x="785" y="' + (y - 58) + '" text-anchor="middle" font-size="10" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((post.tag || "BR-POST-XV") + " @" + toSafeNumber(post.distance, 0)) + "</text>";
         }
 
-        s += '<text x="26" y="330" font-size="11" font-weight="700" fill="var(--cad-muted)">LONGITUD TOTAL A–H = ' + totalLen + " mm</text>";
+        s += '<text x="32" y="446" font-size="11" font-weight="700" fill="var(--cad-muted)">LONGITUD TOTAL A–H = ' + totalLen + " mm</text>";
         return s;
       }
 
@@ -2424,48 +2457,48 @@
         const mid = trap.midBarrelBranch || {};
         const post = trap.postValveBranch || {};
         const verStr = formatVersion(state.version);
-        const x0 = 24;
-        const y0 = 352;
-        const w = 1112;
-        const h = 164;
+        const x0 = 28;
+        const y0 = 468;
+        const w = 1184;
+        const h = 166;
 
         let s = "";
         s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />';
         s += '<line x1="' + x0 + '" y1="' + (y0 + 34) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 34) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
-        s += '<line x1="' + x0 + '" y1="' + (y0 + 74) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 74) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
-        s += '<line x1="' + x0 + '" y1="' + (y0 + 114) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 114) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
-        s += '<line x1="380" y1="' + (y0 + 34) + '" x2="380" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
-        s += '<line x1="770" y1="' + (y0 + 34) + '" x2="770" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="' + x0 + '" y1="' + (y0 + 75) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 75) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="' + x0 + '" y1="' + (y0 + 116) + '" x2="' + (x0 + w) + '" y2="' + (y0 + 116) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="408" y1="' + (y0 + 34) + '" x2="408" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
+        s += '<line x1="820" y1="' + (y0 + 34) + '" x2="820" y2="' + (y0 + h) + '" stroke="var(--cad-stroke)" stroke-width="1.2" />';
 
-        s += '<text x="36" y="' + (y0 + 22) + '" font-size="12.5" font-weight="800" fill="var(--cad-stroke)">CAJETÍN TÉCNICO · Pig Trap &amp; UT survey by Fran SaLou</text>';
+        s += '<text x="40" y="' + (y0 + 22) + '" font-size="12.5" font-weight="800" fill="var(--cad-stroke)">CAJETÍN TÉCNICO · Pig Trap &amp; UT survey by Fran SaLou</text>';
         s += '<text x="' + (x0 + w - 12) + '" y="' + (y0 + 22) + '" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--cad-accent)">' + escapeXml(verStr + " · " + (m.revision || "Rev. A")) + "</text>";
 
-        s += '<text x="36" y="' + (y0 + 50) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DUCTO / INSTALACIÓN</text>';
-        s += '<text x="36" y="' + (y0 + 66) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(m.installation || trap.name) + "</text>";
+        s += '<text x="40" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DUCTO / INSTALACIÓN</text>';
+        s += '<text x="40" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(m.installation || trap.name) + "</text>";
 
-        s += '<text x="392" y="' + (y0 + 50) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">TIPO / DN</text>';
-        s += '<text x="392" y="' + (y0 + 66) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.trapType || "-") + " · " + (m.dn || "-")) + "</text>";
+        s += '<text x="420" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">TIPO / DN</text>';
+        s += '<text x="420" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.trapType || "-") + " · " + (m.dn || "-")) + "</text>";
 
-        s += '<text x="782" y="' + (y0 + 50) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">NORMA / FECHA</text>';
-        s += '<text x="782" y="' + (y0 + 66) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.standard || "-") + " · " + (m.date || "-")) + "</text>";
+        s += '<text x="832" y="' + (y0 + 51) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">NORMA / FECHA</text>';
+        s += '<text x="832" y="' + (y0 + 67) + '" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.standard || "-") + " · " + (m.date || "-")) + "</text>";
 
-        s += '<text x="36" y="' + (y0 + 90) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">PRESIÓN / TEMP. / t_nom</text>';
-        s += '<text x="36" y="' + (y0 + 106) + '" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.pressure || "-") + " · " + (m.temperature || "-") + " · " + utEval.tNom.toFixed(2) + " mm") + "</text>";
+        s += '<text x="40" y="' + (y0 + 92) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">PRESIÓN / TEMP. / t_nom</text>';
+        s += '<text x="40" y="' + (y0 + 108) + '" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml((m.pressure || "-") + " · " + (m.temperature || "-") + " · " + utEval.tNom.toFixed(2) + " mm") + "</text>";
 
-        s += '<text x="392" y="' + (y0 + 90) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">COTAS A–H (mm)</text>';
-        s += '<text x="392" y="' + (y0 + 106) + '" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("A=" + toSafeNumber(d.A, 0) + " B=" + toSafeNumber(d.B, 0) + " C=" + toSafeNumber(d.C, 0) + " D=" + toSafeNumber(d.D, 0) + " E=" + toSafeNumber(d.E, 0) + " H=" + toSafeNumber(d.H, 0)) + "</text>";
+        s += '<text x="420" y="' + (y0 + 92) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">COTAS A–H (mm)</text>';
+        s += '<text x="420" y="' + (y0 + 108) + '" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("A=" + toSafeNumber(d.A, 0) + " B=" + toSafeNumber(d.B, 0) + " C=" + toSafeNumber(d.C, 0) + " D=" + toSafeNumber(d.D, 0) + " E=" + toSafeNumber(d.E, 0) + " H=" + toSafeNumber(d.H, 0)) + "</text>";
 
-        s += '<text x="782" y="' + (y0 + 90) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">LONGITUD TOTAL / UMBRAL FFS</text>';
-        s += '<text x="782" y="' + (y0 + 106) + '" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(totalLen + " mm · FFS " + utEval.threshold.toFixed(1) + "%") + "</text>";
+        s += '<text x="832" y="' + (y0 + 92) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">LONGITUD TOTAL / UMBRAL FFS</text>';
+        s += '<text x="832" y="' + (y0 + 108) + '" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(totalLen + " mm · FFS " + utEval.threshold.toFixed(1) + "%") + "</text>";
 
-        s += '<text x="36" y="' + (y0 + 130) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. MITAD BARREL</text>';
-        s += '<text x="36" y="' + (y0 + 146) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(mid.enabled ? ((mid.tag || "BR-MID") + " " + (mid.size || "") + " @" + toSafeNumber(mid.distance, 0) + "mm") : "OFF") + "</text>";
+        s += '<text x="40" y="' + (y0 + 132) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. MITAD BARREL</text>';
+        s += '<text x="40" y="' + (y0 + 148) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(mid.enabled ? ((mid.tag || "BR-MID") + " " + (mid.size || "") + " @" + toSafeNumber(mid.distance, 0) + "mm") : "OFF") + "</text>";
 
-        s += '<text x="392" y="' + (y0 + 130) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. POST-VÁLVULA</text>';
-        s += '<text x="392" y="' + (y0 + 146) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(post.enabled ? ((post.tag || "BR-POST-XV") + " " + (post.size || "") + " @" + toSafeNumber(post.distance, 0) + "mm") : "OFF") + "</text>";
+        s += '<text x="420" y="' + (y0 + 132) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">DERIV. POST-VÁLVULA</text>';
+        s += '<text x="420" y="' + (y0 + 148) + '" font-size="10.5" font-weight="700" fill="var(--cad-stroke)">' + escapeXml(post.enabled ? ((post.tag || "BR-POST-XV") + " " + (post.size || "") + " @" + toSafeNumber(post.distance, 0) + "mm") : "OFF") + "</text>";
 
-        s += '<text x="782" y="' + (y0 + 130) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">RESUMEN UT / FFS</text>';
-        s += '<text x="782" y="' + (y0 + 146) + '" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("t_min=" + (utEval.overallMin !== null ? utEval.overallMin.toFixed(2) + "mm" : "-") + " · Máx=" + (utEval.overallMaxLoss !== null ? utEval.overallMaxLoss.toFixed(1) + "%" : "-") + " · Flags=" + utEval.flaggedSections) + "</text>";
+        s += '<text x="832" y="' + (y0 + 132) + '" font-size="9.5" font-weight="700" fill="var(--cad-muted)">RESUMEN UT / FFS</text>';
+        s += '<text x="832" y="' + (y0 + 148) + '" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml("t_min=" + (utEval.overallMin !== null ? utEval.overallMin.toFixed(2) + "mm" : "-") + " · Máx=" + (utEval.overallMaxLoss !== null ? utEval.overallMaxLoss.toFixed(1) + "%" : "-") + " · Flags=" + utEval.flaggedSections) + "</text>";
 
         return s;
       }
@@ -2476,12 +2509,11 @@
           const elvLayer = document.getElementById("svgLayerElevation");
           const schLayer = document.getElementById("svgLayerSchematic");
           const tbLayer = document.getElementById("svgTitleBlock");
-          const fallbackGroup = document.getElementById("svgFallbackPlan");
           if (!svg || !elvLayer || !schLayer || !tbLayer) return;
 
           svg.style.display = "block";
           svg.style.visibility = "visible";
-          svg.style.minHeight = "360px";
+          svg.style.minHeight = "440px";
 
           const trap = getActiveTrap();
           const totalLen = computeTotalLength(trap);
@@ -2493,7 +2525,6 @@
           if (btnElv) btnElv.classList.toggle("is-active", !isSchematic);
           if (btnSch) btnSch.classList.toggle("is-active", isSchematic);
 
-          if (fallbackGroup) fallbackGroup.style.display = "none";
           elvLayer.style.display = isSchematic ? "none" : "block";
           schLayer.style.display = isSchematic ? "block" : "none";
 
@@ -2513,10 +2544,6 @@
          ======================================================================= */
       function renderPrintReport(trap, totalLen, utEval) {
         try {
-          const printRoot = document.getElementById("printReport");
-          if (!printRoot) return;
-          printRoot.setAttribute("aria-hidden", "true");
-
           const headingEl = document.getElementById("printPipelineHeading");
           const brandVerEl = document.getElementById("printBrandVer");
           const metaEl = document.getElementById("printPipelineMeta");
@@ -2878,7 +2905,6 @@
           ctx.lineWidth = 2;
           ctx.strokeRect(2, 2, 60, 60);
 
-          // UT waves
           ctx.strokeStyle = "#7dd3fc";
           ctx.lineWidth = 2.6;
           ctx.lineCap = "round";
@@ -2886,7 +2912,6 @@
           ctx.arc(28, 20, 11, Math.PI * 1.18, Math.PI * 1.82);
           ctx.stroke();
 
-          // Scraper barrel
           ctx.fillStyle = "#f8fafc";
           ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2.4;
@@ -2907,7 +2932,6 @@
           ctx.lineTo(31, 41.2);
           ctx.stroke();
 
-          // Cone
           ctx.fillStyle = "#38bdf8";
           ctx.strokeStyle = "#f8fafc";
           ctx.lineWidth = 2;
@@ -2920,7 +2944,6 @@
           ctx.fill();
           ctx.stroke();
 
-          // Baseline
           ctx.strokeStyle = "#7dd3fc";
           ctx.lineWidth = 2.2;
           ctx.beginPath();
@@ -3597,14 +3620,9 @@
           });
 
           window.addEventListener("beforeprint", function () {
-            document.body.classList.add("is-printing");
             const trap = getActiveTrap();
             renderCAD();
             renderPrintReport(trap, computeTotalLength(trap), computeUtEvaluation(trap));
-          });
-
-          window.addEventListener("afterprint", function () {
-            document.body.classList.remove("is-printing");
           });
 
           window.addEventListener("resize", function () {
@@ -3615,34 +3633,7 @@
 
       let bootCompleted = false;
 
-      function ensureSingleUiAndPrintContainers() {
-        try {
-          const roots = document.querySelectorAll("#appRoot");
-          if (roots.length > 1) {
-            for (let i = 1; i < roots.length; i++) {
-              roots[i].parentNode.removeChild(roots[i]);
-            }
-          }
-          const prints = document.querySelectorAll("#printReport");
-          if (prints.length > 1) {
-            for (let j = 1; j < prints.length; j++) {
-              prints[j].parentNode.removeChild(prints[j]);
-            }
-          }
-          const appRoot = document.getElementById("appRoot");
-          const printRoot = document.getElementById("printReport");
-          if (appRoot) {
-            appRoot.classList.add("app-shell");
-            appRoot.style.display = document.body.classList.contains("is-printing") ? "none" : "";
-          }
-          if (printRoot && !document.body.classList.contains("is-printing")) {
-            printRoot.style.display = "none";
-          }
-        } catch (_e) {}
-      }
-
       function bootApplication() {
-        ensureSingleUiAndPrintContainers();
         if (bootCompleted) {
           renderCAD();
           return;
