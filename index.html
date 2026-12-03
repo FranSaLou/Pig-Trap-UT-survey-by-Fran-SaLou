@@ -717,6 +717,19 @@
       display: none;
     }
 
+    body.is-printing .no-print,
+    body.is-printing .modal-backdrop,
+    body.is-printing #appRoot {
+      display: none !important;
+    }
+
+    body.is-printing #printReport {
+      display: block !important;
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
     @media print {
       @page {
         size: A4 portrait;
@@ -2500,6 +2513,10 @@
          ======================================================================= */
       function renderPrintReport(trap, totalLen, utEval) {
         try {
+          const printRoot = document.getElementById("printReport");
+          if (!printRoot) return;
+          printRoot.setAttribute("aria-hidden", "true");
+
           const headingEl = document.getElementById("printPipelineHeading");
           const brandVerEl = document.getElementById("printBrandVer");
           const metaEl = document.getElementById("printPipelineMeta");
@@ -3580,9 +3597,14 @@
           });
 
           window.addEventListener("beforeprint", function () {
+            document.body.classList.add("is-printing");
             const trap = getActiveTrap();
             renderCAD();
             renderPrintReport(trap, computeTotalLength(trap), computeUtEvaluation(trap));
+          });
+
+          window.addEventListener("afterprint", function () {
+            document.body.classList.remove("is-printing");
           });
 
           window.addEventListener("resize", function () {
@@ -3593,7 +3615,34 @@
 
       let bootCompleted = false;
 
+      function ensureSingleUiAndPrintContainers() {
+        try {
+          const roots = document.querySelectorAll("#appRoot");
+          if (roots.length > 1) {
+            for (let i = 1; i < roots.length; i++) {
+              roots[i].parentNode.removeChild(roots[i]);
+            }
+          }
+          const prints = document.querySelectorAll("#printReport");
+          if (prints.length > 1) {
+            for (let j = 1; j < prints.length; j++) {
+              prints[j].parentNode.removeChild(prints[j]);
+            }
+          }
+          const appRoot = document.getElementById("appRoot");
+          const printRoot = document.getElementById("printReport");
+          if (appRoot) {
+            appRoot.classList.add("app-shell");
+            appRoot.style.display = document.body.classList.contains("is-printing") ? "none" : "";
+          }
+          if (printRoot && !document.body.classList.contains("is-printing")) {
+            printRoot.style.display = "none";
+          }
+        } catch (_e) {}
+      }
+
       function bootApplication() {
+        ensureSingleUiAndPrintContainers();
         if (bootCompleted) {
           renderCAD();
           return;
