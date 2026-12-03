@@ -1,17 +1,62 @@
-```html
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="docTitle">Pig Trap &amp; UT survey by Fran SaLou</title>
-  <meta name="theme-color" id="metaThemeColor" content="#0369a1" />
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pig Trap UT" />
+  <script>
+    (function () {
+      "use strict";
+      window.__deferredInstallPrompt = null;
+      window.__pwaInstalledFlag = false;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        try { e.preventDefault(); } catch (_err) {}
+        window.__deferredInstallPrompt = e;
+        try {
+          window.dispatchEvent(new CustomEvent("pwa:prompt-ready"));
+        } catch (_err) {}
+      });
+      window.addEventListener("appinstalled", function () {
+        window.__deferredInstallPrompt = null;
+        window.__pwaInstalledFlag = true;
+        try {
+          window.dispatchEvent(new CustomEvent("pwa:installed"));
+        } catch (_err) {}
+      });
+      window.triggerPwaInstall = function () {
+        var promptEvent = window.__deferredInstallPrompt;
+        if (!promptEvent || typeof promptEvent.prompt !== "function") {
+          return Promise.resolve({ outcome: "unavailable" });
+        }
+        window.__deferredInstallPrompt = null;
+        try {
+          return Promise.resolve(promptEvent.prompt()).then(function () {
+            if (promptEvent.userChoice && typeof promptEvent.userChoice.then === "function") {
+              return promptEvent.userChoice;
+            }
+            return { outcome: "accepted" };
+          }).catch(function () {
+            return { outcome: "dismissed" };
+          });
+        } catch (_err) {
+          return Promise.resolve({ outcome: "dismissed" });
+        }
+      };
+    })();
+  </script>
   <link
     id="appFavicon"
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230369a1'/%3E%3Cpath d='M16 14C22 8 34 8 40 14' fill='none' stroke='%23e0f2fe' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M20 18.5C24.5 14.5 31.5 14.5 36 18.5' fill='none' stroke='%23e0f2fe' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='8' y='25' width='32' height='17' rx='3.5' fill='%23ffffff' stroke='%230f172a' stroke-width='2.5'/%3E%3Cline x1='23' y1='25.5' x2='23' y2='41.5' stroke='%230f172a' stroke-width='2.4'/%3E%3Cline x1='31' y1='25.5' x2='31' y2='41.5' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpolygon points='40,23 56,28.5 56,38.5 40,44' fill='%2338bdf8' stroke='%230f172a' stroke-width='2.5'/%3E%3C/svg%3E"
   />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="manifestLink" rel="manifest" href="" />
   <link id="pwaManifestLink" rel="manifest" href="" />
   <style>
     /* =========================================================================
@@ -690,6 +735,48 @@
       flex-wrap: wrap;
     }
 
+    .diag-list {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+
+    .diag-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .diag-row:last-child {
+      border-bottom: none;
+    }
+
+    .install-steps-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .install-steps-box p {
+      margin: 0 0 8px;
+    }
+
+    .install-steps-box p:last-child {
+      margin-bottom: 0;
+    }
+
     /* =========================================================================
        6. PRINT / PDF REPORT (#printReport — VISIBLE ONLY ON PRINT)
        ========================================================================= */
@@ -1188,9 +1275,11 @@
         <div id="pwaStatusLine" class="mono" style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">
           PWA: Lista · Manifest y Service Worker seguros
         </div>
+        <div id="pwaEnvNote" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 6px;"></div>
+        <div id="pwaDiagLine" class="mono" style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;"></div>
         <div id="pwaInstructionsHtml" style="font-size: 12px; color: var(--text-muted); line-height: 1.55;">
-          <strong>Android / Chrome:</strong> Pulse <em>Instalar App</em> o abra el menú ⋮ → <em>Agregar a pantalla de inicio</em> / <em>Instalar aplicación</em>.<br />
-          <strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.
+          <strong>Android / Chrome / Samsung Internet:</strong> Pulse <em>Instalar App</em> o abra el menú ⋮ / ≡ → <em>Instalar aplicación</em> o <em>Agregar a pantalla principal</em>.<br />
+          <strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a inicio</em>.
         </div>
         <ul id="versionHistoryList" class="version-history mono"></ul>
       </div>
@@ -1244,6 +1333,34 @@
       <div class="modal-actions">
         <button id="btnCancelSvgDownload" type="button" class="btn">Cancelar</button>
         <button id="btnConfirmSvgDownload" type="button" class="btn btn-primary">Confirmar Descarga</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. PWA INSTALL HELP & LIVE ENVIRONMENT DIAGNOSIS MODAL -->
+  <div id="pwaInstallModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitleText">
+    <div class="modal-card">
+      <h2 id="pwaModalTitleText" class="modal-title">Instalar App en el Dispositivo</h2>
+      <p id="pwaModalDescText" class="modal-desc">
+        Diagnóstico en vivo del navegador/entorno y pasos para instalar en Android o iPhone/iPad.
+      </p>
+
+      <div id="pwaModalDiagList" class="diag-list"></div>
+
+      <div id="pwaModalStepsBox" class="install-steps-box">
+        <p>
+          <strong>Android (Chrome / Edge / Brave / Samsung Internet):</strong> Abra el menú del navegador (<strong>⋮</strong> o <strong>≡</strong>) y elija <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla principal</strong>.
+        </p>
+        <p>
+          <strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <strong>Compartir</strong> (□↑) y elija <strong>Agregar a inicio</strong> (<em>Add to Home Screen</em>).
+        </p>
+        <p>
+          <strong>Alojamiento HTTPS (GitHub Pages):</strong> Si abre el archivo desde carpeta local (<code>file://</code>) o dentro de un marco/vista previa restringida, Chrome/Android puede bloquear el aviso automático. Publicar este <code>index.html</code> en <strong>GitHub Pages</strong> (<code>https://...</code>) habilita la instalación nativa igual que en sus otras apps.
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btnClosePwaModal" type="button" class="btn btn-primary">Entendido</button>
       </div>
     </div>
   </div>
@@ -1335,8 +1452,24 @@
           btnBumpMinor: "+ Hito Menor (+0.1.0)",
           btnInstallPwa: "Instalar App",
           pwaInstructionsHtml:
-            "<strong>Android / Chrome:</strong> Pulse <em>Instalar App</em> o abra el menú ⋮ → <em>Agregar a pantalla de inicio</em> / <em>Instalar aplicación</em>.<br />" +
-            "<strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.",
+            "<strong>Android / Chrome / Samsung Internet:</strong> Pulse <em>Instalar App</em> o abra el menú ⋮ / ≡ → <em>Instalar aplicación</em> o <em>Agregar a pantalla principal</em>.<br />" +
+            "<strong>iPhone / iPad (iOS Safari):</strong> Pulse <em>Compartir</em> (□↑) → <em>Agregar a inicio</em>.",
+          pwaInstalledStatus: "PWA: Instalada en el dispositivo",
+          pwaPromptReadyStatus: "PWA: Lista para instalar desde el navegador",
+          pwaPromptAccepted: "Instalación aceptada",
+          pwaPromptDismissed: "Instalación cancelada por el usuario",
+          pwaAppInstalledToast: "Aplicación instalada en el dispositivo",
+          pwaManualGuideToast: "Siga los pasos del menú del navegador para instalar o agregar a inicio",
+          pwaEnvHttps: "Entorno: HTTPS/HTTP · Service Worker y Manifest activos",
+          pwaEnvLocal: "Entorno: Vista local/archivo o marco embebido · Si el prompt nativo no aparece, use el menú del navegador o publique en HTTPS (ej. GitHub Pages)",
+          pwaDiagPrefix: "Diagnóstico PWA",
+          pwaModalTitle: "Instalar App en el Dispositivo",
+          pwaModalDesc: "Diagnóstico en vivo del navegador/entorno y pasos para instalar en Android o iPhone/iPad.",
+          pwaModalStepsHtml:
+            "<p><strong>Android (Chrome / Edge / Brave / Samsung Internet):</strong> Abra el menú del navegador (<strong>⋮</strong> o <strong>≡</strong>) y elija <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla principal</strong>.</p>" +
+            "<p><strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <strong>Compartir</strong> (□↑) y elija <strong>Agregar a inicio</strong> (<em>Add to Home Screen</em>).</p>" +
+            "<p><strong>Alojamiento HTTPS (GitHub Pages):</strong> Si abre el archivo desde carpeta local (<code>file://</code>) o dentro de un marco/vista previa restringida, Chrome/Android puede bloquear el aviso automático. Publicar este <code>index.html</code> en <strong>GitHub Pages</strong> (<code>https://...</code>) habilita la instalación nativa igual que en sus otras apps.</p>",
+          pwaModalClose: "Entendido",
           modalTitle: "Confirmar Descarga del Plano (.SVG)",
           modalDesc: "Verifique la trampa, versión y archivo antes de descargar el plano vectorial CAD.",
           modalLblTrap: "Trampa:",
@@ -1410,19 +1543,413 @@
           btnBumpMinor: "+ Minor Milestone (+0.1.0)",
           btnInstallPwa: "Install App",
           pwaInstructionsHtml:
-            "<strong>Android / Chrome:</strong> Tap <em>Install App</em> or open menu ⋮ → <em>Add to Home screen</em> / <em>Install app</em>.<br />" +
+            "<strong>Android / Chrome / Samsung Internet:</strong> Tap <em>Install App</em> or open menu ⋮ / ≡ → <em>Install app</em> or <em>Add to Home screen</em>.<br />" +
             "<strong>iPhone / iPad (iOS Safari):</strong> Tap <em>Share</em> (□↑) → <em>Add to Home Screen</em>.",
+          pwaInstalledStatus: "PWA: Installed on device",
+          pwaPromptReadyStatus: "PWA: Ready to install from browser",
+          pwaPromptAccepted: "Installation accepted",
+          pwaPromptDismissed: "Installation dismissed by user",
+          pwaAppInstalledToast: "App installed on device",
+          pwaManualGuideToast: "Follow the browser menu steps to install or add to Home Screen",
+          pwaEnvHttps: "Environment: HTTPS/HTTP · Service Worker & Manifest active",
+          pwaEnvLocal: "Environment: Local file/preview or embedded frame · If the native prompt does not show, use the browser menu or host over HTTPS (e.g. GitHub Pages)",
+          pwaDiagPrefix: "PWA Diagnostics",
+          pwaModalTitle: "Install App on Device",
+          pwaModalDesc: "Live browser/environment diagnostics and steps to install on Android or iPhone/iPad.",
+          pwaModalStepsHtml:
+            "<p><strong>Android (Chrome / Edge / Brave / Samsung Internet):</strong> Open the browser menu (<strong>⋮</strong> or <strong>≡</strong>) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>" +
+            "<p><strong>iPhone / iPad (iOS Safari):</strong> Tap the <strong>Share</strong> button (□↑) and choose <strong>Add to Home Screen</strong>.</p>" +
+            "<p><strong>HTTPS Hosting (GitHub Pages):</strong> When opened from a local folder (<code>file://</code>) or restricted preview frame, Chrome/Android may block the automatic prompt. Hosting this single <code>index.html</code> on <strong>GitHub Pages</strong> (<code>https://...</code>) enables native installation just like your other apps.</p>",
+          pwaModalClose: "Got it",
           modalTitle: "Confirm Plan Download (.SVG)",
-          modalDesc: "Confirm trap, version, and filename before downloading the CAD vector plan.",
-          modalLblTrap: "Trap:",
-          modalLblVer: "Version:",
-          modalLblFile: "File:",
-          btnCancel: "Cancel",
-          btnConfirmDownload: "Confirm Download",
-          persistedLocal: "Persistence: <strong>Saved in localStorage</strong>",
-          persistedMem: "Persistence: <strong>In-memory store (non-blocking)</strong>",
-          ready: "Ready"
+      let deferredPrompt = null;
+      let pwaIsInstalled = false;
+      let swRegisteredFlag = false;
+      let manifestBlobUrl = null;
+      let serviceWorkerBlobUrl = null;
+
+      function syncEarlyPromptBridge() {
+        try {
+          if (window.__deferredInstallPrompt) {
+            deferredPrompt = window.__deferredInstallPrompt;
+          }
+          if (window.__pwaInstalledFlag) {
+            pwaIsInstalled = true;
+          }
+        } catch (_e) {}
+      }
+
+      function isStandaloneDisplay() {
+        try {
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+        } catch (_e) {}
+        try {
+          if (window.navigator && window.navigator.standalone === true) return true;
+        } catch (_e) {}
+        return false;
+      }
+
+      function isSecureOrLocalHost() {
+        try {
+          var loc = window.location || {};
+          var proto = loc.protocol || "";
+          var host = loc.hostname || "";
+          return proto === "https:" || host === "localhost" || host === "127.0.0.1";
+        } catch (_e) {
+          return false;
         }
+      }
+
+      function renderScraperUtCanvasIcon(size) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return "";
+
+          const s = size / 64;
+          ctx.save();
+          ctx.scale(s, s);
+
+          // Rounded app badge background
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.roundRect(0, 0, 64, 64, 14);
+          ctx.fill();
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Ultrasonic UT acoustic waves at top
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(28, 20, 12, Math.PI * 1.18, Math.PI * 1.82);
+          ctx.stroke();
+
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(28, 20, 7.5, Math.PI * 1.2, Math.PI * 1.8);
+          ctx.stroke();
+
+          ctx.setLineDash([2, 2]);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(28, 13.5);
+          ctx.lineTo(28, 24.5);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Pig / Scraper barrel body
+          ctx.fillStyle = "#f8fafc";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.roundRect(8, 25, 32, 17, 3.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Scraper cup / sealing rings
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.arc(15.5, 33.5, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(23, 25.8);
+          ctx.lineTo(23, 41.2);
+          ctx.moveTo(31, 25.8);
+          ctx.lineTo(31, 41.2);
+          ctx.stroke();
+
+          // Reducer / transition cone
+          ctx.fillStyle = "#38bdf8";
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(40, 23);
+          ctx.lineTo(56, 28.5);
+          ctx.lineTo(56, 38.5);
+          ctx.lineTo(40, 44);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Baseline reference bar
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(8, 49.5);
+          ctx.lineTo(56, 49.5);
+          ctx.stroke();
+
+          ctx.restore();
+          return canvas.toDataURL("image/png");
+        } catch (_e) {
+          return "";
+        }
+      }
+
+      function updatePwaStatusUi() {
+        syncEarlyPromptBridge();
+        const stEl = document.getElementById("pwaStatusLine");
+        const envEl = document.getElementById("pwaEnvNote");
+        const diagEl = document.getElementById("pwaDiagLine");
+        const btnInst = document.getElementById("btnInstallPwa");
+
+        if (isStandaloneDisplay()) {
+          pwaIsInstalled = true;
+        }
+
+        const proto = (window.location && window.location.protocol) || "unknown";
+        const host = (window.location && window.location.hostname) || "";
+        const isHttpContext = proto === "https:" || proto === "http:";
+        const swEligible = isSecureOrLocalHost();
+        let isEmbeddedFrame = false;
+        try {
+          isEmbeddedFrame = window.self !== window.top;
+        } catch (_e) {
+          isEmbeddedFrame = true;
+        }
+
+        if (stEl) {
+          if (pwaIsInstalled) {
+            stEl.textContent = t("pwaInstalledStatus");
+          } else if (deferredPrompt || window.__deferredInstallPrompt) {
+            stEl.textContent = t("pwaPromptReadyStatus");
+          } else {
+            stEl.textContent = "PWA: Manifest & Service Worker · " + (isHttpContext ? "HTTPS/HTTP" : proto || "Local");
+          }
+        }
+
+        if (envEl) {
+          envEl.textContent = isHttpContext && !isEmbeddedFrame ? t("pwaEnvHttps") : t("pwaEnvLocal");
+        }
+
+        if (diagEl) {
+          var parts = [
+            "proto=" + (proto || "none"),
+            "host=" + (host || "local"),
+            "iframe=" + (isEmbeddedFrame ? "yes" : "no"),
+            "standalone=" + (pwaIsInstalled ? "yes" : "no"),
+            "prompt=" + ((deferredPrompt || window.__deferredInstallPrompt) ? "ready" : "none"),
+            "sw=" + (swRegisteredFlag ? "registered" : (swEligible ? "pending" : "blocked"))
+          ];
+          diagEl.textContent = t("pwaDiagPrefix") + ": " + parts.join(" · ");
+        }
+
+        if (btnInst) {
+          btnInst.textContent = pwaIsInstalled
+            ? (state.lang === "en" ? "Installed" : "Instalada")
+            : t("btnInstallPwa");
+        }
+      }
+
+      function registerServiceWorkerSafely() {
+        if (!isSecureOrLocalHost()) {
+          updatePwaStatusUi();
+          return;
+        }
+        if (!("serviceWorker" in navigator) || typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+          updatePwaStatusUi();
+          return;
+        }
+        try {
+          if (serviceWorkerBlobUrl) {
+            try { URL.revokeObjectURL(serviceWorkerBlobUrl); } catch (_e) {}
+            serviceWorkerBlobUrl = null;
+          }
+          const shellUrl = window.location.href;
+          const swScript = [
+            'const CACHE_NAME = "pig-trap-ut-survey-shell-v1";',
+            'const SHELL_URL = ' + JSON.stringify(shellUrl) + ';',
+            'self.addEventListener("install", function (event) {',
+            '  self.skipWaiting();',
+            '  event.waitUntil(',
+            '    caches.open(CACHE_NAME).then(function (cache) {',
+            '      return fetch(SHELL_URL, { cache: "no-store" }).then(function (res) {',
+            '        if (res && res.ok) return cache.put(SHELL_URL, res.clone());',
+            '        return undefined;',
+            '      }).catch(function () { return undefined; });',
+            '    }).catch(function () { return undefined; })',
+            '  );',
+            '});',
+            'self.addEventListener("activate", function (event) {',
+            '  event.waitUntil(',
+            '    caches.keys().then(function (keys) {',
+            '      return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));',
+            '    }).then(function () { return self.clients.claim(); }).catch(function () { return undefined; })',
+            '  );',
+            '});',
+            'self.addEventListener("fetch", function (event) {',
+            '  if (!event.request || event.request.method !== "GET") return;',
+            '  var reqUrl = "";',
+            '  try { reqUrl = new URL(event.request.url).protocol; } catch (_e) { return; }',
+            '  if (reqUrl !== "http:" && reqUrl !== "https:") return;',
+            '  event.respondWith(',
+            '    fetch(event.request).then(function (networkRes) {',
+            '      if (networkRes && networkRes.ok && event.request.url.indexOf(self.location.origin) === 0) {',
+            '        var copy = networkRes.clone();',
+            '        caches.open(CACHE_NAME).then(function (c) { c.put(event.request, copy); }).catch(function () {});',
+            '      }',
+            '      return networkRes;',
+            '    }).catch(function () {',
+            '      return caches.match(event.request).then(function (cached) {',
+            '        return cached || caches.match(SHELL_URL) || new Response("Offline", { status: 503, statusText: "Offline" });',
+            '      });',
+            '    })',
+            '  );',
+            '});'
+          ].join("\n");
+
+          const swBlob = new Blob([swScript], { type: "application/javascript" });
+          serviceWorkerBlobUrl = URL.createObjectURL(swBlob);
+
+          navigator.serviceWorker.register(serviceWorkerBlobUrl, { scope: "./" }).then(function () {
+            swRegisteredFlag = true;
+            updatePwaStatusUi();
+          }).catch(function () {
+            swRegisteredFlag = false;
+            updatePwaStatusUi();
+          });
+        } catch (_e) {
+          swRegisteredFlag = false;
+          updatePwaStatusUi();
+        }
+      }
+
+      function initPwaSafely() {
+        syncEarlyPromptBridge();
+        try {
+          const icon192 = renderScraperUtCanvasIcon(192);
+          const icon512 = renderScraperUtCanvasIcon(512);
+          const favEl = document.getElementById("appFavicon");
+          const appleEl = document.getElementById("appleTouchIcon");
+          const fallbackHref = favEl ? favEl.getAttribute("href") : "";
+
+          if (appleEl && (icon192 || fallbackHref)) {
+            appleEl.setAttribute("href", icon192 || fallbackHref);
+          }
+
+          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+            const icons = [];
+            if (icon192) {
+              icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" });
+              icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
+            }
+            if (icon512) {
+              icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" });
+              icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+            }
+            if (!icons.length && fallbackHref) {
+              icons.push({ src: fallbackHref, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any maskable" });
+            }
+
+            const manifestObj = {
+              name: "Pig Trap & UT survey by Fran SaLou",
+              short_name: "Pig Trap UT",
+              description: "Scraper/pig trap survey, CAD vector plan, ultrasonic wall thickness (UT) and FFS evaluation.",
+              start_url: "./",
+              scope: "./",
+              display: "standalone",
+              orientation: "any",
+              background_color: "#eef2f6",
+              theme_color: "#0f172a",
+              icons: icons
+            };
+
+            if (manifestBlobUrl) {
+              try { URL.revokeObjectURL(manifestBlobUrl); } catch (_e) {}
+              manifestBlobUrl = null;
+            }
+            manifestBlobUrl = URL.createObjectURL(
+              new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" })
+            );
+            const mLink = document.getElementById("manifestLink");
+            if (mLink) mLink.setAttribute("href", manifestBlobUrl);
+            const pwaLink = document.getElementById("pwaManifestLink");
+            if (pwaLink) pwaLink.setAttribute("href", manifestBlobUrl);
+          }
+        } catch (_e) {
+          // Safe guard
+        }
+
+        try {
+          window.addEventListener("beforeinstallprompt", function (e) {
+            try { e.preventDefault(); } catch (_err) {}
+            deferredPrompt = e;
+            window.__deferredInstallPrompt = e;
+            updatePwaStatusUi();
+          });
+          window.addEventListener("pwa:prompt-ready", function () {
+            syncEarlyPromptBridge();
+            updatePwaStatusUi();
+          });
+        } catch (_e) {}
+
+        try {
+          window.addEventListener("appinstalled", function () {
+            deferredPrompt = null;
+            window.__deferredInstallPrompt = null;
+            pwaIsInstalled = true;
+            window.__pwaInstalledFlag = true;
+            updatePwaStatusUi();
+            showToast(t("pwaAppInstalledToast"));
+          });
+          window.addEventListener("pwa:installed", function () {
+            syncEarlyPromptBridge();
+            updatePwaStatusUi();
+            showToast(t("pwaAppInstalledToast"));
+          });
+        } catch (_e) {}
+
+        const btnInst = document.getElementById("btnInstallPwa");
+        if (btnInst) {
+          btnInst.addEventListener("click", function () {
+            syncEarlyPromptBridge();
+            const hasPrompt = Boolean((deferredPrompt && typeof deferredPrompt.prompt === "function") || (window.__deferredInstallPrompt && typeof window.__deferredInstallPrompt.prompt === "function"));
+            if (hasPrompt && typeof window.triggerPwaInstall === "function") {
+              deferredPrompt = null;
+              window.triggerPwaInstall().then(function (choiceResult) {
+                const outcome = choiceResult && choiceResult.outcome ? choiceResult.outcome : "dismissed";
+                if (outcome === "accepted") {
+                  pwaIsInstalled = true;
+                  window.__pwaInstalledFlag = true;
+                  showToast(t("pwaPromptAccepted"));
+                } else {
+                  showToast(t("pwaPromptDismissed"), true);
+                }
+                updatePwaStatusUi();
+              }).catch(function () {
+                updatePwaStatusUi();
+                showToast(t("pwaManualGuideToast"), true);
+              });
+              return;
+            }
+
+            const instBox = document.getElementById("pwaInstructionsHtml");
+            if (instBox && typeof instBox.scrollIntoView === "function") {
+              instBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+            updatePwaStatusUi();
+            showToast(t("pwaManualGuideToast"));
+          });
+        }
+
+        if (document.readyState === "complete") {
+          registerServiceWorkerSafely();
+        } else {
+          window.addEventListener("load", function () {
+            registerServiceWorkerSafely();
+          }, { once: true });
+        }
+        updatePwaStatusUi();
+      }
       };
 
       const memoryFallback = Object.create(null);
@@ -1969,19 +2496,508 @@
         setText("btnCancelSvgDownload", t("btnCancel"));
         setText("btnConfirmSvgDownload", t("btnConfirmDownload"));
 
+        setText("pwaModalTitleText", t("pwaModalTitle"));
+        setText("pwaModalDescText", t("pwaModalDesc"));
+        const pwaStepsEl = document.getElementById("pwaModalStepsBox");
+        if (pwaStepsEl) pwaStepsEl.innerHTML = t("pwaModalStepsHtml");
+        setText("btnClosePwaModal", t("pwaModalClose"));
+
         renderVersionBadgeAndList();
       }
+      let deferredPrompt = null;
+      let pwaIsInstalled = false;
+      let swRegisteredFlag = false;
+      let swSupportedFlag = false;
+      let manifestBlobUrl = null;
+      let serviceWorkerBlobUrl = null;
 
-      function populateTrapDropdown() {
-        const sel = document.getElementById("trapSelector");
-        if (!sel) return;
-        const active = getActiveTrap();
-        sel.innerHTML = state.traps
-          .map(function (trItem) {
-            return '<option value="' + escXml(trItem.id) + '">' + escXml(trItem.name) + "</option>";
+      function syncEarlyPromptBridge() {
+        try {
+          if (window.__deferredInstallPrompt) {
+            deferredPrompt = window.__deferredInstallPrompt;
+          }
+          if (window.__pwaInstalledFlag) {
+            pwaIsInstalled = true;
+          }
+        } catch (_e) {}
+      }
+
+      function isStandaloneDisplay() {
+        try {
+          if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+        } catch (_e) {}
+        try {
+          if (window.navigator && window.navigator.standalone === true) return true;
+        } catch (_e) {}
+        return false;
+      }
+
+      function isHttpOrHttpsProtocol() {
+        try {
+          var proto = (window.location && window.location.protocol) || "";
+          return proto === "https:" || proto === "http:";
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function isSecureOrLocalHost() {
+        try {
+          var loc = window.location || {};
+          var proto = loc.protocol || "";
+          var host = loc.hostname || "";
+          return proto === "https:" || host === "localhost" || host === "127.0.0.1";
+        } catch (_e) {
+          return false;
+        }
+      }
+
+      function resolveRelativeStartUrl() {
+        try {
+          var pathname = (window.location && window.location.pathname) || "./";
+          if (!pathname || pathname === "/") return "./";
+          if (pathname.slice(-1) === "/") return "./";
+          var parts = pathname.split("/");
+          var last = parts[parts.length - 1] || "./";
+          return last || "./";
+        } catch (_e) {
+          return "./";
+        }
+      }
+
+      function getPwaDiagnosticsSnapshot() {
+        syncEarlyPromptBridge();
+        if (isStandaloneDisplay()) {
+          pwaIsInstalled = true;
+        }
+        const proto = (window.location && window.location.protocol) || "unknown";
+        const host = (window.location && window.location.hostname) || "";
+        const isHttpContext = isHttpOrHttpsProtocol();
+        const swEligible = isSecureOrLocalHost();
+        let isEmbeddedFrame = false;
+        try {
+          isEmbeddedFrame = window.self !== window.top;
+        } catch (_e) {
+          isEmbeddedFrame = true;
+        }
+        const promptCaptured = Boolean(
+          (deferredPrompt && typeof deferredPrompt.prompt === "function") ||
+          (window.__deferredInstallPrompt && typeof window.__deferredInstallPrompt.prompt === "function")
+        );
+        return {
+          protocol: proto || "unknown",
+          host: host || "local",
+          isHttpContext: isHttpContext,
+          isEmbeddedFrame: isEmbeddedFrame,
+          standalone: Boolean(pwaIsInstalled),
+          promptCaptured: promptCaptured,
+          swSupported: Boolean(swSupportedFlag || ("serviceWorker" in navigator)),
+          swRegistered: Boolean(swRegisteredFlag),
+          swEligible: swEligible
+        };
+      }
+
+      function renderPwaHelpModal() {
+        const listEl = document.getElementById("pwaModalDiagList");
+        if (!listEl) return;
+        const d = getPwaDiagnosticsSnapshot();
+        const isEn = state && state.lang === "en";
+        const yesNo = function (v) { return v ? (isEn ? "Yes" : "Sí") : (isEn ? "No" : "No"); };
+
+        const rows = [
+          [isEn ? "Protocol" : "Protocolo", d.protocol],
+          [isEn ? "Host / Frame" : "Host / Marco", d.host + (d.isEmbeddedFrame ? " (iframe)" : "")],
+          [isEn ? "Standalone mode" : "Modo standalone", yesNo(d.standalone)],
+          ["beforeinstallprompt", d.promptCaptured ? (isEn ? "Captured" : "Capturado") : (isEn ? "Not available" : "No disponible")],
+          ["Service Worker", (d.swSupported ? (isEn ? "Supported" : "Soportado") : (isEn ? "Unsupported" : "No soportado")) + " · " + (d.swRegistered ? (isEn ? "Registered" : "Registrado") : (d.swEligible ? (isEn ? "Pending" : "Pendiente") : (isEn ? "Blocked by env" : "Bloqueado por entorno")))]
+        ];
+
+        listEl.innerHTML = rows
+          .map(function (r) {
+            return '<div class="diag-row"><span>' + escXml(r[0]) + "</span><strong>" + escXml(r[1]) + "</strong></div>";
           })
           .join("");
-        sel.value = active.id;
+      }
+
+      function openPwaHelpModal() {
+        renderPwaHelpModal();
+        const modal = document.getElementById("pwaInstallModal");
+        if (modal) modal.classList.add("is-open");
+      }
+
+      function closePwaHelpModal() {
+        const modal = document.getElementById("pwaInstallModal");
+        if (modal) modal.classList.remove("is-open");
+      }
+
+      function renderScraperUtCanvasIcon(size) {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return "";
+
+          const s = size / 64;
+          ctx.save();
+          ctx.scale(s, s);
+
+          // Rounded app badge background
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.roundRect(0, 0, 64, 64, 14);
+          ctx.fill();
+
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Ultrasonic UT acoustic waves at top
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2.8;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(28, 20, 12, Math.PI * 1.18, Math.PI * 1.82);
+          ctx.stroke();
+
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(28, 20, 7.5, Math.PI * 1.2, Math.PI * 1.8);
+          ctx.stroke();
+
+          ctx.setLineDash([2, 2]);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(28, 13.5);
+          ctx.lineTo(28, 24.5);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Pig / Scraper barrel body
+          ctx.fillStyle = "#f8fafc";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.roundRect(8, 25, 32, 17, 3.5);
+          ctx.fill();
+          ctx.stroke();
+
+          // Scraper cup / sealing rings
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.arc(15.5, 33.5, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(23, 25.8);
+          ctx.lineTo(23, 41.2);
+          ctx.moveTo(31, 25.8);
+          ctx.lineTo(31, 41.2);
+          ctx.stroke();
+
+          // Reducer / transition cone
+          ctx.fillStyle = "#38bdf8";
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(40, 23);
+          ctx.lineTo(56, 28.5);
+          ctx.lineTo(56, 38.5);
+          ctx.lineTo(40, 44);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Baseline reference bar
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(8, 49.5);
+          ctx.lineTo(56, 49.5);
+          ctx.stroke();
+
+          ctx.restore();
+          return canvas.toDataURL("image/png");
+        } catch (_e) {
+          return "";
+        }
+      }
+
+      function updatePwaStatusUi() {
+        const d = getPwaDiagnosticsSnapshot();
+        const stEl = document.getElementById("pwaStatusLine");
+        const envEl = document.getElementById("pwaEnvNote");
+        const diagEl = document.getElementById("pwaDiagLine");
+        const btnInst = document.getElementById("btnInstallPwa");
+
+        if (stEl) {
+          if (d.standalone) {
+            stEl.textContent = t("pwaInstalledStatus");
+          } else if (d.promptCaptured) {
+            stEl.textContent = t("pwaPromptReadyStatus");
+          } else {
+            stEl.textContent = "PWA: Manifest & Service Worker · " + (d.isHttpContext ? d.protocol.toUpperCase() : d.protocol || "Local");
+          }
+        }
+
+        if (envEl) {
+          envEl.textContent = d.isHttpContext && !d.isEmbeddedFrame ? t("pwaEnvHttps") : t("pwaEnvLocal");
+        }
+
+        if (diagEl) {
+          var parts = [
+            "proto=" + d.protocol,
+            "host=" + d.host,
+            "iframe=" + (d.isEmbeddedFrame ? "yes" : "no"),
+            "standalone=" + (d.standalone ? "yes" : "no"),
+            "prompt=" + (d.promptCaptured ? "captured" : "none"),
+            "sw=" + (d.swRegistered ? "registered" : (d.swEligible ? "pending" : "blocked"))
+          ];
+          diagEl.textContent = t("pwaDiagPrefix") + ": " + parts.join(" · ");
+        }
+
+        if (btnInst) {
+          btnInst.textContent = d.standalone
+            ? (state.lang === "en" ? "Installed" : "Instalada")
+            : t("btnInstallPwa");
+        }
+
+        const pwaModal = document.getElementById("pwaInstallModal");
+        if (pwaModal && pwaModal.classList.contains("is-open")) {
+          renderPwaHelpModal();
+        }
+      }
+
+      function registerServiceWorkerSafely() {
+        try {
+          swSupportedFlag = "serviceWorker" in navigator;
+        } catch (_e) {
+          swSupportedFlag = false;
+        }
+        if (!isHttpOrHttpsProtocol() || !isSecureOrLocalHost()) {
+          updatePwaStatusUi();
+          return;
+        }
+        if (!swSupportedFlag || typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+          updatePwaStatusUi();
+          return;
+        }
+        try {
+          if (serviceWorkerBlobUrl) {
+            try { URL.revokeObjectURL(serviceWorkerBlobUrl); } catch (_e) {}
+            serviceWorkerBlobUrl = null;
+          }
+          const shellUrl = window.location.href;
+          const swScript = [
+            'const CACHE_NAME = "pig-trap-ut-survey-shell-v1";',
+            'const SHELL_URL = ' + JSON.stringify(shellUrl) + ';',
+            'self.addEventListener("install", function (event) {',
+            '  self.skipWaiting();',
+            '  event.waitUntil(',
+            '    caches.open(CACHE_NAME).then(function (cache) {',
+            '      return fetch(SHELL_URL, { cache: "no-store" }).then(function (res) {',
+            '        if (res && res.ok) return cache.put(SHELL_URL, res.clone());',
+            '        return undefined;',
+            '      }).catch(function () { return undefined; });',
+            '    }).catch(function () { return undefined; })',
+            '  );',
+            '});',
+            'self.addEventListener("activate", function (event) {',
+            '  event.waitUntil(',
+            '    caches.keys().then(function (keys) {',
+            '      return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));',
+            '    }).then(function () { return self.clients.claim(); }).catch(function () { return undefined; })',
+            '  );',
+            '});',
+            'self.addEventListener("fetch", function (event) {',
+            '  if (!event.request || event.request.method !== "GET") return;',
+            '  var reqUrl = "";',
+            '  try { reqUrl = new URL(event.request.url).protocol; } catch (_e) { return; }',
+            '  if (reqUrl !== "http:" && reqUrl !== "https:") return;',
+            '  event.respondWith(',
+            '    fetch(event.request).then(function (networkRes) {',
+            '      if (networkRes && networkRes.ok && event.request.url.indexOf(self.location.origin) === 0) {',
+            '        var copy = networkRes.clone();',
+            '        caches.open(CACHE_NAME).then(function (c) { c.put(event.request, copy); }).catch(function () {});',
+            '      }',
+            '      return networkRes;',
+            '    }).catch(function () {',
+            '      return caches.match(event.request).then(function (cached) {',
+            '        return cached || caches.match(SHELL_URL) || new Response("Offline", { status: 503, statusText: "Offline" });',
+            '      });',
+            '    })',
+            '  );',
+            '});'
+          ].join("\n");
+
+          const swBlob = new Blob([swScript], { type: "application/javascript" });
+          serviceWorkerBlobUrl = URL.createObjectURL(swBlob);
+
+          navigator.serviceWorker.register(serviceWorkerBlobUrl, { scope: "./" }).then(function () {
+            swRegisteredFlag = true;
+            updatePwaStatusUi();
+          }).catch(function () {
+            swRegisteredFlag = false;
+            updatePwaStatusUi();
+          });
+        } catch (_e) {
+          swRegisteredFlag = false;
+          updatePwaStatusUi();
+        }
+      }
+
+      function initPwaSafely() {
+        syncEarlyPromptBridge();
+        try {
+          swSupportedFlag = "serviceWorker" in navigator;
+        } catch (_e) {
+          swSupportedFlag = false;
+        }
+
+        try {
+          const icon192 = renderScraperUtCanvasIcon(192);
+          const icon512 = renderScraperUtCanvasIcon(512);
+          const favEl = document.getElementById("appFavicon");
+          const appleEl = document.getElementById("appleTouchIcon");
+          const fallbackHref = favEl ? favEl.getAttribute("href") : "";
+
+          if (appleEl && (icon192 || fallbackHref)) {
+            appleEl.setAttribute("href", icon192 || fallbackHref);
+          }
+
+          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+            const icons = [];
+            if (icon192) {
+              icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" });
+              icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
+            }
+            if (icon512) {
+              icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" });
+              icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+            }
+            if (!icons.length && fallbackHref) {
+              icons.push({ src: fallbackHref, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any maskable" });
+            }
+
+            const startUrl = resolveRelativeStartUrl();
+            const manifestObj = {
+              id: "./",
+              name: "Pig Trap & UT survey by Fran SaLou",
+              short_name: "Pig Trap UT",
+              description: "Scraper/pig trap survey, CAD vector plan, ultrasonic wall thickness (UT) and FFS evaluation.",
+              start_url: startUrl,
+              scope: "./",
+              display: "standalone",
+              display_override: ["standalone", "minimal-ui"],
+              orientation: "any",
+              background_color: "#eef2f6",
+              theme_color: "#0f172a",
+              icons: icons
+            };
+
+            if (manifestBlobUrl) {
+              try { URL.revokeObjectURL(manifestBlobUrl); } catch (_e) {}
+              manifestBlobUrl = null;
+            }
+            manifestBlobUrl = URL.createObjectURL(
+              new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" })
+            );
+            const mLink = document.getElementById("manifestLink");
+            if (mLink) mLink.setAttribute("href", manifestBlobUrl);
+            const pwaLink = document.getElementById("pwaManifestLink");
+            if (pwaLink) pwaLink.setAttribute("href", manifestBlobUrl);
+          }
+        } catch (_e) {
+          // Safe guard
+        }
+
+        try {
+          window.addEventListener("beforeinstallprompt", function (e) {
+            try { e.preventDefault(); } catch (_err) {}
+            deferredPrompt = e;
+            window.__deferredInstallPrompt = e;
+            updatePwaStatusUi();
+          });
+          window.addEventListener("pwa:prompt-ready", function () {
+            syncEarlyPromptBridge();
+            updatePwaStatusUi();
+          });
+        } catch (_e) {}
+
+        try {
+          window.addEventListener("appinstalled", function () {
+            deferredPrompt = null;
+            window.__deferredInstallPrompt = null;
+            pwaIsInstalled = true;
+            window.__pwaInstalledFlag = true;
+            closePwaHelpModal();
+            updatePwaStatusUi();
+            showToast(t("pwaAppInstalledToast"));
+          });
+          window.addEventListener("pwa:installed", function () {
+            syncEarlyPromptBridge();
+            closePwaHelpModal();
+            updatePwaStatusUi();
+            showToast(t("pwaAppInstalledToast"));
+          });
+        } catch (_e) {}
+
+        const btnInst = document.getElementById("btnInstallPwa");
+        if (btnInst) {
+          btnInst.addEventListener("click", function () {
+            syncEarlyPromptBridge();
+            const hasPrompt = Boolean(
+              (deferredPrompt && typeof deferredPrompt.prompt === "function") ||
+              (window.__deferredInstallPrompt && typeof window.__deferredInstallPrompt.prompt === "function")
+            );
+            if (hasPrompt && typeof window.triggerPwaInstall === "function") {
+              deferredPrompt = null;
+              window.triggerPwaInstall().then(function (choiceResult) {
+                const outcome = choiceResult && choiceResult.outcome ? choiceResult.outcome : "dismissed";
+                if (outcome === "accepted") {
+                  pwaIsInstalled = true;
+                  window.__pwaInstalledFlag = true;
+                  closePwaHelpModal();
+                  showToast(t("pwaPromptAccepted"));
+                  updatePwaStatusUi();
+                } else {
+                  showToast(t("pwaPromptDismissed"), true);
+                  updatePwaStatusUi();
+                  openPwaHelpModal();
+                }
+              }).catch(function () {
+                updatePwaStatusUi();
+                openPwaHelpModal();
+              });
+              return;
+            }
+
+            updatePwaStatusUi();
+            openPwaHelpModal();
+          });
+        }
+
+        const btnClosePwa = document.getElementById("btnClosePwaModal");
+        const pwaModal = document.getElementById("pwaInstallModal");
+        if (btnClosePwa) {
+          btnClosePwa.addEventListener("click", closePwaHelpModal);
+        }
+        if (pwaModal) {
+          pwaModal.addEventListener("click", function (ev) {
+            if (ev.target === pwaModal) closePwaHelpModal();
+          });
+        }
+
+        if (document.readyState === "complete") {
+          registerServiceWorkerSafely();
+        } else {
+          window.addEventListener("load", function () {
+            registerServiceWorkerSafely();
+          }, { once: true });
+        }
+        updatePwaStatusUi();
       }
 
       function syncTrapControls(trap) {
@@ -2720,9 +3736,10 @@
             state.lang = "es";
             incrementVersion("patch", "Idioma: ES");
             refreshView(true);
-            showToast("ES");
-          });
-        }
+        updatePwaStatusUi();
+        persistState();
+        updateFooterStatus();
+      }
         if (btnEn) {
           btnEn.addEventListener("click", function () {
             state.lang = "en";
@@ -3082,22 +4099,12 @@
           });
         }
 
-        const btnCsv = document.getElementById("btnExportCsv");
-        const btnJson = document.getElementById("btnExportJson");
-        const btnPrint = document.getElementById("btnPrintPdf");
-        if (btnCsv) btnCsv.addEventListener("click", exportCsvFile);
-        if (btnJson) btnJson.addEventListener("click", exportJsonFile);
-        if (btnPrint) {
-          btnPrint.addEventListener("click", function () {
-            try {
-              const trap = getActiveTrap();
-              renderCadDiagram();
-              renderPrintReport(trap, computeTotalLength(trap), computeUtSummary(trap));
-              window.print();
-            } catch (_e) {
-              showToast("Impresión no disponible", true);
-            }
-          });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape") {
+            closeSvgModal();
+            closePwaHelpModal();
+          }
+        });
         }
 
         window.addEventListener("beforeprint", function () {
@@ -3151,4 +4158,3 @@
   </script>
 </body>
 </html>
-```
