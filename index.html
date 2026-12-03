@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
@@ -705,39 +706,134 @@
       flex-wrap: wrap;
     }
 
+    /* Dedicated Compact Printable / PDF Report View */
+    #print-report-sheet {
+      display: none;
+    }
+
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
       body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10.5px;
+        line-height: 1.3;
+        margin: 0;
+        padding: 0;
+      }
+
+      .no-print,
+      .modal-backdrop,
+      #app-root > header,
+      #app-root > section {
+        display: none !important;
+      }
+
+      #print-report-sheet {
+        display: block !important;
+        width: 100%;
         background: #ffffff;
         color: #0f172a;
       }
-      .no-print, .modal-backdrop {
-        display: none !important;
+
+      .pdf-report-header {
+        border: 1.5px solid #0f172a;
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        background: #f8fafc;
       }
-      .app-shell {
-        max-width: 100%;
-        padding: 0;
+
+      .pdf-report-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 5px;
+        margin-bottom: 6px;
       }
-      .card {
-        box-shadow: none;
-        border: 1px solid #94a3b8;
-        break-inside: avoid;
-        margin-bottom: 10px;
-        padding: 12px;
+
+      .pdf-report-title {
+        margin: 0;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #0f172a;
       }
-      .cad-scroll-box {
+
+      .pdf-report-meta-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px 10px;
+        font-size: 9.5px;
+      }
+
+      .pdf-meta-item strong {
+        color: #0f172a;
+      }
+
+      .pdf-plan-box {
+        border: 1.5px solid #0f172a;
+        border-radius: 6px;
+        padding: 4px;
+        margin-bottom: 8px;
         background: #ffffff;
-        overflow: visible;
-        max-height: none;
+        break-inside: avoid;
       }
-      #scraper-cad-svg {
-        min-width: 0;
-        width: 100% !important;
+
+      .pdf-tables-stack {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
-      .table-wrap {
-        overflow: visible;
+
+      .pdf-panel {
+        border: 1px solid #0f172a;
+        border-radius: 6px;
+        padding: 6px 8px;
+        background: #ffffff;
+        break-inside: avoid;
       }
-      table.ut-table {
-        min-width: 0;
+
+      .pdf-panel-title {
+        margin: 0 0 5px;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: #0f172a;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 3px;
+      }
+
+      table.pdf-compact-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9px;
+      }
+
+      table.pdf-compact-table th,
+      table.pdf-compact-table td {
+        border: 1px solid #94a3b8;
+        padding: 3px 5px;
+        text-align: center;
+      }
+
+      table.pdf-compact-table thead th {
+        background: #f1f5f9;
+        color: #0f172a;
+        font-weight: 800;
+      }
+
+      table.pdf-compact-table td.pdf-label-col {
+        text-align: left;
+        font-weight: 700;
+        background: #f8fafc;
+        white-space: nowrap;
       }
     }
   </style>
@@ -1158,6 +1254,31 @@
       </div>
     </section>
   </div>
+
+  <!-- COMPACT PRINTABLE / PDF REPORT SHEET (SHOWN ONLY ON PRINT / PDF) -->
+  <article id="print-report-sheet" aria-hidden="true">
+    <header class="pdf-report-header">
+      <div class="pdf-report-title-row">
+        <h2 id="pdf-duct-heading" class="pdf-report-title">-</h2>
+        <span id="pdf-brand-ver" class="mono" style="font-size: 9.5px; font-weight: 700;">Pig Trap &amp; UT survey by Fran SaLou</span>
+      </div>
+      <div id="pdf-duct-meta" class="pdf-report-meta-strip mono"></div>
+    </header>
+
+    <div id="pdf-plan-slot" class="pdf-plan-box"></div>
+
+    <div class="pdf-tables-stack">
+      <section class="pdf-panel">
+        <h3 id="pdf-dims-heading" class="pdf-panel-title">Cotas de Medición de la Trampa y Derivaciones</h3>
+        <div id="pdf-dims-table-wrap"></div>
+      </section>
+
+      <section class="pdf-panel">
+        <h3 id="pdf-ut-heading" class="pdf-panel-title">Medición de Espesor UT (mm) y Evaluación FFS</h3>
+        <div id="pdf-ut-table-wrap"></div>
+      </section>
+    </div>
+  </article>
 
   <!-- SVG PLAN DOWNLOAD CONFIRMATION MODAL -->
   <div id="svg-download-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-dl-title">
@@ -2129,8 +2250,149 @@
         renderKpis(totalLen, evalData);
         renderCadPlan();
         renderUtTable(trap, evalData, Boolean(forceUtRebuild));
+        renderPrintReportSheet(trap, totalLen, evalData);
         const ok = saveStore();
         updatePersistenceBar(ok);
+      }
+
+      /* =======================================================================
+         6C. COMPACT PRINTABLE / PDF REPORT RENDERER
+         ======================================================================= */
+      function renderPrintReportSheet(trap, totalLen, evalData) {
+        const sheet = document.getElementById("print-report-sheet");
+        const headingEl = document.getElementById("pdf-duct-heading");
+        const brandVerEl = document.getElementById("pdf-brand-ver");
+        const metaEl = document.getElementById("pdf-duct-meta");
+        const dimsHeadingEl = document.getElementById("pdf-dims-heading");
+        const utHeadingEl = document.getElementById("pdf-ut-heading");
+        const dimsWrap = document.getElementById("pdf-dims-table-wrap");
+        const utWrap = document.getElementById("pdf-ut-table-wrap");
+        const planSlot = document.getElementById("pdf-plan-slot");
+        const cadSvg = document.getElementById("scraper-cad-svg");
+
+        if (!sheet || !headingEl || !metaEl || !dimsWrap || !utWrap) return;
+
+        const isEn = lang() === "en";
+        const m = trap.meta || {};
+        const d = trap.dims || {};
+        const br = trap.branches || {};
+        const brBarrel = br.barrel || {};
+        const brPost = br.postValve || {};
+        const secs = Array.isArray(trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
+
+        const ductName = (m.installation && String(m.installation).trim()) || trap.name || "-";
+        headingEl.textContent = (isEn ? "PIPELINE / TRAP: " : "DUCTO / TRAMPA: ") + ductName;
+        if (brandVerEl) {
+          brandVerEl.textContent = "Pig Trap & UT survey by Fran SaLou · " + formatVer(store.versioning);
+        }
+
+        const metaEntries = [
+          [isEn ? "DN" : "DN", m.dn || "-"],
+          [isEn ? "Type" : "Tipo", m.trapType || "-"],
+          [isEn ? "Code" : "Norma", m.standard || "-"],
+          [isEn ? "Rev / Ver" : "Rev / Ver", (m.revision || "-") + " (" + formatVer(store.versioning) + ")"],
+          ["t_nom", (Number.isFinite(evalData.tNom) ? evalData.tNom.toFixed(2) : "-") + " mm"],
+          [isEn ? "FFS Thr." : "Umbral FFS", (Number.isFinite(evalData.threshold) ? evalData.threshold.toFixed(1) : "-") + "%"],
+          [isEn ? "Total Len." : "Long. Total", totalLen + " mm"],
+          [isEn ? "Date" : "Fecha", m.date || "-"]
+        ];
+
+        metaEl.innerHTML = metaEntries
+          .map(function (pair) {
+            return (
+              '<div class="pdf-meta-item"><strong>' +
+              escapeXml(pair[0]) +
+              ':</strong> <span>' +
+              escapeXml(pair[1]) +
+              "</span></div>"
+            );
+          })
+          .join("");
+
+        if (planSlot && cadSvg) {
+          try {
+            const clone = cadSvg.cloneNode(true);
+            clone.removeAttribute("id");
+            clone.style.width = "100%";
+            clone.style.minWidth = "0";
+            clone.style.maxWidth = "100%";
+            clone.style.height = "auto";
+            clone.style.maxHeight = "255px";
+            clone.style.display = "block";
+            planSlot.innerHTML = "";
+            planSlot.appendChild(clone);
+          } catch (_err) {
+            planSlot.innerHTML = "";
+          }
+        }
+
+        if (dimsHeadingEl) {
+          dimsHeadingEl.textContent = isEn
+            ? "Trap Measurement Dimensions & Branches"
+            : "Cotas de Medición de la Trampa y Derivaciones";
+        }
+
+        const barrelDesc = brBarrel.enabled
+          ? (brBarrel.tag || "BR-BARREL") + " (" + (brBarrel.dn || "-") + ") @ " + toFiniteNum(brBarrel.distance, 0) + " mm · " + (brBarrel.service || "-")
+          : (isEn ? "Disabled" : "Deshabilitada");
+
+        const postDesc = brPost.enabled
+          ? (brPost.tag || "BR-POST-XV") + " (" + (brPost.dn || "-") + ") @ " + toFiniteNum(brPost.distance, 0) + " mm · " + (brPost.service || "-")
+          : (isEn ? "Disabled" : "Deshabilitada");
+
+        const dimHeaders = DIM_KEYS.concat(["TOTAL"]);
+        const dimVals = DIM_KEYS.map(function (k) { return toFiniteNum(d[k], 0) + " mm"; }).concat([totalLen + " mm"]);
+
+        dimsWrap.innerHTML =
+          '<table class="pdf-compact-table mono"><thead><tr>' +
+          dimHeaders.map(function (h) { return "<th>" + escapeXml(h) + "</th>"; }).join("") +
+          "</tr></thead><tbody><tr>" +
+          dimVals.map(function (v) { return "<td>" + escapeXml(v) + "</td>"; }).join("") +
+          "</tr></tbody></table>" +
+          '<table class="pdf-compact-table mono" style="margin-top:4px;"><tbody>' +
+          '<tr><td class="pdf-label-col">' + escapeXml(isEn ? "Mid-Barrel Branch" : "Deriv. Mitad Barrel") + "</td><td>" + escapeXml(barrelDesc) + "</td></tr>" +
+          '<tr><td class="pdf-label-col">' + escapeXml(isEn ? "Post-Valve Branch" : "Deriv. Post-Válvula") + "</td><td>" + escapeXml(postDesc) + "</td></tr>" +
+          "</tbody></table>";
+
+        if (utHeadingEl) {
+          utHeadingEl.textContent = isEn
+            ? "Ultrasonic Thickness Measurements (UT mm) & FFS Status"
+            : "Medición de Espesor UT (mm) y Evaluación FFS";
+        }
+
+        const utHeadCells =
+          "<th>" + escapeXml(isEn ? "Clock" : "Hora") + "</th>" +
+          secs.map(function (s) { return "<th>" + escapeXml(s.name) + "</th>"; }).join("") +
+          "<th>t_min</th>" +
+          "<th>" + escapeXml(isEn ? "% Loss" : "% Pérd.") + "</th>" +
+          "<th>" + escapeXml(isEn ? "FFS Status" : "Estado FFS") + "</th>";
+
+        const utBodyRows = CLOCK_ROWS.map(function (cr, rIdx) {
+          const cid = cr.id;
+          const rowMap = (trap.ut && trap.ut[cid]) || {};
+          const rEval = evalData.rows[rIdx] || { tMin: null, lossPct: null, statusLabel: "-" };
+          const secCells = secs.map(function (s) {
+            const rawV = rowMap[s.key];
+            return "<td>" + escapeXml(rawV !== undefined && String(rawV).trim() !== "" ? String(rawV) : "-") + "</td>";
+          }).join("");
+
+          return (
+            "<tr>" +
+            '<td class="pdf-label-col">' + escapeXml(cr.label) + "</td>" +
+            secCells +
+            "<td>" + escapeXml(rEval.tMin !== null ? rEval.tMin.toFixed(2) : "-") + "</td>" +
+            "<td>" + escapeXml(rEval.lossPct !== null ? rEval.lossPct.toFixed(1) + "%" : "-") + "</td>" +
+            "<td><strong>" + escapeXml(rEval.statusLabel) + "</strong></td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        utWrap.innerHTML =
+          '<table class="pdf-compact-table mono"><thead><tr>' +
+          utHeadCells +
+          "</tr></thead><tbody>" +
+          utBodyRows +
+          "</tbody></table>";
       }
 
       /* =======================================================================
@@ -2645,12 +2907,21 @@
         if (btnPrint) {
           btnPrint.addEventListener("click", function () {
             try {
+              const trap = getActiveTrap();
+              renderCadPlan();
+              renderPrintReportSheet(trap, calcTotalLength(trap), calcUtEvaluation(trap));
               window.print();
             } catch (_err) {
               notify("Print", true);
             }
           });
         }
+
+        window.addEventListener("beforeprint", function () {
+          const trap = getActiveTrap();
+          renderCadPlan();
+          renderPrintReportSheet(trap, calcTotalLength(trap), calcUtEvaluation(trap));
+        });
 
         window.addEventListener("resize", function () {
           renderCadPlan();
@@ -2686,4 +2957,3 @@
   </script>
 </body>
 </html>
-```
