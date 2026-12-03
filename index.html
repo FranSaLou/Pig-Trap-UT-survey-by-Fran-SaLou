@@ -1,16 +1,22 @@
-```html
 <!DOCTYPE html>
 <html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="doc-title">Relevamiento Trampa Scraper y Espesores UT</title>
+  <title id="doc-title">Pig Trap &amp; UT survey by Fran SaLou</title>
+  <meta name="theme-color" id="meta-theme-color" content="#0369a1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pig Trap UT" />
   <link
     id="app-favicon"
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230369a1'/%3E%3Crect x='10' y='24' width='28' height='16' rx='3' fill='%23ffffff' stroke='%230f172a' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='32' r='3.5' fill='%230369a1'/%3E%3Cline x1='24' y1='25' x2='24' y2='39' stroke='%230f172a' stroke-width='2.4'/%3E%3Cline x1='31' y1='25' x2='31' y2='39' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpolygon points='38,22 54,27 54,37 38,42' fill='%2338bdf8' stroke='%230f172a' stroke-width='2.4'/%3E%3Cpath d='M16 15 Q26 7 36 15' fill='none' stroke='%23bae6fd' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M20 19 Q26 14 32 19' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"
   />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
   <style>
     /* =========================================================================
        1. DESIGN TOKENS & VISUAL THEMES (LIGHT / DARK / HIGH CONTRAST)
@@ -764,12 +770,12 @@
           <div>
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
               <h1 id="i18n-app-title" class="card-title" style="font-size: 15.5px;">
-                Relevamiento Técnico — Trampa Scraper / Pig Trap y Espesores UT (NDT)
+                Pig Trap &amp; UT survey by Fran SaLou
               </h1>
               <span id="header-version-badge" class="version-pill" title="Versión incremental automática">v1.0.0</span>
             </div>
             <p id="i18n-app-subtitle" class="card-subtitle">
-              Ingeniería de ductos · Plano vectorial CAD · Evaluación de pérdida de pared (FFS) · Modo offline
+              Relevamiento técnico de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS
             </p>
           </div>
         </div>
@@ -1133,6 +1139,23 @@
 
         <ul id="version-history-list" class="version-log-list mono" aria-label="Historial de versiones"></ul>
       </div>
+
+      <!-- PWA INSTALLATION & OFFLINE CACHE STATUS -->
+      <div class="panel-box" id="pwa-install-panel" style="margin-top: 12px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px;">
+          <div>
+            <strong id="lbl-pwa-title" style="font-size: 12.5px;">Instalación como App (PWA) y Modo Sin Conexión</strong>
+            <div id="pwa-status-line" class="mono" style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">
+              PWA: Navegador · SW: Verificando...
+            </div>
+          </div>
+          <button id="btn-pwa-install" type="button" class="btn btn-primary">Instalar App en Teléfono</button>
+        </div>
+        <div id="pwa-guide-box" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+          <strong>Android / Chrome:</strong> Pulse <em>Instalar App en Teléfono</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />
+          <strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1176,9 +1199,9 @@
       const DIM_KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
       const CLOCK_ROWS = [
         { id: "12:00", label: "12:00" },
-        { id: "03:00", label: "03:00" },
+        { id: "09:00", label: "09:00" },
         { id: "06:00", label: "06:00" },
-        { id: "09:00", label: "09:00" }
+        { id: "03:00", label: "03:00 HS" }
       ];
       const DEFAULT_SECTIONS = [
         { key: "A", name: "Sec. A (Barrel)" },
@@ -1190,9 +1213,9 @@
 
       const DICT = {
         es: {
-          docTitle: "Relevamiento Trampa Scraper y Espesores UT",
-          appTitle: "Relevamiento Técnico — Trampa Scraper / Pig Trap y Espesores UT (NDT)",
-          appSubtitle: "Ingeniería de ductos · Plano vectorial CAD · Evaluación de pérdida de pared (FFS) · Modo offline",
+          docTitle: "Pig Trap & UT survey by Fran SaLou",
+          appTitle: "Pig Trap & UT survey by Fran SaLou",
+          appSubtitle: "Relevamiento técnico de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS",
           btnDownloadSvg: "Descargar Plano (.SVG)",
           btnExportCsv: "Exportar .CSV",
           btnExportJson: "Respaldo .JSON",
@@ -1262,6 +1285,15 @@
           lblVerCurrent: "Versión Actual Automática",
           lblVerMilestone: "Registro de Hito",
           btnBumpMinor: "Incrementar Menor (+0.1.0)",
+          lblPwaTitle: "Instalación como App (PWA) y Modo Sin Conexión",
+          btnPwaInstall: "Instalar App en Teléfono",
+          btnPwaInstalled: "App Instalada",
+          btnPwaGuide: "Ver Guía de Instalación",
+          pwaGuideHtml:
+            "<strong>Android / Chrome:</strong> Pulse <em>Instalar App en Teléfono</em> o el menú ⋮ → <em>Agregar a pantalla de inicio</em>.<br />" +
+            "<strong>iPhone / iPad (iOS Safari):</strong> Pulse el botón <em>Compartir</em> (□↑) → <em>Agregar a pantalla de inicio</em>.",
+          pwaGuideRestricted:
+            "<strong>Nota de entorno:</strong> Si el navegador restringe Service Worker o manifests en origen/blob actual, la app mantiene los datos en almacenamiento local y puede agregarse desde el menú del navegador.",
           modalTitle: "Confirmar Descarga del Plano (.SVG)",
           modalDesc: "Verifique los datos del plano técnico antes de iniciar la descarga del archivo vectorial.",
           modalLblTrap: "Trampa:",
@@ -1274,9 +1306,9 @@
           ready: "Listo"
         },
         en: {
-          docTitle: "Pig Trap Survey & UT Wall Thickness",
-          appTitle: "Technical Survey — Pig Trap (Launcher / Receiver) & UT Thickness (NDT)",
-          appSubtitle: "Pipeline engineering · CAD vector drawing · Fitness-for-Service (FFS) wall loss · Offline mode",
+          docTitle: "Pig Trap & UT survey by Fran SaLou",
+          appTitle: "Pig Trap & UT survey by Fran SaLou",
+          appSubtitle: "Pig trap surveying · CAD vector drawing · Ultrasonic wall thickness (UT / NDT) & FFS evaluation",
           btnDownloadSvg: "Download Plan (.SVG)",
           btnExportCsv: "Export .CSV",
           btnExportJson: "Backup .JSON",
@@ -1346,6 +1378,15 @@
           lblVerCurrent: "Current Automatic Version",
           lblVerMilestone: "Milestone Log",
           btnBumpMinor: "Bump Minor (+0.1.0)",
+          lblPwaTitle: "Install as App (PWA) & Offline Mode",
+          btnPwaInstall: "Install App on Phone",
+          btnPwaInstalled: "App Installed",
+          btnPwaGuide: "Show Install Guide",
+          pwaGuideHtml:
+            "<strong>Android / Chrome:</strong> Tap <em>Install App on Phone</em> or menu ⋮ → <em>Add to Home screen</em>.<br />" +
+            "<strong>iPhone / iPad (iOS Safari):</strong> Tap <em>Share</em> (□↑) → <em>Add to Home Screen</em>.",
+          pwaGuideRestricted:
+            "<strong>Environment note:</strong> If the browser restricts Service Workers or blob manifests in this context, data remains saved locally and can be added via browser menu.",
           modalTitle: "Confirm Plan Download (.SVG)",
           modalDesc: "Review the technical drawing details before downloading the vector file.",
           modalLblTrap: "Trap:",
@@ -1717,624 +1758,364 @@
       }
 
       /* =======================================================================
-         3. ENGINEERING CALCULATIONS (LENGTH & UT / FFS)
+         6B. PWA MANIFEST (BLOB URL), DATA-URL ICONS & OFFLINE SERVICE WORKER
          ======================================================================= */
-      function calcTotalLength(trap) {
-        let total = 0;
-        for (let i = 0; i < DIM_KEYS.length; i++) {
-          total += toFiniteNum(trap.dims[DIM_KEYS[i]], 0);
+      let deferredInstallPrompt = null;
+      let swRegistrationState = "pending";
+      let manifestBlobUrl = null;
+      let swBlobUrl = null;
+
+      function getThemePaletteForManifest() {
+        const currentTheme = (store && store.preferences && store.preferences.theme) || "light";
+        if (currentTheme === "dark") {
+          return { themeColor: "#0284c7", bgColor: "#0b1120" };
         }
-        return total;
+        if (currentTheme === "hc") {
+          return { themeColor: "#facc15", bgColor: "#000000" };
+        }
+        return { themeColor: "#0369a1", bgColor: "#eef2f6" };
       }
 
-      function calcUtEvaluation(trap) {
-        const tNom = Math.max(0.1, toFiniteNum(trap.meta.tNom, 9.52));
-        const thr = Math.min(95, Math.max(0, toFiniteNum(trap.meta.ffsThreshold, 12.5)));
-        const secs = Array.isArray(trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
+      function createScraperUtIconDataUrl(size, palette) {
+        const px = Math.max(64, Number(size) || 192);
+        const accent = (palette && palette.themeColor) || "#0369a1";
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 128 128">' +
+          '<rect width="128" height="128" rx="28" fill="' + accent + '" />' +
+          '<path d="M34 30 C48 16, 80 16, 94 30" fill="none" stroke="#e0f2fe" stroke-width="5" stroke-linecap="round" />' +
+          '<path d="M42 40 C52 30, 76 30, 86 40" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />' +
+          '<line x1="64" y1="40" x2="64" y2="52" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="4 4" />' +
+          '<rect x="18" y="53" width="64" height="34" rx="7" fill="#ffffff" stroke="#0f172a" stroke-width="4.5" />' +
+          '<circle cx="34" cy="70" r="7" fill="#e0f2fe" stroke="#0f172a" stroke-width="3.5" />' +
+          '<line x1="50" y1="54" x2="50" y2="86" stroke="#0f172a" stroke-width="4.5" />' +
+          '<line x1="66" y1="54" x2="66" y2="86" stroke="#0f172a" stroke-width="4.5" />' +
+          '<polygon points="82,49 112,60 112,80 82,91" fill="#38bdf8" stroke="#0f172a" stroke-width="4.5" />' +
+          '<line x1="14" y1="101" x2="114" y2="101" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />' +
+          '</svg>';
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
 
-        let globalMin = null;
-        let maxLoss = null;
-        let flaggedCount = 0;
-        const rows = [];
+      function createScraperUtPngDataUrl(size, palette) {
+        const px = Math.max(64, Number(size) || 192);
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = px;
+          canvas.height = px;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return createScraperUtIconDataUrl(px, palette);
 
-        for (let r = 0; r < CLOCK_ROWS.length; r++) {
-          const cid = CLOCK_ROWS[r].id;
-          const rowMap = trap.ut[cid] || {};
-          let rowMin = null;
-          let rowFlaggedSections = 0;
+          const accent = (palette && palette.themeColor) || "#0369a1";
+          const r = Math.round(px * 0.22);
 
-          for (let s = 0; s < secs.length; s++) {
-            const skey = secs[s].key;
-            const raw = rowMap[skey];
-            if (raw !== "" && raw !== null && raw !== undefined) {
-              const num = toFiniteNum(raw, NaN);
-              if (Number.isFinite(num) && num >= 0) {
-                if (rowMin === null || num < rowMin) rowMin = num;
-                if (globalMin === null || num < globalMin) globalMin = num;
-                const loss = Math.max(0, ((tNom - num) / tNom) * 100);
-                if (loss >= thr) {
-                  rowFlaggedSections += 1;
-                }
-              }
-            }
-          }
+          // Rounded app tile background
+          ctx.fillStyle = accent;
+          ctx.beginPath();
+          ctx.roundRect(0, 0, px, px, r);
+          ctx.fill();
 
-          let lossPct = null;
-          let statusCode = "pending";
-          let statusLabel = tr("statusPending");
+          // UT waves
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = Math.max(3, px * 0.036);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.arc(px * 0.5, px * 0.36, px * 0.2, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
 
-          if (rowMin !== null) {
-            lossPct = Math.max(0, Math.min(100, ((tNom - rowMin) / tNom) * 100));
-            if (maxLoss === null || lossPct > maxLoss) {
-              maxLoss = lossPct;
-            }
-            if (lossPct >= thr) {
-              statusCode = "ffs";
-              statusLabel = tr("statusFfs");
-              flaggedCount += rowFlaggedSections > 0 ? rowFlaggedSections : 1;
-            } else if (lossPct >= thr * 0.8) {
-              statusCode = "warn";
-              statusLabel = tr("statusWarn");
-            } else {
-              statusCode = "ok";
-              statusLabel = tr("statusOk");
-            }
-          }
+          ctx.beginPath();
+          ctx.arc(px * 0.5, px * 0.42, px * 0.13, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
 
-          rows.push({
-            id: cid,
-            label: CLOCK_ROWS[r].label,
-            tMin: rowMin,
-            lossPct: lossPct,
-            statusCode: statusCode,
-            statusLabel: statusLabel
-          });
+          // Scraper / pig body
+          const bx = px * 0.15;
+          const by = px * 0.44;
+          const bw = px * 0.48;
+          const bh = px * 0.26;
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = Math.max(2.5, px * 0.032);
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, px * 0.05);
+          ctx.fill();
+          ctx.stroke();
+
+          // Cups / rings
+          ctx.beginPath();
+          ctx.moveTo(bx + bw * 0.48, by);
+          ctx.lineTo(bx + bw * 0.48, by + bh);
+          ctx.moveTo(bx + bw * 0.74, by);
+          ctx.lineTo(bx + bw * 0.74, by + bh);
+          ctx.stroke();
+
+          // Nose cone
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(bx + bw, by - px * 0.03);
+          ctx.lineTo(px * 0.87, by + bh * 0.5);
+          ctx.lineTo(bx + bw, by + bh + px * 0.03);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          return canvas.toDataURL("image/png");
+        } catch (_err) {
+          return createScraperUtIconDataUrl(px, palette);
         }
+      }
 
-        return {
-          tNom: tNom,
-          threshold: thr,
-          rows: rows,
-          globalMin: globalMin,
-          maxLoss: maxLoss,
-          flaggedCount: flaggedCount
+      function updatePwaManifestBlob() {
+        const palette = getThemePaletteForManifest();
+        const metaTheme = document.getElementById("meta-theme-color");
+        if (metaTheme) metaTheme.setAttribute("content", palette.themeColor);
+
+        const icon192Svg = createScraperUtIconDataUrl(192, palette);
+        const icon512Svg = createScraperUtIconDataUrl(512, palette);
+        const icon192Png = createScraperUtPngDataUrl(192, palette);
+        const icon512Png = createScraperUtPngDataUrl(512, palette);
+
+        const appleTouch = document.getElementById("apple-touch-icon");
+        if (appleTouch) appleTouch.setAttribute("href", icon192Png);
+
+        const manifestLink = document.getElementById("pwa-manifest-link");
+        if (!manifestLink) return;
+
+        const manifestObj = {
+          name: "Pig Trap & UT survey by Fran SaLou",
+          short_name: "Pig Trap UT",
+          description: "Pig trap surveying, CAD vector plan, and ultrasonic wall thickness (UT/NDT) FFS evaluation.",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "any",
+          theme_color: palette.themeColor,
+          background_color: palette.bgColor,
+          icons: [
+            {
+              src: icon192Png,
+              sizes: "192x192",
+              type: "image/png",
+              purpose: "any maskable"
+            },
+            {
+              src: icon512Png,
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "any maskable"
+            },
+            {
+              src: icon192Svg,
+              sizes: "192x192",
+              type: "image/svg+xml",
+              purpose: "any"
+            },
+            {
+              src: icon512Svg,
+              sizes: "512x512",
+              type: "image/svg+xml",
+              purpose: "any"
+            }
+          ]
         };
-      }
-
-      /* =======================================================================
-         4. GUARANTEED SVG CAD RENDERING WITH SAFE FALLBACK & DIAGNOSTICS
-         ======================================================================= */
-      function setDiagMessage(msg) {
-        const box = document.getElementById("cad-diag-box");
-        if (!box) return;
-        if (msg) {
-          box.textContent = msg;
-          box.classList.add("is-visible");
-        } else {
-          box.textContent = "";
-          box.classList.remove("is-visible");
-        }
-      }
-
-      function applyCadZoom() {
-        const svg = document.getElementById("scraper-cad-svg");
-        const zoomBtn = document.getElementById("btn-zoom-reset");
-        if (!svg) return;
-        const scale = Math.min(150, Math.max(80, Math.round(toFiniteNum(store.zoomScale, 100))));
-        store.zoomScale = scale;
-        svg.style.width = scale === 100 ? "100%" : scale + "%";
-        svg.style.minWidth = "680px";
-        svg.style.minHeight = "380px";
-        if (zoomBtn) {
-          zoomBtn.textContent = scale === 100 ? tr("zoomFit") : scale + "%";
-        }
-      }
-
-      function renderFallbackCad(trap, totalLen, reasonText) {
-        const elv = document.getElementById("svg-layer-elevation");
-        const iso = document.getElementById("svg-layer-isometric");
-        const tb = document.getElementById("svg-title-block");
-        if (iso) iso.style.display = "none";
-        if (elv) {
-          elv.style.display = "block";
-          elv.innerHTML =
-            '<rect x="40" y="55" width="1120" height="310" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<text x="65" y="90" font-family="ui-monospace, monospace" font-size="14" font-weight="800" fill="var(--cad-stroke)">PLANO DE RESPALDO CAD GARANTIZADO — ' + escapeXml(trap.name) + '</text>' +
-            '<text x="65" y="122" font-family="ui-monospace, monospace" font-size="12" fill="var(--cad-accent)">LONGITUD TOTAL (A–H): ' + totalLen.toFixed(0) + ' mm | DN: ' + escapeXml(trap.meta.dn) + ' | VER: ' + escapeXml(formatVer(store.versioning)) + '</text>' +
-            '<rect x="90" y="175" width="180" height="60" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<polygon points="270,175 370,187 370,223 270,235" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<rect x="370" y="187" width="190" height="36" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<rect x="560" y="180" width="110" height="50" fill="var(--bg-accent-soft)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<line x1="670" y1="205" x2="1050" y2="205" stroke="var(--cad-stroke)" stroke-width="4" />' +
-            '<text x="65" y="295" font-family="ui-monospace, monospace" font-size="11" fill="var(--cad-muted)">A=' + trap.dims.A + ' B=' + trap.dims.B + ' C=' + trap.dims.C + ' D=' + trap.dims.D + ' E=' + trap.dims.E + ' F=' + trap.dims.F + ' G=' + trap.dims.G + ' H=' + trap.dims.H + '</text>';
-        }
-        if (tb) {
-          tb.innerHTML =
-            '<rect x="24" y="386" width="1152" height="128" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.6" />' +
-            '<text x="40" y="420" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="var(--cad-stroke)">CAJETÍN TÉCNICO · ' + escapeXml(trap.meta.installation) + ' · ' + escapeXml(formatVer(store.versioning)) + '</text>';
-        }
-        setDiagMessage("Respaldo CAD activo: " + (reasonText || "redibujado seguro aplicado"));
-      }
-
-      function renderCadPlan() {
-        const trap = getActiveTrap();
-        const totalLen = calcTotalLength(trap);
-        const evalData = calcUtEvaluation(trap);
-        const svg = document.getElementById("scraper-cad-svg");
-        const elv = document.getElementById("svg-layer-elevation");
-        const iso = document.getElementById("svg-layer-isometric");
-        const tb = document.getElementById("svg-title-block");
-
-        if (!svg || !elv || !iso || !tb) return;
-
-        // Guarantee explicit non-zero SVG dimensions and viewBox
-        svg.setAttribute("viewBox", "0 0 1200 540");
-        svg.setAttribute("width", "1200");
-        svg.setAttribute("height", "540");
-        applyCadZoom();
 
         try {
-          const isIso = store.viewMode === "isometric";
-          const btnElv = document.getElementById("btn-view-elevation");
-          const btnIso = document.getElementById("btn-view-isometric");
-          if (btnElv) btnElv.classList.toggle("is-active", !isIso);
-          if (btnIso) btnIso.classList.toggle("is-active", isIso);
-
-          elv.style.display = isIso ? "none" : "block";
-          iso.style.display = isIso ? "block" : "none";
-
-          const d = trap.dims;
-          const bBarrel = trap.branches.barrel;
-          const bPost = trap.branches.postValve;
-
-          const barrelSvg = bBarrel.enabled
-            ? '<line x1="175" y1="242" x2="175" y2="278" stroke="var(--cad-accent)" stroke-width="2.4" />' +
-              '<circle cx="175" cy="242" r="4" fill="var(--cad-accent)" />' +
-              '<line x1="166" y1="278" x2="184" y2="278" stroke="var(--cad-accent)" stroke-width="2.4" />' +
-              '<text x="190" y="271" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800" fill="var(--cad-accent)">' + escapeXml(bBarrel.tag || "BR-BARREL") + ' (' + escapeXml(bBarrel.dn || "-") + ')</text>' +
-              '<text x="190" y="283" font-family="ui-monospace, monospace" font-size="9" fill="var(--cad-stroke)">L=' + bBarrel.distance + ' mm · ' + escapeXml(bBarrel.service || "") + '</text>'
-            : '<text x="175" y="266" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--cad-muted)">[DER. BARREL: OFF]</text>';
-
-          const postSvg = bPost.enabled
-            ? '<line x1="705" y1="186" x2="705" y2="146" stroke="var(--cad-accent)" stroke-width="2.4" />' +
-              '<circle cx="705" cy="186" r="4" fill="var(--cad-accent)" />' +
-              '<line x1="696" y1="146" x2="714" y2="146" stroke="var(--cad-accent)" stroke-width="2.4" />' +
-              '<text x="720" y="145" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800" fill="var(--cad-accent)">' + escapeXml(bPost.tag || "BR-POST-XV") + ' (' + escapeXml(bPost.dn || "-") + ')</text>' +
-              '<text x="720" y="157" font-family="ui-monospace, monospace" font-size="9" fill="var(--cad-stroke)">L=' + bPost.distance + ' mm · ' + escapeXml(bPost.service || "") + '</text>'
-            : '<text x="710" y="168" font-family="ui-monospace, monospace" font-size="8.5" fill="var(--cad-muted)">[DER. POST-XV: OFF]</text>';
-
-          elv.innerHTML =
-            '<text x="28" y="38" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="var(--cad-stroke)">ELEVACIÓN ACOTADA (mm) — ' + escapeXml(trap.meta.trapType) + '</text>' +
-            '<line x1="95" y1="68" x2="1085" y2="68" stroke="var(--cad-accent)" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arrow-flow)" />' +
-            '<text x="590" y="61" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-accent)">SENTIDO DE FLUJO PROCESO (DN ' + escapeXml(trap.meta.dn) + ')</text>' +
-            '<g font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)" text-anchor="middle">' +
-            '<line x1="100" y1="98" x2="250" y2="98" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="175" y="92">A: ' + d.A + ' mm</text>' +
-            '<line x1="250" y1="98" x2="350" y2="98" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="300" y="92">B: ' + d.B + '</text>' +
-            '<line x1="350" y1="98" x2="515" y2="98" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="432" y="92">C: ' + d.C + ' mm</text>' +
-            '<line x1="515" y1="98" x2="655" y2="98" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="585" y="92">D: ' + d.D + ' mm</text>' +
-            '<line x1="655" y1="98" x2="880" y2="98" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="768" y="92">E: ' + d.E + ' mm</text>' +
-            '</g>' +
-            '<rect x="82" y="176" width="18" height="66" rx="2" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<text x="91" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)">CIERRE</text>' +
-            '<rect x="100" y="176" width="150" height="66" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<text x="175" y="205" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">BARREL MAYOR (A)</text>' +
-            '<text x="175" y="221" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--cad-muted)">' + d.A + ' mm</text>' +
-            barrelSvg +
-            '<polygon points="250,176 350,187 350,231 250,242" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<text x="300" y="207" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)">RED (B)</text>' +
-            '<text x="300" y="221" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--cad-muted)">' + d.B + ' mm</text>' +
-            '<polyline points="175,176 175,132 585,132 585,180" fill="none" stroke="var(--cad-accent)" stroke-width="2" />' +
-            '<text x="380" y="125" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-accent)">BYPASS / KICKER · F=' + d.F + ' mm · G=' + d.G + ' mm</text>' +
-            '<rect x="350" y="187" width="165" height="44" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<text x="432" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)">BARREL MENOR (C)</text>' +
-            '<text x="432" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--cad-muted)">' + d.C + ' mm</text>' +
-            '<rect x="515" y="180" width="140" height="56" fill="var(--bg-accent-soft)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<polygon points="522,186 585,208 522,230" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="1.8" />' +
-            '<polygon points="648,186 585,208 648,230" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="1.8" />' +
-            '<text x="585" y="251" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)">VÁLV. PRINC. (D=' + d.D + ')</text>' +
-            postSvg +
-            '<rect x="655" y="187" width="225" height="44" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<text x="768" y="206" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)">EXTENSIÓN / BRIDAS (E)</text>' +
-            '<text x="768" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--cad-muted)">' + d.E + ' mm</text>' +
-            '<path d="M 880 209 L 940 209 L 940 288 L 1140 288" fill="none" stroke="var(--cad-stroke)" stroke-width="4" />' +
-            '<polygon points="1140,282 1158,288 1140,294" fill="var(--cad-stroke)" />' +
-            '<g font-family="ui-monospace, monospace" font-size="10" font-weight="800" fill="var(--cad-stroke)" text-anchor="middle">' +
-            '<line x1="880" y1="312" x2="940" y2="312" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="910" y="328">G: ' + d.G + '</text>' +
-            '<line x1="940" y1="312" x2="1140" y2="312" stroke="var(--cad-stroke)" stroke-width="1.3" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />' +
-            '<text x="1040" y="328">H: ' + d.H + ' mm</text>' +
-            '</g>' +
-            '<rect x="55" y="352" width="1100" height="10" fill="url(#hatch-ground)" stroke="var(--cad-stroke)" stroke-width="1.2" />' +
-            '<line x1="55" y1="352" x2="1155" y2="352" stroke="var(--cad-stroke)" stroke-width="1.8" />';
-
-          const isoBarrel = bBarrel.enabled
-            ? '<line x1="190" y1="250" x2="190" y2="316" stroke="var(--cad-accent)" stroke-width="2" />' +
-              '<text x="190" y="332" fill="var(--cad-accent)" font-size="9.5">' + escapeXml(bBarrel.tag || "BR-BARREL") + ' · ' + bBarrel.distance + ' mm</text>'
-            : '<text x="190" y="324" fill="var(--cad-muted)" font-size="9">[BARREL OFF]</text>';
-
-          const isoPost = bPost.enabled
-            ? '<line x1="680" y1="134" x2="680" y2="220" stroke="var(--cad-accent)" stroke-width="2" />' +
-              '<text x="680" y="236" fill="var(--cad-accent)" font-size="9.5">' + escapeXml(bPost.tag || "BR-POST-XV") + ' · ' + bPost.distance + ' mm</text>'
-            : '<text x="680" y="220" fill="var(--cad-muted)" font-size="9">[POST-XV OFF]</text>';
-
-          iso.innerHTML =
-            '<text x="28" y="38" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="var(--cad-stroke)">ESQUEMÁTICO / ISOMÉTRICO DE PROCESO — ' + escapeXml(trap.name) + '</text>' +
-            '<polyline points="110,275 270,225 410,181 560,134 770,134 930,185 1110,185" fill="none" stroke="var(--cad-stroke)" stroke-width="3.5" />' +
-            '<polygon points="1110,179 1128,185 1110,191" fill="var(--cad-accent)" />' +
-            '<ellipse cx="110" cy="275" rx="12" ry="26" fill="var(--cad-fill-mid)" stroke="var(--cad-stroke)" stroke-width="2.2" />' +
-            '<g font-family="ui-monospace, monospace" font-size="10" font-weight="800" text-anchor="middle">' +
-            '<circle cx="190" cy="250" r="6" fill="var(--cad-accent)" />' +
-            '<text x="190" y="278" fill="var(--cad-stroke)">A: ' + d.A + ' mm</text>' +
-            isoBarrel +
-            '<circle cx="340" cy="203" r="6" fill="var(--cad-accent)" />' +
-            '<text x="340" y="231" fill="var(--cad-stroke)">B: ' + d.B + ' mm</text>' +
-            '<circle cx="485" cy="158" r="6" fill="var(--cad-accent)" />' +
-            '<text x="485" y="186" fill="var(--cad-stroke)">C: ' + d.C + ' mm</text>' +
-            '<rect x="542" y="116" width="36" height="36" rx="4" fill="var(--bg-accent-soft)" stroke="var(--cad-stroke)" stroke-width="2" />' +
-            '<text x="560" y="106" fill="var(--cad-stroke)">VÁLV D=' + d.D + '</text>' +
-            '<circle cx="680" cy="134" r="6" fill="var(--cad-accent)" />' +
-            '<text x="680" y="116" fill="var(--cad-stroke)">E: ' + d.E + ' mm</text>' +
-            isoPost +
-            '<circle cx="850" cy="160" r="6" fill="var(--cad-accent)" />' +
-            '<text x="850" y="142" fill="var(--cad-stroke)">G: ' + d.G + ' mm</text>' +
-            '<circle cx="1020" cy="185" r="6" fill="var(--cad-accent)" />' +
-            '<text x="1020" y="167" fill="var(--cad-stroke)">H: ' + d.H + ' mm</text>' +
-            '</g>' +
-            '<polyline points="190,250 190,92 560,92 560,116" fill="none" stroke="var(--cad-accent)" stroke-width="2" stroke-dasharray="6,3" />' +
-            '<text x="375" y="80" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-accent)">BYPASS F=' + d.F + ' mm · G=' + d.G + ' mm</text>';
-
-          const tMinTxt = evalData.globalMin !== null ? evalData.globalMin.toFixed(2) + " mm" : "N/A";
-          const lossTxt = evalData.maxLoss !== null ? evalData.maxLoss.toFixed(1) + "%" : "N/A";
-          const utStateTxt = evalData.flaggedCount > 0 ? "FFS (" + evalData.flaggedCount + ")" : (evalData.globalMin !== null ? "OK" : "PENDIENTE");
-
-          tb.innerHTML =
-            '<rect x="24" y="388" width="1152" height="128" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.6" />' +
-            '<line x1="690" y1="388" x2="690" y2="516" stroke="var(--cad-stroke)" stroke-width="1.4" />' +
-            '<line x1="940" y1="388" x2="940" y2="516" stroke="var(--cad-stroke)" stroke-width="1.4" />' +
-            '<line x1="690" y1="430" x2="1176" y2="430" stroke="var(--cad-stroke)" stroke-width="1.2" />' +
-            '<line x1="690" y1="473" x2="1176" y2="473" stroke="var(--cad-stroke)" stroke-width="1.2" />' +
-            '<text x="38" y="411" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="var(--cad-stroke)">CAJETÍN TÉCNICO — INTEGRIDAD UT / FFS Y COTAS (mm)</text>' +
-            '<text x="38" y="434" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--cad-accent)">LONGITUD TOTAL (A–H): ' + totalLen.toFixed(0) + ' mm | t_nom: ' + evalData.tNom.toFixed(2) + ' mm | UMBRAL: ' + evalData.threshold.toFixed(1) + '%</text>' +
-            '<text x="38" y="457" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--cad-stroke)">t_min: ' + tMinTxt + ' | PÉRDIDA MÁX: ' + lossTxt + ' | ESTADO UT: ' + utStateTxt + '</text>' +
-            '<text x="38" y="481" font-family="ui-monospace, monospace" font-size="10" fill="var(--cad-muted)">DERIVACIONES: BARREL=' + (bBarrel.enabled ? escapeXml(bBarrel.tag) + '@' + bBarrel.distance + 'mm' : 'OFF') + ' | POST-VÁLV=' + (bPost.enabled ? escapeXml(bPost.tag) + '@' + bPost.distance + 'mm' : 'OFF') + '</text>' +
-            '<text x="38" y="503" font-family="ui-monospace, monospace" font-size="10" fill="var(--cad-muted)">A=' + d.A + ' B=' + d.B + ' C=' + d.C + ' D=' + d.D + ' E=' + d.E + ' F=' + d.F + ' G=' + d.G + ' H=' + d.H + '</text>' +
-            '<text x="702" y="406" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">INSTALACIÓN</text>' +
-            '<text x="702" y="422" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(trap.meta.installation) + '</text>' +
-            '<text x="952" y="406" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">TIPO / DN</text>' +
-            '<text x="952" y="422" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-accent)">' + escapeXml(trap.meta.dn) + ' · ' + escapeXml(trap.meta.trapType.split(" ")[0]) + '</text>' +
-            '<text x="702" y="448" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">NORMA</text>' +
-            '<text x="702" y="464" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(trap.meta.standard) + '</text>' +
-            '<text x="952" y="448" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">REVISIÓN / VER</text>' +
-            '<text x="952" y="464" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(trap.meta.revision) + ' · ' + escapeXml(formatVer(store.versioning)) + '</text>' +
-            '<text x="702" y="491" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">FECHA</text>' +
-            '<text x="702" y="507" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="var(--cad-stroke)">' + escapeXml(trap.meta.date) + '</text>' +
-            '<text x="952" y="491" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="var(--cad-muted)">INTEGRIDAD UT</text>' +
-            '<text x="952" y="507" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="var(--cad-accent)">' + escapeXml(utStateTxt) + '</text>';
-
-          const rect = svg.getBoundingClientRect();
-          if (rect.width <= 0 || rect.height <= 0) {
-            renderFallbackCad(trap, totalLen, "Dimensiones de caja SVG detectadas en 0px");
+          if (typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+            const nextUrl = URL.createObjectURL(
+              new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" })
+            );
+            manifestLink.setAttribute("href", nextUrl);
+            if (manifestBlobUrl) {
+              try { URL.revokeObjectURL(manifestBlobUrl); } catch (_e) {}
+            }
+            manifestBlobUrl = nextUrl;
           } else {
-            setDiagMessage("");
+            manifestLink.setAttribute(
+              "href",
+              "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
+            );
           }
-        } catch (err) {
-          renderFallbackCad(trap, totalLen, err && err.message ? err.message : "Error de renderizado SVG");
+        } catch (_err) {
+          manifestLink.setAttribute(
+            "href",
+            "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj))
+          );
         }
       }
 
-      /* =======================================================================
-         5. RENDERING KPI, FORM INPUTS & UNOBSTRUCTED UT MATRIX
-         ======================================================================= */
-      function renderKpis(totalLen, evalData) {
-        const lenEl = document.getElementById("kpi-total-len");
-        const tminEl = document.getElementById("kpi-tmin");
-        const tnomInfoEl = document.getElementById("kpi-tnom-info");
-        const lossEl = document.getElementById("kpi-max-loss");
-        const thrInfoEl = document.getElementById("kpi-threshold-info");
-        const ffsCountEl = document.getElementById("kpi-ffs-count");
-
-        if (lenEl) lenEl.textContent = totalLen.toFixed(0) + " mm";
-        if (tminEl) tminEl.textContent = evalData.globalMin !== null ? evalData.globalMin.toFixed(2) + " mm" : "- mm";
-        if (tnomInfoEl) tnomInfoEl.textContent = "t_nom: " + evalData.tNom.toFixed(2) + " mm";
-        if (lossEl) lossEl.textContent = evalData.maxLoss !== null ? evalData.maxLoss.toFixed(1) + " %" : "- %";
-        if (thrInfoEl) thrInfoEl.textContent = (lang() === "en" ? "Threshold: " : "Umbral: ") + evalData.threshold.toFixed(1) + "%";
-        if (ffsCountEl) ffsCountEl.textContent = String(evalData.flaggedCount);
-      }
-
-      function populateTrapSelect() {
-        const sel = document.getElementById("trap-selector");
-        if (!sel) return;
-        sel.innerHTML = "";
-        for (let i = 0; i < store.traps.length; i++) {
-          const item = store.traps[i];
-          const opt = document.createElement("option");
-          opt.value = item.id;
-          opt.textContent = item.name + " (" + (item.meta.dn || "-") + ")";
-          if (item.id === store.activeTrapId) opt.selected = true;
-          sel.appendChild(opt);
-        }
-      }
-
-      function syncTrapInputs(trap) {
-        isSyncingDom = true;
+      function isStandalonePwa() {
         try {
-          document.querySelectorAll("[data-meta]").forEach(function (el) {
-            const k = el.getAttribute("data-meta");
-            if (k && Object.prototype.hasOwnProperty.call(trap.meta, k) && document.activeElement !== el) {
-              el.value = trap.meta[k];
-            }
-          });
-          document.querySelectorAll("[data-dim]").forEach(function (el) {
-            const k = el.getAttribute("data-dim");
-            if (k && Object.prototype.hasOwnProperty.call(trap.dims, k) && document.activeElement !== el) {
-              el.value = trap.dims[k];
-            }
-          });
-          document.querySelectorAll("[data-branch]").forEach(function (el) {
-            const path = el.getAttribute("data-branch");
-            if (!path || path.indexOf(".") === -1) return;
-            const parts = path.split(".");
-            const bObj = trap.branches && trap.branches[parts[0]];
-            if (!bObj || !Object.prototype.hasOwnProperty.call(bObj, parts[1])) return;
-            if (el.type === "checkbox") {
-              el.checked = Boolean(bObj[parts[1]]);
-            } else if (document.activeElement !== el) {
-              el.value = bObj[parts[1]];
-            }
-          });
-        } finally {
-          isSyncingDom = false;
+          const mql = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+          const iosStandalone = Boolean(window.navigator && window.navigator.standalone);
+          return Boolean(mql || iosStandalone);
+        } catch (_err) {
+          return false;
         }
       }
 
-      function updateUtRowCellsAndBadge(tr, rowEval, tNom, thr) {
-        if (!tr || !rowEval) return;
-        const inputs = tr.querySelectorAll("input.ut-cell-input");
-        inputs.forEach(function (inp) {
-          const raw = inp.value;
-          const num = raw.trim() !== "" ? toFiniteNum(raw, NaN) : NaN;
-          const isAlert = Number.isFinite(num) && num >= 0 && tNom > 0 && ((tNom - num) / tNom) * 100 >= thr;
-          inp.classList.toggle("ut-cell-alert", isAlert);
-        });
+      function renderPwaUiStatus() {
+        const statusEl = document.getElementById("pwa-status-line");
+        const installBtn = document.getElementById("btn-pwa-install");
+        const guideBox = document.getElementById("pwa-guide-box");
+        const standalone = isStandalonePwa();
 
-        const tminCell = tr.querySelector(".ut-out-tmin");
-        const lossCell = tr.querySelector(".ut-out-loss");
-        const badgeEl = tr.querySelector(".ut-out-badge");
-
-        if (tminCell) tminCell.textContent = rowEval.tMin !== null ? rowEval.tMin.toFixed(2) : "-";
-        if (lossCell) {
-          lossCell.textContent = rowEval.lossPct !== null ? rowEval.lossPct.toFixed(1) + "%" : "-";
-          lossCell.style.color = rowEval.statusCode === "ffs" ? "var(--alert-text)" : "var(--text-main)";
+        if (statusEl) {
+          const modeTxt = standalone
+            ? (lang() === "en" ? "Installed (Standalone)" : "Instalada (Standalone)")
+            : (lang() === "en" ? "Browser Mode" : "Modo Navegador");
+          const swTxt = "SW: " + swRegistrationState;
+          const promptTxt = deferredInstallPrompt
+            ? (lang() === "en" ? "Prompt Ready" : "Instalación lista")
+            : (lang() === "en" ? "Manual / Browser Menu" : "Menú del navegador");
+          statusEl.textContent = modeTxt + " · " + swTxt + " · " + promptTxt;
         }
-        if (badgeEl) {
-          badgeEl.className = "badge ut-out-badge badge-" + rowEval.statusCode;
-          badgeEl.textContent = rowEval.statusLabel;
-        }
-      }
 
-      function renderUtTable(trap, evalData, forceRebuild) {
-        const thead = document.getElementById("ut-thead");
-        const tbody = document.getElementById("ut-tbody");
-        if (!thead || !tbody) return;
-
-        const secs = Array.isArray(trap.utSections) && trap.utSections.length ? trap.utSections : DEFAULT_SECTIONS;
-        const active = document.activeElement;
-        const isTypingInsideUt = active && active.classList && active.classList.contains("ut-cell-input") && tbody.contains(active);
-
-        if (isTypingInsideUt && !forceRebuild) {
-          const rows = tbody.querySelectorAll("tr");
-          for (let r = 0; r < CLOCK_ROWS.length; r++) {
-            updateUtRowCellsAndBadge(rows[r], evalData.rows[r], evalData.tNom, evalData.threshold);
+        if (installBtn) {
+          if (standalone) {
+            installBtn.textContent = tr("btnPwaInstalled");
+          } else if (deferredInstallPrompt) {
+            installBtn.textContent = tr("btnPwaInstall");
+          } else {
+            installBtn.textContent = tr("btnPwaGuide");
           }
+        }
+
+        if (guideBox) {
+          const restrictedNote =
+            swRegistrationState === "restricted"
+              ? '<div style="margin-top:6px;">' + tr("pwaGuideRestricted") + "</div>"
+              : "";
+          guideBox.innerHTML = tr("pwaGuideHtml") + restrictedNote;
+        }
+      }
+
+      function registerOfflineServiceWorker() {
+        if (typeof window === "undefined" || !("serviceWorker" in navigator)) {
+          swRegistrationState = "restricted";
+          renderPwaUiStatus();
           return;
         }
 
-        // Build header dynamically so added UT points/sections appear cleanly
-        const headTr = document.createElement("tr");
-        const thClock = document.createElement("th");
-        thClock.textContent = tr("colClock");
-        headTr.appendChild(thClock);
-
-        for (let s = 0; s < secs.length; s++) {
-          const th = document.createElement("th");
-          th.textContent = secs[s].name;
-          headTr.appendChild(th);
+        if (typeof Blob === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+          swRegistrationState = "restricted";
+          renderPwaUiStatus();
+          return;
         }
 
-        const thTmin = document.createElement("th");
-        thTmin.textContent = tr("colTmin");
-        const thLoss = document.createElement("th");
-        thLoss.textContent = tr("colLoss");
-        const thStatus = document.createElement("th");
-        thStatus.textContent = tr("colStatus");
-        headTr.appendChild(thTmin);
-        headTr.appendChild(thLoss);
-        headTr.appendChild(thStatus);
+        try {
+          const swCode = [
+            'const CACHE_NAME = "pig-trap-ut-fran-salou-v1";',
+            'self.addEventListener("install", function (event) {',
+            '  event.waitUntil(',
+            '    caches.open(CACHE_NAME).then(function (cache) {',
+            '      var targets = ["./", "./index.html"];',
+            '      if (self.location && self.location.href) targets.push(self.location.href);',
+            '      return Promise.allSettled(targets.map(function (u) { return cache.add(u); }));',
+            '    }).then(function () { return self.skipWaiting(); })',
+            '  );',
+            '});',
+            'self.addEventListener("activate", function (event) {',
+            '  event.waitUntil(',
+            '    caches.keys().then(function (keys) {',
+            '      return Promise.all(',
+            '        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })',
+            '      );',
+            '    }).then(function () { return self.clients.claim(); })',
+            '  );',
+            '});',
+            'self.addEventListener("fetch", function (event) {',
+            '  if (!event.request || event.request.method !== "GET") return;',
+            '  var reqUrl = "";',
+            '  try { reqUrl = new URL(event.request.url); } catch (_e) { return; }',
+            '  if (reqUrl.protocol !== "http:" && reqUrl.protocol !== "https:") return;',
+            '  event.respondWith(',
+            '    caches.match(event.request).then(function (cached) {',
+            '      if (cached) return cached;',
+            '      return fetch(event.request).then(function (netRes) {',
+            '        if (netRes && netRes.status === 200 && netRes.type === "basic") {',
+            '          var copy = netRes.clone();',
+            '          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); }).catch(function () {});',
+            '        }',
+            '        return netRes;',
+            '      }).catch(function () {',
+            '        if (event.request.mode === "navigate") {',
+            '          return caches.match("./index.html").then(function (idx) { return idx || caches.match("./"); });',
+            '        }',
+            '        return new Response("Offline", { status: 503, statusText: "Offline" });',
+            '      });',
+            '    })',
+            '  );',
+            '});'
+          ].join("\n");
 
-        thead.innerHTML = "";
-        thead.appendChild(headTr);
-
-        tbody.innerHTML = "";
-        for (let r = 0; r < CLOCK_ROWS.length; r++) {
-          const rDef = CLOCK_ROWS[r];
-          const rEval = evalData.rows[r];
-          const rMap = trap.ut[rDef.id] || {};
-
-          const tr = document.createElement("tr");
-          const tdClock = document.createElement("td");
-          tdClock.textContent = rDef.label;
-          tr.appendChild(tdClock);
-
-          for (let s = 0; s < secs.length; s++) {
-            const skey = secs[s].key;
-            const rawVal = rMap[skey] != null ? String(rMap[skey]) : "";
-            const numVal = rawVal.trim() !== "" ? toFiniteNum(rawVal, NaN) : NaN;
-            const isAlert = Number.isFinite(numVal) && numVal >= 0 && evalData.tNom > 0 && ((evalData.tNom - numVal) / evalData.tNom) * 100 >= evalData.threshold;
-
-            const td = document.createElement("td");
-            const inp = document.createElement("input");
-            inp.type = "number";
-            inp.step = "0.01";
-            inp.min = "0";
-            inp.inputMode = "decimal";
-            inp.placeholder = "0.00";
-            inp.value = rawVal;
-            inp.className = "ut-cell-input" + (isAlert ? " ut-cell-alert" : "");
-            inp.dataset.clock = rDef.id;
-            inp.dataset.section = skey;
-            inp.setAttribute("aria-label", rDef.label + " " + secs[s].name);
-            td.appendChild(inp);
-            tr.appendChild(td);
-          }
-
-          const tdTmin = document.createElement("td");
-          tdTmin.className = "ut-out-tmin";
-          tdTmin.textContent = rEval.tMin !== null ? rEval.tMin.toFixed(2) : "-";
-
-          const tdLoss = document.createElement("td");
-          tdLoss.className = "ut-out-loss";
-          tdLoss.textContent = rEval.lossPct !== null ? rEval.lossPct.toFixed(1) + "%" : "-";
-          tdLoss.style.color = rEval.statusCode === "ffs" ? "var(--alert-text)" : "var(--text-main)";
-
-          const tdStatus = document.createElement("td");
-          const badge = document.createElement("span");
-          badge.className = "badge ut-out-badge badge-" + rEval.statusCode;
-          badge.textContent = rEval.statusLabel;
-          tdStatus.appendChild(badge);
-
-          tr.appendChild(tdTmin);
-          tr.appendChild(tdLoss);
-          tr.appendChild(tdStatus);
-          tbody.appendChild(tr);
-        }
-      }
-
-      /* =======================================================================
-         6. LANGUAGE, THEME & VERSION PANEL RENDERING
-         ======================================================================= */
-      function renderVersionPanel() {
-        const verStr = formatVer(store.versioning);
-        const badge = document.getElementById("header-version-badge");
-        const box = document.getElementById("version-status-box");
-        const list = document.getElementById("version-history-list");
-
-        if (badge) badge.textContent = verStr;
-        if (box) {
-          const reason = store.versioning && store.versioning.lastReason ? store.versioning.lastReason : "";
-          box.textContent = verStr + (reason ? " · " + reason : "");
-        }
-        if (list) {
-          const hist = store.versioning && Array.isArray(store.versioning.history) ? store.versioning.history.slice(0, 6) : [];
-          list.innerHTML = hist
-            .map(function (h) {
-              return "<li><strong>" + escapeXml(h.version) + "</strong> · " + escapeXml(h.reason || "") + "</li>";
+          swBlobUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+          navigator.serviceWorker
+            .register(swBlobUrl, { scope: "./" })
+            .then(function () {
+              swRegistrationState = "active (cache-first)";
+              renderPwaUiStatus();
             })
-            .join("");
+            .catch(function () {
+              swRegistrationState = "restricted";
+              renderPwaUiStatus();
+            });
+        } catch (_err) {
+          swRegistrationState = "restricted";
+          renderPwaUiStatus();
         }
       }
 
-      function applyLocalizationAndTheme() {
-        const prefs = store.preferences || { lang: "es", theme: "light" };
-        document.documentElement.setAttribute("lang", prefs.lang || "es");
-        document.documentElement.setAttribute("data-theme", prefs.theme || "light");
-        document.title = tr("docTitle");
+      function bindPwaInstallEvents() {
+        window.addEventListener("beforeinstallprompt", function (e) {
+          try {
+            e.preventDefault();
+          } catch (_err) {}
+          deferredInstallPrompt = e;
+          renderPwaUiStatus();
+          notify(lang() === "en" ? "PWA ready to install" : "App lista para instalar");
+        });
 
-        const setTxt = function (id, val) {
-          const el = document.getElementById(id);
-          if (el) el.textContent = val;
-        };
+        window.addEventListener("appinstalled", function () {
+          deferredInstallPrompt = null;
+          renderPwaUiStatus();
+          notify(lang() === "en" ? "PWA installed" : "App instalada");
+        });
 
-        setTxt("i18n-app-title", tr("appTitle"));
-        setTxt("i18n-app-subtitle", tr("appSubtitle"));
-        setTxt("btn-request-svg", tr("btnDownloadSvg"));
-        setTxt("btn-export-csv", tr("btnExportCsv"));
-        setTxt("btn-export-json", tr("btnExportJson"));
-        setTxt("btn-print-pdf", tr("btnPrintPdf"));
-        setTxt("tab-cad", tr("tabCad"));
-        setTxt("tab-dims", tr("tabDims"));
-        setTxt("tab-ut", tr("tabUt"));
-        setTxt("tab-settings", tr("tabSettings"));
-        setTxt("lbl-trap-selector", tr("lblTrapSelector"));
-        setTxt("lbl-new-trap-name", tr("lblNewTrapName"));
-        setTxt("btn-new-trap", tr("btnNewTrap"));
-        setTxt("btn-dup-trap", tr("btnDupTrap"));
-        setTxt("btn-del-trap", tr("btnDelTrap"));
-        setTxt("btn-reset-defaults", tr("btnResetDefaults"));
-        setTxt("lbl-kpi-len", tr("lblKpiLen"));
-        setTxt("lbl-kpi-tmin", tr("lblKpiTmin"));
-        setTxt("lbl-kpi-loss", tr("lblKpiLoss"));
-        setTxt("lbl-kpi-ffs", tr("lblKpiFfs"));
-        setTxt("i18n-meta-title", tr("metaTitle"));
-        setTxt("i18n-meta-sub", tr("metaSub"));
-        setTxt("lbl-meta-inst", tr("lblMetaInst"));
-        setTxt("lbl-meta-type", tr("lblMetaType"));
-        setTxt("lbl-meta-dn", tr("lblMetaDn"));
-        setTxt("lbl-meta-std", tr("lblMetaStd"));
-        setTxt("lbl-meta-rev", tr("lblMetaRev"));
-        setTxt("lbl-meta-date", tr("lblMetaDate"));
-        setTxt("lbl-meta-tnom", tr("lblMetaTnom"));
-        setTxt("lbl-meta-thr", tr("lblMetaThr"));
-        setTxt("i18n-cad-title", tr("cadTitle"));
-        setTxt("i18n-cad-sub", tr("cadSub"));
-        setTxt("btn-view-elevation", tr("viewElevation"));
-        setTxt("btn-view-isometric", tr("viewIsometric"));
-        setTxt("btn-force-redraw", tr("forceRedraw"));
-        setTxt("i18n-dims-title", tr("dimsTitle"));
-        setTxt("i18n-dims-sub", tr("dimsSub"));
-        setTxt("i18n-branches-title", tr("branchesTitle"));
-        setTxt("i18n-branches-sub", tr("branchesSub"));
-        setTxt("lbl-branch-barrel-title", tr("branchBarrelTitle"));
-        setTxt("lbl-branch-post-title", tr("branchPostTitle"));
-        setTxt("lbl-branch-barrel-en", tr("branchEnabled"));
-        setTxt("lbl-branch-post-en", tr("branchEnabled"));
-        setTxt("lbl-branch-barrel-tag", tr("branchTag"));
-        setTxt("lbl-branch-post-tag", tr("branchTag"));
-        setTxt("lbl-branch-barrel-dn", tr("branchDn"));
-        setTxt("lbl-branch-post-dn", tr("branchDn"));
-        setTxt("lbl-branch-barrel-dist", tr("branchDist"));
-        setTxt("lbl-branch-post-dist", tr("branchDist"));
-        setTxt("lbl-branch-barrel-srv", tr("branchService"));
-        setTxt("lbl-branch-post-srv", tr("branchService"));
-        setTxt("i18n-ut-title", tr("utTitle"));
-        setTxt("i18n-ut-sub", tr("utSub"));
-        setTxt("btn-add-ut-section", tr("btnAddUtSec"));
-        setTxt("btn-save-now", tr("btnSave"));
-        setTxt("btn-clear-ut", tr("btnClearUt"));
-        setTxt("i18n-settings-title", tr("settingsTitle"));
-        setTxt("i18n-settings-sub", tr("settingsSub"));
-        setTxt("lbl-pref-lang", tr("lblPrefLang"));
-        setTxt("lbl-pref-theme", tr("lblPrefTheme"));
-        setTxt("lbl-ver-current", tr("lblVerCurrent"));
-        setTxt("lbl-ver-milestone", tr("lblVerMilestone"));
-        setTxt("btn-bump-minor", tr("btnBumpMinor"));
-        setTxt("modal-dl-title", tr("modalTitle"));
-        setTxt("modal-dl-desc", tr("modalDesc"));
-        setTxt("modal-lbl-trap", tr("modalLblTrap"));
-        setTxt("modal-lbl-ver", tr("modalLblVer"));
-        setTxt("modal-lbl-file", tr("modalLblFile"));
-        setTxt("btn-cancel-svg-dl", tr("btnCancel"));
-        setTxt("btn-confirm-svg-dl", tr("btnConfirmDownload"));
-
-        const newNameInp = document.getElementById("new-trap-name");
-        if (newNameInp) newNameInp.placeholder = tr("newTrapPlaceholder");
-
-        const langSel = document.getElementById("pref-lang");
-        if (langSel) langSel.value = prefs.lang || "es";
-
-        const themeSel = document.getElementById("pref-theme");
-        if (themeSel) {
-          themeSel.value = prefs.theme || "light";
-          if (themeSel.options[0]) themeSel.options[0].textContent = tr("themeLight");
-          if (themeSel.options[1]) themeSel.options[1].textContent = tr("themeDark");
-          if (themeSel.options[2]) themeSel.options[2].textContent = tr("themeHc");
+        const btnInstall = document.getElementById("btn-pwa-install");
+        if (btnInstall) {
+          btnInstall.addEventListener("click", function () {
+            if (isStandalonePwa()) {
+              notify(lang() === "en" ? "Already running as app" : "Ya se ejecuta como app");
+              return;
+            }
+            if (deferredInstallPrompt && typeof deferredInstallPrompt.prompt === "function") {
+              deferredInstallPrompt.prompt();
+              Promise.resolve(deferredInstallPrompt.userChoice)
+                .then(function (choice) {
+                  const accepted = choice && choice.outcome === "accepted";
+                  deferredInstallPrompt = null;
+                  renderPwaUiStatus();
+                  notify(
+                    accepted
+                      ? (lang() === "en" ? "Install accepted" : "Instalación aceptada")
+                      : (lang() === "en" ? "Install dismissed" : "Instalación pospuesta")
+                  );
+                })
+                .catch(function () {
+                  deferredInstallPrompt = null;
+                  renderPwaUiStatus();
+                });
+              return;
+            }
+            const guideEl = document.getElementById("pwa-guide-box");
+            if (guideEl) {
+              guideEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+            renderPwaUiStatus();
+            notify(
+              lang() === "en"
+                ? "Use browser menu -> Add to Home screen"
+                : "Use menú del navegador → Agregar a pantalla de inicio"
+            );
+          });
         }
-
-        renderVersionPanel();
       }
 
       function refreshAll(forceUtRebuild) {
@@ -2343,6 +2124,8 @@
         const evalData = calcUtEvaluation(trap);
 
         applyLocalizationAndTheme();
+        updatePwaManifestBlob();
+        renderPwaUiStatus();
         renderKpis(totalLen, evalData);
         renderCadPlan();
         renderUtTable(trap, evalData, Boolean(forceUtRebuild));
@@ -2354,11 +2137,11 @@
          7. EXPORTS & SVG DOWNLOAD CONFIRMATION MODAL
          ======================================================================= */
       function buildSvgFilename(trap) {
-        const base = String(trap.name || "plano_trampa_scraper")
+        const base = String(trap.name || "Pig_Trap_UT_survey_by_Fran_SaLou")
           .trim()
           .replace(/[^a-zA-Z0-9_-]+/g, "_")
-          .replace(/^_+|_+$/g, "") || "plano_trampa_scraper";
-        return base + "_" + formatVer(store.versioning) + ".svg";
+          .replace(/^_+|_+$/g, "") || "Pig_Trap_UT_survey_by_Fran_SaLou";
+        return "Pig_Trap_UT_survey_by_Fran_SaLou_" + base + "_" + formatVer(store.versioning) + ".svg";
       }
 
       function downloadBlob(content, mime, filename) {
@@ -2879,12 +2662,16 @@
           populateTrapSelect();
           syncTrapInputs(getActiveTrap());
           bindEvents();
+          bindPwaInstallEvents();
+          registerOfflineServiceWorker();
           refreshAll(true);
         } catch (err) {
           store = createDefaultStore();
           populateTrapSelect();
           syncTrapInputs(getActiveTrap());
           bindEvents();
+          bindPwaInstallEvents();
+          registerOfflineServiceWorker();
           refreshAll(true);
           setDiagMessage("Recuperado: " + (err && err.message ? err.message : "estado base"));
         }
