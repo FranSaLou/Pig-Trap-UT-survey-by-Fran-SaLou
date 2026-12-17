@@ -1,0 +1,14 @@
+Pig Trap & UT survey by Fran SaLou — Registro de Versiones
+=========================================================
+
+v1.4.2 (Actual)
+- Control de versiones unificado en el paquete ZIP, carpeta, manifest.json, sw.js (CACHE_NAME) e interfaz (index.html).
+- Agregado este archivo CHANGELOG.txt para trazabilidad de cambios.
+
+v1.4.1
+- Corrección de la tabla Matriz de Espesores UT / NDT (#utMatrixThead / #utMatrixTbody).
+- Habilitación de inputs en 12:00 HS, 09:00 HS, 06:00 HS y 03:00 HS para todos los tramos.
+- Cálculo automático en tiempo real de t_min, % de pérdida respecto a t_nom y alertas FFS.
+
+v1.4.0
+- Soporte 100% offline real mediante Service Worker externo (sw.js) y manifest.json.

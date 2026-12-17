@@ -211,14 +211,17 @@
       border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 10px;
     }
     #cadSvg { display: block !important; visibility: visible !important; min-height: 440px; width: 100%; height: auto; background-color: var(--cad-bg); border: 1px solid var(--border-color); border-radius: 6px; }
-    .cad-diag { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); font-size: 12px; font-weight: 700; display: none; }
-    .cad-diag.is-visible { display: block; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
-    table.ut-table { width: 100%; min-width: 920px; border-collapse: collapse; font-size: 12.5px; }
+    table.ut-table { width: 100%; min-width: 960px; border-collapse: collapse; font-size: 12.5px; }
     table.ut-table th, table.ut-table td { border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color); padding: 7px 8px; text-align: center; }
     table.ut-table thead th { background: var(--bg-subtle); font-weight: 800; color: var(--text-main); font-size: 11px; }
     table.ut-table tbody td:first-child { text-align: left; font-weight: 800; background: var(--bg-subtle); white-space: nowrap; }
-    input.ut-cell-input { width: 100%; min-width: 68px; min-height: 36px; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; text-align: right; }
+    input.ut-cell-input {
+      width: 100%; min-width: 72px; min-height: 36px; padding: 5px 6px; border-radius: 6px;
+      border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-main);
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; text-align: right;
+    }
+    input.ut-cell-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
     input.ut-cell-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
     input.ut-cell-crit { background: var(--crit-bg); border-color: var(--crit-border); color: var(--crit-text); }
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; }
@@ -226,31 +229,17 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
     .badge-crit { background: var(--crit-bg); color: var(--crit-text); border: 1px solid var(--crit-border); }
     .badge-pending { background: var(--pending-bg); color: var(--pending-text); border: 1px solid var(--pending-border); }
-    .version-history { margin: 8px 0 0; padding-left: 18px; font-size: 11.5px; color: var(--text-muted); max-height: 115px; overflow-y: auto; }
     .status-toast { margin-top: 8px; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-accent-soft); border: 1px solid var(--accent); color: var(--text-main); font-size: 12px; font-weight: 600; display: none; }
     .status-toast.is-visible { display: block; }
     .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 7px 12px; border-radius: var(--radius-sm); background: var(--bg-subtle); border: 1px solid var(--border-color); font-size: 11.5px; color: var(--text-muted); }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
-    .modal-backdrop.is-open { display: flex; }
-    .modal-card { width: 100%; max-width: 500px; background: var(--bg-surface); color: var(--text-main); border: 1.5px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); max-height: 90vh; overflow-y: auto; }
-    .modal-title { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
-    .modal-desc { margin: 0 0 14px; font-size: 12.5px; color: var(--text-muted); }
-    .modal-summary, .diag-list, .install-steps-box { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 10px 12px; margin-bottom: 14px; font-size: 12px; }
-    .modal-summary-row, .diag-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--border-color); }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
     #printReport { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
       body { background: #fff !important; color: #0f172a !important; font-size: 10.5px; }
-      .no-print, .modal-backdrop, #appRoot { display: none !important; }
+      .no-print, #appRoot { display: none !important; }
       #printReport { display: block !important; width: 100%; }
-      .print-header { border: 1.5px solid #0f172a; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: #f8fafc; }
-      .print-title-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; margin-bottom: 6px; }
-      .print-meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 10px; font-size: 9.5px; }
-      .print-cad-box { border: 1.5px solid #0f172a; border-radius: 6px; padding: 4px; margin-bottom: 8px; }
-      .print-panel { border: 1px solid #0f172a; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
-      table.print-table { width: 100%; border-collapse: collapse; font-size: 8.8px; }
-      table.print-table th, table.print-table td { border: 1px solid #94a3b8; padding: 3px 4px; text-align: center; }
+      table.print-table { width: 100%; border-collapse: collapse; font-size: 9px; margin-top: 8px; }
+      table.print-table th, table.print-table td { border: 1px solid #94a3b8; padding: 4px; text-align: center; }
     }
   </style>
 </head>
@@ -265,22 +254,12 @@
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <h1 id="appTitleText" class="card-title" style="font-size:15.5px;">Pig Trap &amp; UT survey by Fran SaLou</h1>
-              <span id="versionBadge" class="version-badge">v1.4.0</span>
+              <span id="versionBadge" class="version-badge">v1.4.2</span>
             </div>
             <p id="appSubtitleText" class="card-subtitle">Relevamiento de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS · Offline Real</p>
           </div>
         </div>
         <div class="header-controls no-print">
-          <div class="btn-group">
-            <button id="btnLangEs" type="button" class="btn is-active">ES</button>
-            <button id="btnLangEn" type="button" class="btn">EN</button>
-          </div>
-          <select id="themeSelect" class="select mono" style="width:auto;min-width:140px;">
-            <option value="light">Claro</option>
-            <option value="dark">Oscuro</option>
-            <option value="hc">Alto Contraste</option>
-          </select>
-          <button id="btnRequestSvg" type="button" class="btn">Descargar .SVG</button>
           <button id="btnExportCsv" type="button" class="btn">Exportar .CSV</button>
           <button id="btnExportJson" type="button" class="btn">Respaldo .JSON</button>
           <button id="btnImportJson" type="button" class="btn">Importar .JSON</button>
@@ -344,10 +323,6 @@
         </div>
         <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <div class="btn-group">
-            <button id="btnViewElevation" type="button" class="btn is-active">Vista Lateral</button>
-            <button id="btnViewSchematic" type="button" class="btn">Esquemático</button>
-          </div>
-          <div class="btn-group">
             <button id="btnZoomOut" type="button" class="btn">-</button>
             <button id="btnZoomReset" type="button" class="btn mono">100%</button>
             <button id="btnZoomIn" type="button" class="btn">+</button>
@@ -369,11 +344,9 @@
           <rect x="6" y="6" width="1228" height="648" fill="var(--cad-bg)" stroke="var(--cad-stroke)" stroke-width="2" />
           <rect x="12" y="12" width="1216" height="636" fill="none" stroke="var(--cad-muted)" stroke-width="1" />
           <g id="svgLayerElevation"></g>
-          <g id="svgLayerSchematic" style="display:none;"></g>
           <g id="svgTitleBlock"></g>
         </svg>
       </div>
-      <div id="cadDiagBox" class="cad-diag mono"></div>
     </section>
 
     <section class="card">
@@ -414,7 +387,10 @@
 
     <section class="card">
       <div class="card-header">
-        <h2 class="card-title">Matriz de Espesores UT / NDT (mm)</h2>
+        <div>
+          <h2 class="card-title">Matriz de Espesores UT / NDT (mm)</h2>
+          <p class="card-subtitle">Ingresá los espesores medidos en cada cuadrante horario (12:00, 09:00, 06:00, 03:00 HS). Se calcula automáticamente % pérdida y estado FFS.</p>
+        </div>
         <button id="btnClearUt" type="button" class="btn no-print">Limpiar UT</button>
       </div>
       <div class="table-wrap">
@@ -428,7 +404,11 @@
     <section class="card no-print">
       <div class="card-header">
         <h2 class="card-title">Modo Offline y PWA (GitHub Pages)</h2>
-        <button id="btnInstallPwa" type="button" class="btn btn-primary">Instalar App</button>
+        <select id="themeSelect" class="select mono" style="width:auto;min-width:140px;">
+          <option value="light">Claro</option>
+          <option value="dark">Oscuro</option>
+          <option value="hc">Alto Contraste</option>
+        </select>
       </div>
       <div class="panel-box">
         <div id="pwaStatusLine" class="mono" style="font-size:12px;font-weight:700;margin-bottom:4px;">PWA: Verificando sw.js...</div>
@@ -446,21 +426,32 @@
       const DIM_KEYS = ["A","B","C","D","E","F","G","H"];
       const CLOCK_POSITIONS = ["12:00 HS","09:00 HS","06:00 HS","03:00 HS"];
       const UT_SECTIONS = [
-        { key: "A", es: "Cuerpo Mayor (A)" },
-        { key: "B", es: "Reducción (B)" },
-        { key: "C", es: "Cuerpo Menor (C)" },
-        { key: "BR_MID", es: "Deriv. Barrel (I)" },
-        { key: "D", es: "Válvula Princ. (D)" },
-        { key: "BR_POST", es: "Deriv. Post-Válv. (G)" },
-        { key: "H", es: "Salida (H)" }
+        { key: "A", label: "Cuerpo Mayor (A)" },
+        { key: "B", label: "Reducción (B)" },
+        { key: "C", label: "Cuerpo Menor (C)" },
+        { key: "BR_MID", label: "Deriv. Barrel (I)" },
+        { key: "D", label: "Válvula Princ. (D)" },
+        { key: "BR_POST", label: "Deriv. Post-Válv. (G)" },
+        { key: "H", label: "Salida (H)" }
       ];
 
-      function createDefaultTrap() {
+      function createDefaultUt() {
+        const ut = {};
+        CLOCK_POSITIONS.forEach(cp => {
+          ut[cp] = {};
+          UT_SECTIONS.forEach(sec => {
+            ut[cp][sec.key] = "";
+          });
+        });
+        return ut;
+      }
+
+      function createDefaultTrap(id = "trap-1", name = 'Lanzadora Chinchinales L1 - 14"') {
         return {
-          id: "trap-1",
-          name: 'Lanzadora Chinchinales L1 - 14"',
+          id,
+          name,
           meta: {
-            installation: 'Ducto Chinchinales L1 — Lanzadora 14"',
+            installation: name,
             trapType: "Lanzadora (Pig Launcher)",
             dn: '14"',
             standard: "ASME B31.4 / B31.8",
@@ -472,30 +463,78 @@
           dims: { A: 1200, B: 340, C: 580, D: 1130, E: 2450, F: 250, G: 320, H: 1700 },
           midBarrelBranch: { enabled: true, tag: "BR-I", distance: 350 },
           postValveBranch: { enabled: true, tag: "BR-G", distance: 320 },
-          ut: CLOCK_POSITIONS.reduce((acc, cp) => {
-            acc[cp] = UT_SECTIONS.reduce((r, s) => { r[s.key] = ""; return r; }, {});
-            return acc;
-          }, {})
+          ut: createDefaultUt()
         };
       }
 
-      let state = { activeTrapId: "trap-1", cadView: "elevation", cadZoom: 100, theme: "light", traps: [createDefaultTrap()] };
+      let state = {
+        activeTrapId: "trap-1",
+        cadZoom: 100,
+        theme: "light",
+        traps: [createDefaultTrap()]
+      };
+
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) state = JSON.parse(saved);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.traps) && parsed.traps.length > 0) {
+            state = Object.assign({ activeTrapId: parsed.traps[0].id, cadZoom: 100, theme: "light" }, parsed);
+            state.traps.forEach(t => {
+              if (!t.ut) t.ut = createDefaultUt();
+              CLOCK_POSITIONS.forEach(cp => {
+                if (!t.ut[cp]) t.ut[cp] = {};
+                UT_SECTIONS.forEach(sec => {
+                  if (t.ut[cp][sec.key] === undefined || t.ut[cp][sec.key] === null) {
+                    t.ut[cp][sec.key] = "";
+                  }
+                });
+              });
+            });
+          }
+        }
       } catch (e) {}
 
       function save() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.getElementById("lastActionText").textContent = "Guardado · " + new Date().toLocaleTimeString();
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("statusToast");
+        toast.textContent = msg;
+        toast.classList.add("is-visible");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove("is-visible"), 3200);
       }
 
       function getTrap() {
         return state.traps.find(t => t.id === state.activeTrapId) || state.traps[0];
       }
 
-      function num(v, d=0) {
+      function num(v, d = 0) {
+        if (v === "" || v === null || v === undefined) return NaN;
         const n = parseFloat(String(v).replace(",", "."));
         return Number.isFinite(n) ? n : d;
+      }
+
+      function evalReading(valStr, tNom, thr) {
+        const val = num(valStr, NaN);
+        if (!Number.isFinite(val) || val <= 0) {
+          return { hasVal: false, val: NaN, lossPct: NaN, status: "pending", badgeText: "PENDIENTE", cellClass: "" };
+        }
+        const nom = Number.isFinite(tNom) && tNom > 0 ? tNom : 9.52;
+        const threshold = Number.isFinite(thr) && thr > 0 ? thr : 12.5;
+        const lossPct = ((nom - val) / nom) * 100;
+        if (lossPct >= threshold * 1.5 || val <= 0) {
+          return { hasVal: true, val, lossPct, status: "crit", badgeText: "REVISIÓN FFS", cellClass: "ut-cell-crit" };
+        }
+        if (lossPct >= threshold) {
+          return { hasVal: true, val, lossPct, status: "warn", badgeText: "REVISIÓN FFS", cellClass: "ut-cell-warn" };
+        }
+        return { hasVal: true, val, lossPct, status: "ok", badgeText: "OK", cellClass: "" };
       }
 
       function drawDimLine(x1, y, x2, label) {
@@ -509,11 +548,11 @@
         const mid = trap.midBarrelBranch;
         const post = trap.postValveBranch;
         const valA = num(d.A, 1200), valB = num(d.B, 340), valC = num(d.C, 580), valD = num(d.D, 1130), valE = num(d.E, 2450), valG = num(d.G, 320), valI = mid.enabled ? num(mid.distance, 350) : 0;
-        const wA = Math.max(190, Math.min(310, valA * 0.16));
-        const wB = Math.max(58, Math.min(96, valB * 0.16));
-        const wC = Math.max(96, Math.min(165, valC * 0.16));
-        const wD = Math.max(76, Math.min(118, valD * 0.08));
-        const wE = Math.max(210, Math.min(330, valE * 0.095));
+        const wA = Math.max(190, Math.min(310, (Number.isFinite(valA)?valA:1200) * 0.16));
+        const wB = Math.max(58, Math.min(96, (Number.isFinite(valB)?valB:340) * 0.16));
+        const wC = Math.max(96, Math.min(165, (Number.isFinite(valC)?valC:580) * 0.16));
+        const wD = Math.max(76, Math.min(118, (Number.isFinite(valD)?valD:1130) * 0.08));
+        const wE = Math.max(210, Math.min(330, (Number.isFinite(valE)?valE:2450) * 0.095));
         const x0 = 96, rCap = 34, yMid = 176, rMaj = 34, rMin = 21;
         const xA1 = x0 + wA, xB1 = xA1 + wB, xC1 = xB1 + wC, xD1 = xC1 + wD, xE1 = xD1 + wE;
         const yGround = 336, xCurveCtrlX = xE1 + 88, xGroundEnd = xE1 + 178, xAgmLeft = xGroundEnd - 6, wAgm = 136, hAgm = 56, yAgmTop = yGround - hAgm;
@@ -559,57 +598,318 @@
         s += drawDimLine(x0, yDim, xA1, "A") + drawDimLine(xA1, yDim, xB1, "B") + drawDimLine(xB1, yDim, xC1, "C") + drawDimLine(xC1, yDim, xD1, "D") + drawDimLine(xD1, yDim, xGroundEnd, "E");
         s += `<text x="36" y="446" font-size="11" font-weight="700" fill="var(--cad-muted)">A=${valA} · B=${valB} · C=${valC} · D=${valD} · E=${valE} · G=${valG} · I=${valI}</text>`;
         document.getElementById("svgLayerElevation").innerHTML = s;
+
+        const totalLen = DIM_KEYS.reduce((a, k) => a + (Number.isFinite(num(d[k], NaN)) ? num(d[k], 0) : 0), 0);
         document.getElementById("svgTitleBlock").innerHTML =
           `<rect x="28" y="478" width="1184" height="148" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />` +
           `<text x="42" y="510" font-size="13" font-weight="800" fill="var(--cad-stroke)">Pig Trap &amp; UT survey by Fran SaLou — ${trap.meta.installation || trap.name}</text>` +
           `<text x="42" y="542" font-size="11.5" fill="var(--cad-muted)">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · Norma: ${trap.meta.standard} · Rev: ${trap.meta.revision} · Fecha: ${trap.meta.date}</text>` +
-          `<text x="42" y="574" font-size="11.5" fill="var(--cad-muted)">t_nom: ${trap.meta.tNom} mm · Umbral FFS: ${trap.meta.ffsThreshold}% · Longitud Total A–H: ${DIM_KEYS.reduce((a,k)=>a+num(d[k]),0)} mm</text>`;
+          `<text x="42" y="574" font-size="11.5" fill="var(--cad-muted)">t_nom: ${trap.meta.tNom} mm · Umbral FFS: ${trap.meta.ffsThreshold}% · Longitud Total A–H: ${totalLen} mm</text>`;
+
+        const svgEl = document.getElementById("cadSvg");
+        const scale = (state.cadZoom || 100) / 100;
+        svgEl.style.width = (scale * 100) + "%";
+        document.getElementById("btnZoomReset").textContent = (state.cadZoom || 100) + "%";
+      }
+
+      function buildUtTableOnce() {
+        const thead = document.getElementById("utMatrixThead");
+        const tbody = document.getElementById("utMatrixTbody");
+
+        thead.innerHTML =
+          `<tr>` +
+          `<th>Tramo / Seccion</th>` +
+          CLOCK_POSITIONS.map(cp => `<th>${cp} (mm)</th>`).join("") +
+          `<th>t_min (mm)</th>` +
+          `<th>Pérdida Máx. (%)</th>` +
+          `<th>Evaluación FFS</th>` +
+          `</tr>`;
+
+        tbody.innerHTML = UT_SECTIONS.map(sec => {
+          const cells = CLOCK_POSITIONS.map((cp, idx) =>
+            `<td><input type="number" step="0.01" min="0" inputmode="decimal" class="ut-cell-input" ` +
+            `data-ut-sec="${sec.key}" data-ut-cp="${cp}" id="ut_${sec.key}_${idx}" placeholder="0.00" /></td>`
+          ).join("");
+          return `<tr data-ut-row="${sec.key}">` +
+            `<td>${sec.label}</td>` +
+            cells +
+            `<td class="mono" data-row-tmin="${sec.key}">-</td>` +
+            `<td class="mono" data-row-loss="${sec.key}">-</td>` +
+            `<td data-row-status="${sec.key}"><span class="badge badge-pending">PENDIENTE</span></td>` +
+            `</tr>`;
+        }).join("");
+
+        tbody.querySelectorAll("input.ut-cell-input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const trap = getTrap();
+            const secKey = inp.dataset.utSec;
+            const cp = inp.dataset.utCp;
+            trap.ut[cp][secKey] = inp.value;
+            recomputeUtAndKpis(false);
+            save();
+          });
+        });
+      }
+
+      function recomputeUtAndKpis(syncInputValues = true) {
+        const trap = getTrap();
+        const tNom = num(trap.meta.tNom, 9.52);
+        const thr = num(trap.meta.ffsThreshold, 12.5);
+
+        let globalMinT = Infinity;
+        let globalMaxLoss = -Infinity;
+        let ffsSectionsCount = 0;
+
+        UT_SECTIONS.forEach(sec => {
+          let secMinT = Infinity;
+          let secMaxLoss = -Infinity;
+          let hasAnyReading = false;
+
+          CLOCK_POSITIONS.forEach((cp, idx) => {
+            const rawVal = trap.ut?.[cp]?.[sec.key] ?? "";
+            const inp = document.getElementById(`ut_${sec.key}_${idx}`);
+            if (inp && syncInputValues && document.activeElement !== inp) {
+              inp.value = rawVal;
+            }
+            const ev = evalReading(rawVal, tNom, thr);
+            if (inp) {
+              inp.classList.remove("ut-cell-warn", "ut-cell-crit");
+              if (ev.cellClass) inp.classList.add(ev.cellClass);
+            }
+            if (ev.hasVal) {
+              hasAnyReading = true;
+              if (ev.val < secMinT) secMinT = ev.val;
+              if (ev.lossPct > secMaxLoss) secMaxLoss = ev.lossPct;
+              if (ev.val < globalMinT) globalMinT = ev.val;
+              if (ev.lossPct > globalMaxLoss) globalMaxLoss = ev.lossPct;
+            }
+          });
+
+          const minCell = document.querySelector(`[data-row-tmin="${sec.key}"]`);
+          const lossCell = document.querySelector(`[data-row-loss="${sec.key}"]`);
+          const statusCell = document.querySelector(`[data-row-status="${sec.key}"]`);
+
+          if (!hasAnyReading) {
+            if (minCell) minCell.textContent = "-";
+            if (lossCell) lossCell.textContent = "-";
+            if (statusCell) statusCell.innerHTML = `<span class="badge badge-pending">PENDIENTE</span>`;
+          } else {
+            const needsFfs = secMaxLoss >= thr;
+            if (needsFfs) ffsSectionsCount++;
+            if (minCell) minCell.textContent = secMinT.toFixed(2) + " mm";
+            if (lossCell) lossCell.textContent = secMaxLoss.toFixed(1) + "%";
+            if (statusCell) {
+              statusCell.innerHTML = needsFfs
+                ? `<span class="badge badge-crit">REVISIÓN FFS</span>`
+                : `<span class="badge badge-ok">OK</span>`;
+            }
+          }
+        });
+
+        const totalLen = DIM_KEYS.reduce((acc, k) => {
+          const v = num(trap.dims[k], NaN);
+          return acc + (Number.isFinite(v) ? v : 0);
+        }, 0);
+
+        document.getElementById("kpiTotalLen").textContent = totalLen + " mm";
+        document.getElementById("kpiTmin").textContent = Number.isFinite(globalMinT) ? globalMinT.toFixed(2) + " mm" : "- mm";
+        document.getElementById("kpiTnomSub").textContent = "t_nom: " + (Number.isFinite(tNom) ? tNom.toFixed(2) : "9.52") + " mm";
+        document.getElementById("kpiMaxLoss").textContent = Number.isFinite(globalMaxLoss) ? globalMaxLoss.toFixed(1) + " %" : "- %";
+        document.getElementById("kpiThrSub").textContent = "Umbral FFS: " + (Number.isFinite(thr) ? thr : 12.5) + "%";
+        document.getElementById("kpiFfsCount").textContent = String(ffsSectionsCount);
       }
 
       function renderAll() {
         const trap = getTrap();
         const sel = document.getElementById("trapSelector");
         sel.innerHTML = state.traps.map(t => `<option value="${t.id}" ${t.id===state.activeTrapId?"selected":""}>${t.name}</option>`).join("");
-        document.querySelectorAll("[data-meta]").forEach(el => el.value = trap.meta[el.dataset.meta] ?? "");
-        document.querySelectorAll("[data-dim]").forEach(el => el.value = trap.dims[el.dataset.dim] ?? 0);
+
+        document.querySelectorAll("[data-meta]").forEach(el => {
+          const k = el.dataset.meta;
+          el.value = trap.meta[k] ?? "";
+        });
+        document.querySelectorAll("[data-dim]").forEach(el => {
+          el.value = trap.dims[el.dataset.dim] ?? 0;
+        });
         document.querySelectorAll("[data-branch]").forEach(el => {
           const [b, k] = el.dataset.branch.split(".");
           if (el.type === "checkbox") el.checked = Boolean(trap[b][k]);
           else el.value = trap[b][k] ?? "";
         });
-        document.getElementById("kpiTotalLen").textContent = DIM_KEYS.reduce((a,k)=>a+num(trap.dims[k]),0) + " mm";
-        document.getElementById("kpiTnomSub").textContent = "t_nom: " + trap.meta.tNom + " mm";
-        document.getElementById("kpiThrSub").textContent = "Umbral FFS: " + trap.meta.ffsThreshold + "%";
+
+        document.documentElement.dataset.theme = state.theme || "light";
+        document.getElementById("themeSelect").value = state.theme || "light";
+
+        recomputeUtAndKpis(true);
         renderCAD();
         save();
       }
 
-      document.querySelectorAll("[data-dim]").forEach(el => el.addEventListener("input", () => {
-        getTrap().dims[el.dataset.dim] = num(el.value);
+      // Event listeners
+      document.getElementById("trapSelector").addEventListener("change", e => {
+        state.activeTrapId = e.target.value;
         renderAll();
+      });
+
+      document.getElementById("btnNewTrap").addEventListener("click", () => {
+        const inp = document.getElementById("newTrapName");
+        const name = inp.value.trim() || `Trampa ${state.traps.length + 1}`;
+        const id = "trap-" + Date.now();
+        const nt = createDefaultTrap(id, name);
+        state.traps.push(nt);
+        state.activeTrapId = id;
+        inp.value = "";
+        renderAll();
+        showToast("Trampa creada: " + name);
+      });
+
+      document.getElementById("btnDupTrap").addEventListener("click", () => {
+        const cur = getTrap();
+        const inp = document.getElementById("newTrapName");
+        const name = inp.value.trim() || (cur.name + " (Copia)");
+        const id = "trap-" + Date.now();
+        const copy = JSON.parse(JSON.stringify(cur));
+        copy.id = id;
+        copy.name = name;
+        state.traps.push(copy);
+        state.activeTrapId = id;
+        inp.value = "";
+        renderAll();
+        showToast("Trampa duplicada: " + name);
+      });
+
+      document.getElementById("btnDelTrap").addEventListener("click", () => {
+        if (state.traps.length <= 1) {
+          showToast("Debe quedar al menos una trampa activa.");
+          return;
+        }
+        state.traps = state.traps.filter(t => t.id !== state.activeTrapId);
+        state.activeTrapId = state.traps[0].id;
+        renderAll();
+        showToast("Trampa eliminada.");
+      });
+
+      document.getElementById("btnResetDefaults").addEventListener("click", () => {
+        state.traps = [createDefaultTrap()];
+        state.activeTrapId = "trap-1";
+        renderAll();
+        showToast("Datos base restaurados.");
+      });
+
+      document.querySelectorAll("[data-dim]").forEach(el => el.addEventListener("input", () => {
+        getTrap().dims[el.dataset.dim] = num(el.value, 0);
+        renderCAD();
+        recomputeUtAndKpis(false);
+        save();
       }));
+
       document.querySelectorAll("[data-meta]").forEach(el => el.addEventListener("input", () => {
         const k = el.dataset.meta;
-        getTrap().meta[k] = (k==="tNom"||k==="ffsThreshold") ? num(el.value) : el.value;
-        renderAll();
+        getTrap().meta[k] = (k === "tNom" || k === "ffsThreshold") ? num(el.value, k === "tNom" ? 9.52 : 12.5) : el.value;
+        recomputeUtAndKpis(false);
+        renderCAD();
+        save();
       }));
+
       document.querySelectorAll("[data-branch]").forEach(el => el.addEventListener("change", () => {
         const [b, k] = el.dataset.branch.split(".");
-        getTrap()[b][k] = el.type === "checkbox" ? el.checked : (k==="distance" ? num(el.value) : el.value);
-        renderAll();
+        getTrap()[b][k] = el.type === "checkbox" ? el.checked : (k === "distance" ? num(el.value, 0) : el.value);
+        renderCAD();
+        save();
       }));
-      document.getElementById("themeSelect").addEventListener("change", e => {
-        document.documentElement.dataset.theme = e.target.value;
-        state.theme = e.target.value; save();
-      });
-      document.getElementById("btnPrintPdf").addEventListener("click", () => window.print());
 
-      // REAL OFFLINE SERVICE WORKER REGISTRATION
+      document.getElementById("btnClearUt").addEventListener("click", () => {
+        getTrap().ut = createDefaultUt();
+        recomputeUtAndKpis(true);
+        save();
+        showToast("Mediciones UT limpiadas.");
+      });
+
+      document.getElementById("btnZoomIn").addEventListener("click", () => {
+        state.cadZoom = Math.min(180, (state.cadZoom || 100) + 15);
+        renderCAD();
+        save();
+      });
+      document.getElementById("btnZoomOut").addEventListener("click", () => {
+        state.cadZoom = Math.max(70, (state.cadZoom || 100) - 15);
+        renderCAD();
+        save();
+      });
+      document.getElementById("btnZoomReset").addEventListener("click", () => {
+        state.cadZoom = 100;
+        renderCAD();
+        save();
+      });
+
+      document.getElementById("themeSelect").addEventListener("change", e => {
+        state.theme = e.target.value;
+        document.documentElement.dataset.theme = state.theme;
+        save();
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "pig_trap_ut_respaldo.json";
+        a.click();
+      });
+
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        document.getElementById("jsonFileInput").click();
+      });
+
+      document.getElementById("jsonFileInput").addEventListener("change", e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (imported && Array.isArray(imported.traps) && imported.traps.length > 0) {
+              state = imported;
+              renderAll();
+              showToast("Respaldo .JSON importado.");
+            }
+          } catch (err) {
+            showToast("Error al leer el archivo .JSON.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const trap = getTrap();
+        const lines = ["Seccion,12:00 HS,09:00 HS,06:00 HS,03:00 HS"];
+        UT_SECTIONS.forEach(sec => {
+          const row = CLOCK_POSITIONS.map(cp => trap.ut?.[cp]?.[sec.key] ?? "");
+          lines.push(`"${sec.label}",${row.join(",")}`);
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = (trap.name || "trampa") + "_ut.csv";
+        a.click();
+      });
+
+      document.getElementById("btnPrintPdf").addEventListener("click", () => {
+        const trap = getTrap();
+        const rep = document.getElementById("printReport");
+        const rowsHtml = UT_SECTIONS.map(sec => {
+          const vals = CLOCK_POSITIONS.map(cp => trap.ut?.[cp]?.[sec.key] || "-");
+          return `<tr><td>${sec.label}</td>${vals.map(v => `<td>${v}</td>`).join("")}</tr>`;
+        }).join("");
+        rep.innerHTML = `<h2>${trap.name}</h2><p>t_nom: ${trap.meta.tNom} mm · Umbral FFS: ${trap.meta.ffsThreshold}% · Fecha: ${trap.meta.date}</p>` +
+          `<table class="print-table"><thead><tr><th>Sección</th>${CLOCK_POSITIONS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        window.print();
+      });
+
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
           .then(() => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Listo para modo Offline (sw.js registrado)";
-            document.getElementById("pwaDiagLine").textContent = "sw=registered · Caché offline activa";
+            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.2 · Caché offline activa";
           })
           .catch((err) => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Para modo offline real, subí la carpeta a GitHub Pages (HTTPS).";
@@ -617,6 +917,7 @@
           });
       }
 
+      buildUtTableOnce();
       renderAll();
     })();
   </script>
