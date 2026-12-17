@@ -1,18 +1,14 @@
 Pig Trap & UT survey by Fran SaLou — Registro de Versiones
 =========================================================
 
-v1.4.3 (Actual)
-- Fix medición UT: inputs con inputmode="decimal" y soporte de coma/punto decimal sin cortar mientras se escribe, más cálculo en vivo de t_min, % pérdida y estado FFS por tramo y global.
-- Fix impresión del plano: el reporte de impresión / PDF ahora incluye el plano vectorial CAD completo (con colores de impresión de alto contraste), cotas A-H, KPIs y matriz UT.
+v1.4.4 (Actual)
+- Fix profundo impresión / PDF: conversión del plano CAD SVG a imagen PNG/SVG con colores explícitos en píxeles (sin variables CSS var(--cad-*) ni <pattern>/<marker> que salgan en blanco al imprimir en Android/WebView), además de forzar visibilidad de #printReport en @media print.
+- Fix medición UT: delegación de eventos en #utMatrixTbody (input + change) para que funcione aun si el DOM se re-renderiza, con recálculo inmediato de t_min, % pérdida, badges FFS y KPIs.
+
+v1.4.3
+- Fix medición UT: inputs con inputmode="decimal" y soporte de coma/punto decimal sin cortar mientras se escribe.
+- Fix impresión del plano: inclusión de #cadSvg dentro de #printReport.
 
 v1.4.2
 - Control de versiones unificado en el paquete ZIP, carpeta, manifest.json, sw.js (CACHE_NAME) e interfaz (index.html).
 - Agregado CHANGELOG.txt para trazabilidad de cambios.
-
-v1.4.1
-- Corrección de la tabla Matriz de Espesores UT / NDT (#utMatrixThead / #utMatrixTbody).
-- Habilitación de inputs en 12:00 HS, 09:00 HS, 06:00 HS y 03:00 HS para todos los tramos.
-- Cálculo automático en tiempo real de t_min, % de pérdida respecto a t_nom y alertas FFS.
-
-v1.4.0
-- Soporte 100% offline real mediante Service Worker externo (sw.js) y manifest.json.

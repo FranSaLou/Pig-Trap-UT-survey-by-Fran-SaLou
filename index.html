@@ -235,11 +235,13 @@
     #printReport { display: none; }
     @media print {
       @page { size: A4 portrait; margin: 10mm; }
-      body { background: #fff !important; color: #0f172a !important; font-size: 10.5px; }
+      html, body { background: #ffffff !important; color: #0f172a !important; font-size: 10.5px !important; height: auto !important; overflow: visible !important; }
       .no-print, #appRoot { display: none !important; }
-      #printReport { display: block !important; width: 100%; }
-      table.print-table { width: 100%; border-collapse: collapse; font-size: 9px; margin-top: 8px; }
-      table.print-table th, table.print-table td { border: 1px solid #94a3b8; padding: 4px; text-align: center; }
+      #printReport { display: block !important; visibility: visible !important; opacity: 1 !important; width: 100% !important; position: static !important; background: #ffffff !important; color: #0f172a !important; }
+      #printCadBox { display: block !important; visibility: visible !important; width: 100% !important; background: #ffffff !important; border: 1px solid #64748b !important; padding: 6px !important; margin-bottom: 10px !important; }
+      #printCadBox svg, #printCadBox img { display: block !important; visibility: visible !important; width: 100% !important; max-width: 100% !important; height: auto !important; }
+      table.print-table { width: 100% !important; border-collapse: collapse !important; font-size: 9px !important; margin-top: 8px !important; }
+      table.print-table th, table.print-table td { border: 1px solid #64748b !important; padding: 4px !important; text-align: center !important; color: #0f172a !important; background: #ffffff !important; }
     }
   </style>
 </head>
@@ -254,7 +256,7 @@
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <h1 id="appTitleText" class="card-title" style="font-size:15.5px;">Pig Trap &amp; UT survey by Fran SaLou</h1>
-              <span id="versionBadge" class="version-badge">v1.4.3</span>
+              <span id="versionBadge" class="version-badge">v1.4.4</span>
             </div>
             <p id="appSubtitleText" class="card-subtitle">Relevamiento de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS · Offline Real</p>
           </div>
@@ -639,16 +641,22 @@
             `</tr>`;
         }).join("");
 
-        tbody.querySelectorAll("input.ut-cell-input").forEach(inp => {
-          inp.addEventListener("input", () => {
+        if (!tbody.dataset.utBound) {
+          const handleUtInput = (ev) => {
+            const inp = ev.target && ev.target.closest ? ev.target.closest("input.ut-cell-input") : null;
+            if (!inp) return;
             const trap = getTrap();
             const secKey = inp.dataset.utSec;
             const cp = inp.dataset.utCp;
+            if (!trap.ut[cp]) trap.ut[cp] = {};
             trap.ut[cp][secKey] = inp.value;
             recomputeUtAndKpis(false);
             save();
-          });
-        });
+          };
+          tbody.addEventListener("input", handleUtInput);
+          tbody.addEventListener("change", handleUtInput);
+          tbody.dataset.utBound = "1";
+        }
       }
 
       function recomputeUtAndKpis(syncInputValues = true) {
@@ -893,29 +901,49 @@
         a.click();
       });
 
+      function buildResolvedPrintSvg(svgSource) {
+        const clone = svgSource.cloneNode(true);
+        clone.removeAttribute("style");
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("viewBox", "0 0 1240 660");
+        clone.setAttribute("width", "1240");
+        clone.setAttribute("height", "660");
+
+        const colorMap = {
+          "var(--cad-bg)": "#ffffff",
+          "var(--cad-stroke)": "#0f172a",
+          "var(--cad-muted)": "#475569",
+          "var(--cad-accent)": "#0369a1",
+          "var(--cad-fill-light)": "#f8fafc",
+          "var(--cad-fill-mid)": "#e2e8f0",
+          "var(--cad-soil)": "#d6c3a5",
+          "var(--cad-soil-dark)": "#b59b72",
+          "var(--cad-soil-stroke)": "#6e5838"
+        };
+
+        const resolveVal = (v) => {
+          if (!v) return v;
+          let out = v;
+          Object.keys(colorMap).forEach(k => {
+            out = out.split(k).join(colorMap[k]);
+          });
+          if (out.includes("url(#soilHatch)")) out = "#e6d7be";
+          if (out.includes("url(#arrowDim)")) out = "none";
+          return out;
+        };
+
+        clone.querySelectorAll("*").forEach(el => {
+          if (el.hasAttribute("stroke")) el.setAttribute("stroke", resolveVal(el.getAttribute("stroke")));
+          if (el.hasAttribute("fill")) el.setAttribute("fill", resolveVal(el.getAttribute("fill")));
+          if (el.hasAttribute("color")) el.setAttribute("color", resolveVal(el.getAttribute("color")));
+        });
+        return clone;
+      }
+
       document.getElementById("btnPrintPdf").addEventListener("click", () => {
         const trap = getTrap();
         const rep = document.getElementById("printReport");
         const svgSource = document.getElementById("cadSvg");
-        const svgClone = svgSource ? svgSource.cloneNode(true) : null;
-        if (svgClone) {
-          svgClone.removeAttribute("style");
-          svgClone.setAttribute("width", "100%");
-          svgClone.setAttribute("height", "320");
-          svgClone.style.width = "100%";
-          svgClone.style.height = "320px";
-          svgClone.style.background = "#ffffff";
-          svgClone.querySelectorAll("*").forEach(el => {
-            const st = el.getAttribute("stroke");
-            if (st && st.includes("var(--cad-stroke)")) el.setAttribute("stroke", "#0f172a");
-            if (st && st.includes("var(--cad-muted)")) el.setAttribute("stroke", "#475569");
-            const fl = el.getAttribute("fill");
-            if (fl && fl.includes("var(--cad-bg)")) el.setAttribute("fill", "#ffffff");
-            if (fl && fl.includes("var(--cad-fill-light)")) el.setAttribute("fill", "#f8fafc");
-            if (fl && fl.includes("var(--cad-stroke)")) el.setAttribute("fill", "#0f172a");
-            if (fl && fl.includes("var(--cad-muted)")) el.setAttribute("fill", "#475569");
-          });
-        }
         const dimsLine = DIM_KEYS.map(k => `${k}=${trap.dims[k] ?? 0} mm`).join(" · ");
         const tNom = num(trap.meta.tNom, 9.52);
         const thr = num(trap.meta.ffsThreshold, 12.5);
@@ -938,23 +966,48 @@
           const stTxt = !hasAny ? "PENDIENTE" : (secMaxLoss >= thr ? "REVISIÓN FFS" : "OK");
           return `<tr><td>${sec.label}</td>${vals.map(v => `<td>${v}</td>`).join("")}<td>${minTxt}</td><td>${lossTxt}</td><td>${stTxt}</td></tr>`;
         }).join("");
+
         rep.innerHTML =
-          `<h2 style="margin:0 0 4px;">${trap.name || trap.meta.installation} — Plano y Relevamiento UT</h2>` +
-          `<p style="margin:0 0 8px;">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · t_nom: ${tNom} mm · Umbral FFS: ${thr}% · Fecha: ${trap.meta.date}</p>` +
-          `<div id="printCadBox" style="border:1px solid #94a3b8;padding:6px;margin-bottom:8px;background:#ffffff;"></div>` +
-          `<p style="margin:0 0 8px;font-size:10px;"><strong>Cotas:</strong> ${dimsLine}</p>` +
+          `<h2 style="margin:0 0 4px;color:#0f172a;">${trap.name || trap.meta.installation} — Plano y Relevamiento UT</h2>` +
+          `<p style="margin:0 0 8px;color:#334155;">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · t_nom: ${tNom} mm · Umbral FFS: ${thr}% · Fecha: ${trap.meta.date}</p>` +
+          `<div id="printCadBox" style="border:1px solid #64748b;padding:6px;margin-bottom:8px;background:#ffffff;"></div>` +
+          `<p style="margin:0 0 8px;font-size:10px;color:#0f172a;"><strong>Cotas:</strong> ${dimsLine}</p>` +
           `<table class="print-table"><thead><tr><th>Sección</th>${CLOCK_POSITIONS.map(c=>`<th>${c}</th>`).join("")}<th>t_min</th><th>Pérd. Máx.</th><th>Estado</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
-        if (svgClone) {
-          document.getElementById("printCadBox").appendChild(svgClone);
+
+        const box = document.getElementById("printCadBox");
+        if (svgSource && box) {
+          const resolvedSvg = buildResolvedPrintSvg(svgSource);
+          const serializer = new XMLSerializer();
+          const svgStr = serializer.serializeToString(resolvedSvg);
+          const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr);
+          const img = document.createElement("img");
+          img.src = dataUrl;
+          img.alt = "Plano Técnico CAD";
+          img.style.width = "100%";
+          img.style.height = "auto";
+          img.style.display = "block";
+          box.appendChild(img);
+          img.onload = () => setTimeout(() => window.print(), 80);
+          img.onerror = () => {
+            resolvedSvg.style.width = "100%";
+            resolvedSvg.style.height = "auto";
+            box.innerHTML = "";
+            box.appendChild(resolvedSvg);
+            window.print();
+          };
+          setTimeout(() => {
+            if (!img.complete) window.print();
+          }, 350);
+        } else {
+          window.print();
         }
-        window.print();
       });
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
           .then(() => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Listo para modo Offline (sw.js registrado)";
-            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.3 · Caché offline activa";
+            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.4 · Caché offline activa";
           })
           .catch((err) => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Para modo offline real, subí la carpeta a GitHub Pages (HTTPS).";
