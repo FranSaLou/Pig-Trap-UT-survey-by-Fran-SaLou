@@ -1,4 +1,4 @@
-const APP_VERSION = "1.4.2";
+const APP_VERSION = "1.4.3";
 const CACHE_NAME = `pig-trap-ut-offline-v${APP_VERSION}`;
 const ASSETS = [
   "./",

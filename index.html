@@ -254,7 +254,7 @@
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <h1 id="appTitleText" class="card-title" style="font-size:15.5px;">Pig Trap &amp; UT survey by Fran SaLou</h1>
-              <span id="versionBadge" class="version-badge">v1.4.2</span>
+              <span id="versionBadge" class="version-badge">v1.4.3</span>
             </div>
             <p id="appSubtitleText" class="card-subtitle">Relevamiento de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS · Offline Real</p>
           </div>
@@ -627,7 +627,7 @@
 
         tbody.innerHTML = UT_SECTIONS.map(sec => {
           const cells = CLOCK_POSITIONS.map((cp, idx) =>
-            `<td><input type="number" step="0.01" min="0" inputmode="decimal" class="ut-cell-input" ` +
+            `<td><input type="text" inputmode="decimal" class="ut-cell-input" ` +
             `data-ut-sec="${sec.key}" data-ut-cp="${cp}" id="ut_${sec.key}_${idx}" placeholder="0.00" /></td>`
           ).join("");
           return `<tr data-ut-row="${sec.key}">` +
@@ -896,12 +896,57 @@
       document.getElementById("btnPrintPdf").addEventListener("click", () => {
         const trap = getTrap();
         const rep = document.getElementById("printReport");
+        const svgSource = document.getElementById("cadSvg");
+        const svgClone = svgSource ? svgSource.cloneNode(true) : null;
+        if (svgClone) {
+          svgClone.removeAttribute("style");
+          svgClone.setAttribute("width", "100%");
+          svgClone.setAttribute("height", "320");
+          svgClone.style.width = "100%";
+          svgClone.style.height = "320px";
+          svgClone.style.background = "#ffffff";
+          svgClone.querySelectorAll("*").forEach(el => {
+            const st = el.getAttribute("stroke");
+            if (st && st.includes("var(--cad-stroke)")) el.setAttribute("stroke", "#0f172a");
+            if (st && st.includes("var(--cad-muted)")) el.setAttribute("stroke", "#475569");
+            const fl = el.getAttribute("fill");
+            if (fl && fl.includes("var(--cad-bg)")) el.setAttribute("fill", "#ffffff");
+            if (fl && fl.includes("var(--cad-fill-light)")) el.setAttribute("fill", "#f8fafc");
+            if (fl && fl.includes("var(--cad-stroke)")) el.setAttribute("fill", "#0f172a");
+            if (fl && fl.includes("var(--cad-muted)")) el.setAttribute("fill", "#475569");
+          });
+        }
+        const dimsLine = DIM_KEYS.map(k => `${k}=${trap.dims[k] ?? 0} mm`).join(" · ");
+        const tNom = num(trap.meta.tNom, 9.52);
+        const thr = num(trap.meta.ffsThreshold, 12.5);
         const rowsHtml = UT_SECTIONS.map(sec => {
-          const vals = CLOCK_POSITIONS.map(cp => trap.ut?.[cp]?.[sec.key] || "-");
-          return `<tr><td>${sec.label}</td>${vals.map(v => `<td>${v}</td>`).join("")}</tr>`;
+          let secMin = Infinity;
+          let secMaxLoss = -Infinity;
+          let hasAny = false;
+          const vals = CLOCK_POSITIONS.map(cp => {
+            const raw = trap.ut?.[cp]?.[sec.key] ?? "";
+            const ev = evalReading(raw, tNom, thr);
+            if (ev.hasVal) {
+              hasAny = true;
+              if (ev.val < secMin) secMin = ev.val;
+              if (ev.lossPct > secMaxLoss) secMaxLoss = ev.lossPct;
+            }
+            return raw || "-";
+          });
+          const minTxt = hasAny ? secMin.toFixed(2) : "-";
+          const lossTxt = hasAny ? secMaxLoss.toFixed(1) + "%" : "-";
+          const stTxt = !hasAny ? "PENDIENTE" : (secMaxLoss >= thr ? "REVISIÓN FFS" : "OK");
+          return `<tr><td>${sec.label}</td>${vals.map(v => `<td>${v}</td>`).join("")}<td>${minTxt}</td><td>${lossTxt}</td><td>${stTxt}</td></tr>`;
         }).join("");
-        rep.innerHTML = `<h2>${trap.name}</h2><p>t_nom: ${trap.meta.tNom} mm · Umbral FFS: ${trap.meta.ffsThreshold}% · Fecha: ${trap.meta.date}</p>` +
-          `<table class="print-table"><thead><tr><th>Sección</th>${CLOCK_POSITIONS.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        rep.innerHTML =
+          `<h2 style="margin:0 0 4px;">${trap.name || trap.meta.installation} — Plano y Relevamiento UT</h2>` +
+          `<p style="margin:0 0 8px;">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · t_nom: ${tNom} mm · Umbral FFS: ${thr}% · Fecha: ${trap.meta.date}</p>` +
+          `<div id="printCadBox" style="border:1px solid #94a3b8;padding:6px;margin-bottom:8px;background:#ffffff;"></div>` +
+          `<p style="margin:0 0 8px;font-size:10px;"><strong>Cotas:</strong> ${dimsLine}</p>` +
+          `<table class="print-table"><thead><tr><th>Sección</th>${CLOCK_POSITIONS.map(c=>`<th>${c}</th>`).join("")}<th>t_min</th><th>Pérd. Máx.</th><th>Estado</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
+        if (svgClone) {
+          document.getElementById("printCadBox").appendChild(svgClone);
+        }
         window.print();
       });
 
@@ -909,7 +954,7 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
           .then(() => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Listo para modo Offline (sw.js registrado)";
-            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.2 · Caché offline activa";
+            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.3 · Caché offline activa";
           })
           .catch((err) => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Para modo offline real, subí la carpeta a GitHub Pages (HTTPS).";

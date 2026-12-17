@@ -1,9 +1,13 @@
 Pig Trap & UT survey by Fran SaLou — Registro de Versiones
 =========================================================
 
-v1.4.2 (Actual)
+v1.4.3 (Actual)
+- Fix medición UT: inputs con inputmode="decimal" y soporte de coma/punto decimal sin cortar mientras se escribe, más cálculo en vivo de t_min, % pérdida y estado FFS por tramo y global.
+- Fix impresión del plano: el reporte de impresión / PDF ahora incluye el plano vectorial CAD completo (con colores de impresión de alto contraste), cotas A-H, KPIs y matriz UT.
+
+v1.4.2
 - Control de versiones unificado en el paquete ZIP, carpeta, manifest.json, sw.js (CACHE_NAME) e interfaz (index.html).
-- Agregado este archivo CHANGELOG.txt para trazabilidad de cambios.
+- Agregado CHANGELOG.txt para trazabilidad de cambios.
 
 v1.4.1
 - Corrección de la tabla Matriz de Espesores UT / NDT (#utMatrixThead / #utMatrixTbody).
