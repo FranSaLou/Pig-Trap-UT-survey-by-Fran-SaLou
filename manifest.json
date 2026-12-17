@@ -1,0 +1,19 @@
+{
+  "name": "Pig Trap & UT survey by Fran SaLou",
+  "short_name": "Pig Trap UT",
+  "description": "Relevamiento de trampas scraper/pig, plano vectorial CAD, espesores UT (NDT) y evaluación FFS. 100% Offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef2f6",
+  "theme_color": "#0369a1",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
