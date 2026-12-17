@@ -1,24 +1,15 @@
 Pig Trap & UT survey — Registro de Versiones
 =========================================================
 
-v1.4.6 (Actual)
-- Informe PDF: se eliminó "By Fran SaLou" tanto del informe impreso/PDF como del cajetín del plano exportado.
+v1.4.7 (Actual)
+- Eliminado "By Fran SaLou" del título de pestaña (<title>) y del encabezado principal (<h1>) de index.html.
+
+v1.4.6
+- Informe PDF: se eliminó "By Fran SaLou" del cajetín del plano exportado.
 
 v1.4.5
-- Renombradas las etiquetas de la tabla de espesores UT:
-  * "Deriv. Barrel (I)" -> "Inicio de tee (G)"
-  * "Válvula Princ. (D)" -> "Centro de tee (G)"
-  * "Deriv. Post-Válv. (G)" -> "Fin de tee (G)"
-- Exportación / Impresión PDF: agregado cuadro prolijo y estructurado con todas las cotas de la trampa (A–H, derivaciones I y G, y longitud total).
+- Renombradas las etiquetas de la tabla de espesores UT y agregado cuadro prolijo de cotas en el informe PDF.
 
 v1.4.4
-- Fix profundo impresión / PDF: conversión del plano CAD SVG a imagen con colores explícitos en píxeles (sin var(--cad-*) ni <pattern>/<marker> que salgan en blanco en Android/WebView).
-- Fix medición UT: delegación de eventos en #utMatrixTbody (input + change) con recálculo inmediato de t_min, % pérdida, badges FFS y KPIs.
-
-v1.4.3
-- Fix medición UT: inputs con inputmode="decimal" y soporte de coma/punto decimal sin cortar mientras se escribe.
-- Fix impresión del plano: inclusión de #cadSvg dentro de #printReport.
-
-v1.4.2
-- Control de versiones unificado en el paquete ZIP, carpeta, manifest.json, sw.js (CACHE_NAME) e interfaz (index.html).
-- Agregado CHANGELOG.txt para trazabilidad de cambios.
+- Fix impresión / PDF: conversión del plano CAD SVG a imagen con colores explícitos en píxeles.
+- Fix medición UT: delegación de eventos en #utMatrixTbody (input + change).
