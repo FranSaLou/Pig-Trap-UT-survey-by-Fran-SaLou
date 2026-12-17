@@ -256,7 +256,7 @@
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <h1 id="appTitleText" class="card-title" style="font-size:15.5px;">Pig Trap &amp; UT survey by Fran SaLou</h1>
-              <span id="versionBadge" class="version-badge">v1.4.5</span>
+              <span id="versionBadge" class="version-badge">v1.4.6</span>
             </div>
             <p id="appSubtitleText" class="card-subtitle">Relevamiento de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS · Offline Real</p>
           </div>
@@ -604,7 +604,7 @@
         const totalLen = DIM_KEYS.reduce((a, k) => a + (Number.isFinite(num(d[k], NaN)) ? num(d[k], 0) : 0), 0);
         document.getElementById("svgTitleBlock").innerHTML =
           `<rect x="28" y="478" width="1184" height="148" fill="var(--cad-fill-light)" stroke="var(--cad-stroke)" stroke-width="1.8" />` +
-          `<text x="42" y="510" font-size="13" font-weight="800" fill="var(--cad-stroke)">Pig Trap &amp; UT survey by Fran SaLou — ${trap.meta.installation || trap.name}</text>` +
+          `<text x="42" y="510" font-size="13" font-weight="800" fill="var(--cad-stroke)">Pig Trap &amp; UT survey — ${trap.meta.installation || trap.name}</text>` +
           `<text x="42" y="542" font-size="11.5" fill="var(--cad-muted)">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · Norma: ${trap.meta.standard} · Rev: ${trap.meta.revision} · Fecha: ${trap.meta.date}</text>` +
           `<text x="42" y="574" font-size="11.5" fill="var(--cad-muted)">t_nom: ${trap.meta.tNom} mm · Umbral FFS: ${trap.meta.ffsThreshold}% · Longitud Total A–H: ${totalLen} mm</text>`;
 
@@ -1016,7 +1016,7 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
           .then(() => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Listo para modo Offline (sw.js registrado)";
-            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.5 · Caché offline activa";
+            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.6 · Caché offline activa";
           })
           .catch((err) => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Para modo offline real, subí la carpeta a GitHub Pages (HTTPS).";

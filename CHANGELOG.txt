@@ -1,7 +1,10 @@
-Pig Trap & UT survey by Fran SaLou — Registro de Versiones
+Pig Trap & UT survey — Registro de Versiones
 =========================================================
 
-v1.4.5 (Actual)
+v1.4.6 (Actual)
+- Informe PDF: se eliminó "By Fran SaLou" tanto del informe impreso/PDF como del cajetín del plano exportado.
+
+v1.4.5
 - Renombradas las etiquetas de la tabla de espesores UT:
   * "Deriv. Barrel (I)" -> "Inicio de tee (G)"
   * "Válvula Princ. (D)" -> "Centro de tee (G)"

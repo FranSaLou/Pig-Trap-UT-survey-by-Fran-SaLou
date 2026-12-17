@@ -1,7 +1,7 @@
 {
-  "name": "Pig Trap & UT survey by Fran SaLou v1.4.5",
+  "name": "Pig Trap & UT survey v1.4.6",
   "short_name": "Pig Trap UT",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Relevamiento de trampas scraper/pig, plano vectorial CAD, espesores UT (NDT) y evaluación FFS. 100% Offline.",
   "start_url": "./index.html",
   "scope": "./",
