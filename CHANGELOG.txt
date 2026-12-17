@@ -1,9 +1,16 @@
 Pig Trap & UT survey by Fran SaLou — Registro de Versiones
 =========================================================
 
-v1.4.4 (Actual)
-- Fix profundo impresión / PDF: conversión del plano CAD SVG a imagen PNG/SVG con colores explícitos en píxeles (sin variables CSS var(--cad-*) ni <pattern>/<marker> que salgan en blanco al imprimir en Android/WebView), además de forzar visibilidad de #printReport en @media print.
-- Fix medición UT: delegación de eventos en #utMatrixTbody (input + change) para que funcione aun si el DOM se re-renderiza, con recálculo inmediato de t_min, % pérdida, badges FFS y KPIs.
+v1.4.5 (Actual)
+- Renombradas las etiquetas de la tabla de espesores UT:
+  * "Deriv. Barrel (I)" -> "Inicio de tee (G)"
+  * "Válvula Princ. (D)" -> "Centro de tee (G)"
+  * "Deriv. Post-Válv. (G)" -> "Fin de tee (G)"
+- Exportación / Impresión PDF: agregado cuadro prolijo y estructurado con todas las cotas de la trampa (A–H, derivaciones I y G, y longitud total).
+
+v1.4.4
+- Fix profundo impresión / PDF: conversión del plano CAD SVG a imagen con colores explícitos en píxeles (sin var(--cad-*) ni <pattern>/<marker> que salgan en blanco en Android/WebView).
+- Fix medición UT: delegación de eventos en #utMatrixTbody (input + change) con recálculo inmediato de t_min, % pérdida, badges FFS y KPIs.
 
 v1.4.3
 - Fix medición UT: inputs con inputmode="decimal" y soporte de coma/punto decimal sin cortar mientras se escribe.

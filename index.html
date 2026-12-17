@@ -256,7 +256,7 @@
           <div>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
               <h1 id="appTitleText" class="card-title" style="font-size:15.5px;">Pig Trap &amp; UT survey by Fran SaLou</h1>
-              <span id="versionBadge" class="version-badge">v1.4.4</span>
+              <span id="versionBadge" class="version-badge">v1.4.5</span>
             </div>
             <p id="appSubtitleText" class="card-subtitle">Relevamiento de trampas scraper/pig · Plano vectorial CAD · Espesores UT (NDT) y evaluación FFS · Offline Real</p>
           </div>
@@ -431,9 +431,9 @@
         { key: "A", label: "Cuerpo Mayor (A)" },
         { key: "B", label: "Reducción (B)" },
         { key: "C", label: "Cuerpo Menor (C)" },
-        { key: "BR_MID", label: "Deriv. Barrel (I)" },
-        { key: "D", label: "Válvula Princ. (D)" },
-        { key: "BR_POST", label: "Deriv. Post-Válv. (G)" },
+        { key: "BR_MID", label: "Inicio de tee (G)" },
+        { key: "D", label: "Centro de tee (G)" },
+        { key: "BR_POST", label: "Fin de tee (G)" },
         { key: "H", label: "Salida (H)" }
       ];
 
@@ -971,7 +971,16 @@
           `<h2 style="margin:0 0 4px;color:#0f172a;">${trap.name || trap.meta.installation} — Plano y Relevamiento UT</h2>` +
           `<p style="margin:0 0 8px;color:#334155;">Tipo: ${trap.meta.trapType} · DN: ${trap.meta.dn} · t_nom: ${tNom} mm · Umbral FFS: ${thr}% · Fecha: ${trap.meta.date}</p>` +
           `<div id="printCadBox" style="border:1px solid #64748b;padding:6px;margin-bottom:8px;background:#ffffff;"></div>` +
-          `<p style="margin:0 0 8px;font-size:10px;color:#0f172a;"><strong>Cotas:</strong> ${dimsLine}</p>` +
+          `<table class="print-table" style="margin-bottom:10px;">` +
+            `<thead><tr><th colspan="9" style="background:#f1f5f9 !important;text-align:left !important;padding:5px 6px !important;font-size:9.5px !important;text-transform:uppercase;">Cotas de la Trampa (mm)</th></tr>` +
+            `<tr><th>A — Barrel</th><th>B — Reduc.</th><th>C — Tramo</th><th>D — Válvula</th><th>E — Salida</th><th>F — Bypass</th><th>G — Deriv.</th><th>H — Línea</th><th>Total (A–H)</th></tr></thead>` +
+            `<tbody><tr>` +
+            DIM_KEYS.map(k => `<td class="mono">${trap.dims[k] ?? 0} mm</td>`).join("") +
+            `<td class="mono" style="font-weight:800;background:#f8fafc !important;">${DIM_KEYS.reduce((a, k) => a + (Number.isFinite(num(trap.dims[k], NaN)) ? num(trap.dims[k], 0) : 0), 0)} mm</td>` +
+            `</tr></tbody>` +
+            `<tfoot><tr><td colspan="5" style="text-align:left !important;padding:4px 6px !important;font-size:8.5px !important;"><strong>Deriv. en barrel (I):</strong> ${trap.midBarrelBranch.enabled ? (trap.midBarrelBranch.tag || "BR-I") + " · " + (trap.midBarrelBranch.distance ?? 0) + " mm" : "No habilitada"}</td>` +
+            `<td colspan="4" style="text-align:left !important;padding:4px 6px !important;font-size:8.5px !important;"><strong>Deriv. post-válvula (G):</strong> ${trap.postValveBranch.enabled ? (trap.postValveBranch.tag || "BR-G") + " · " + (trap.postValveBranch.distance ?? 0) + " mm" : "No habilitada"}</td></tr></tfoot>` +
+          `</table>` +
           `<table class="print-table"><thead><tr><th>Sección</th>${CLOCK_POSITIONS.map(c=>`<th>${c}</th>`).join("")}<th>t_min</th><th>Pérd. Máx.</th><th>Estado</th></tr></thead><tbody>${rowsHtml}</tbody></table>`;
 
         const box = document.getElementById("printCadBox");
@@ -1007,7 +1016,7 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" })
           .then(() => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Listo para modo Offline (sw.js registrado)";
-            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.4 · Caché offline activa";
+            document.getElementById("pwaDiagLine").textContent = "sw=registered · v1.4.5 · Caché offline activa";
           })
           .catch((err) => {
             document.getElementById("pwaStatusLine").textContent = "PWA: Para modo offline real, subí la carpeta a GitHub Pages (HTTPS).";
